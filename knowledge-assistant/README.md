@@ -51,6 +51,16 @@ pnpm dev
 
 The first visit loads the sample knowledge base (8 documents, precomputed embeddings) and downloads the two local models (about 60 MB, cached by the browser).
 
+## Deploy
+
+Vercel project `graftsoft-ai-assistant`, production at `https://ai-assistant.graftsoft.com` (each demo case gets its own subdomain). The project is not connected to Git, so pushes to the site repo do not build it. Deploy from this folder:
+
+```bash
+vercel deploy --prod
+```
+
+`ADAPTION_API_KEY` is a sensitive environment variable in the Vercel project (Production only). `.vercelignore` keeps `.env*` files out of the upload. DNS: `ai-assistant` is a CNAME at the domain registrar pointing to the value Vercel shows in the project's domain settings.
+
 ## Environment variables
 
 | Name | Default | Purpose |
