@@ -12,6 +12,10 @@ cover:
   src: "/images/cases/ai-knowledge-assistant/cover.webp"
   alt: "AI Knowledge Assistant: a chat answer with cited sources next to the trace panel with search scores"
 
+hero:
+  src: "/images/cases/ai-knowledge-assistant/chat-citations.webp"
+  alt: "Chat answer with cited sources next to the trace panel with hybrid search scores"
+
 demoUrl: "https://ai-assistant.graftsoft.com"
 video:
   src: "/videos/cases/ai-knowledge-assistant/demo.mp4"
@@ -69,7 +73,7 @@ seo:
   ogImage: "/images/cases/ai-knowledge-assistant/og.png"
 ---
 
-<Chapter id="problem" index="A" label="Problem" title="Support teams answer the same questions every day">
+<Chapter id="problem" index="A" layout="statement" label="Problem" title="Support teams answer the same questions every day">
 
 Most support requests are already answered somewhere: in a pricing page, a refund policy, an API guide or an internal playbook. But the knowledge is spread across many documents, so agents search by hand, copy old replies and sometimes give different answers to the same question.
 
@@ -77,13 +81,31 @@ A plain chatbot does not fix this. It answers confidently without sources, makes
 
 </Chapter>
 
-<Chapter id="solution" index="B" label="Solution" title="An assistant that answers from your documents and acts on them">
+<Chapter id="solution" index="B" layout="wide" label="Solution" title="An assistant that answers from your documents and acts on them">
 
-- **Answers with sources.** Every fact links to the passage it came from. One click shows the original text.
-- **Says "I don't know".** If the documents do not cover a question, it says so and offers to pass it to a person.
-- **Takes actions.** It creates helpdesk tickets, hands the conversation to a human agent and runs calculations in a code sandbox.
-- **Respects roles.** Customers only see public documents. Support agents also get internal playbooks.
-- **Shows its work.** A trace panel shows every step behind an answer: the search query, the scores, the tool calls, the time and the cost.
+<Features>
+
+<Feature title="Answers with sources" image="/images/cases/ai-knowledge-assistant/chat-citations.webp" alt="Answer with numbered citations and the trace panel">
+Every fact links to the passage it came from. One click shows the original text.
+</Feature>
+
+<Feature title="Says “I don’t know”" image="/images/cases/ai-knowledge-assistant/access-customer.webp" alt="The assistant says it could not find the answer and offers a handover">
+If the documents do not cover a question, it says so and offers to pass it to a person.
+</Feature>
+
+<Feature title="Takes actions" image="/images/cases/ai-knowledge-assistant/ticket-tool-call.webp" alt="A helpdesk ticket created from the chat">
+It creates helpdesk tickets, hands the conversation to a human agent and runs calculations in a code sandbox.
+</Feature>
+
+<Feature title="Respects roles" image="/images/cases/ai-knowledge-assistant/access-agent.webp" alt="Answer for a support agent from an internal playbook">
+Customers only see public documents. Support agents also get internal playbooks.
+</Feature>
+
+<Feature title="Shows its work" image="/images/cases/ai-knowledge-assistant/evals-row.webp" alt="Trace of an answer with every step, its time and cost">
+A trace panel shows every step behind an answer: the search query, the scores, the tool calls, the time and the cost.
+</Feature>
+
+</Features>
 
 <Callout tone="concept">
 This is a concept we built to show how we work. There is no client behind it: the company in the demo, Orbitask, is fictional. Everything in the demo is real and running.
@@ -115,7 +137,7 @@ A golden set of questions with expected sources and reference answers runs throu
 
 </Chapter>
 
-<Chapter id="demo" index="D" label="Demo" title="See it in 90 seconds, or try it yourself">
+<Chapter id="demo" index="D" layout="wide" tone="dark" label="Demo" title="See it in 90 seconds, or try it yourself">
 
 <Video />
 
