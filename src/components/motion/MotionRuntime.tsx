@@ -46,6 +46,7 @@ function setupScroll(reduceMotion: boolean) {
   if (reduceMotion) return () => {};
 
   const layers = Array.from(document.querySelectorAll<HTMLElement>("[data-parallax]"));
+  const scenes = Array.from(document.querySelectorAll<HTMLElement>("[data-scene]"));
   const tracks = Array.from(document.querySelectorAll<HTMLElement>("[data-progress]")).map((el) => ({
     el,
     steps: Array.from(el.querySelectorAll<HTMLElement>("[data-step]")),
@@ -65,6 +66,16 @@ function setupScroll(reduceMotion: boolean) {
       const factor = fullParallax ? 1 : 0.5;
       const offset = (rect.top + rect.height / 2 - viewport / 2) * -speed * factor;
       layer.style.setProperty("--parallax-y", `${offset.toFixed(1)}px`);
+    }
+
+    for (const scene of scenes) {
+      const rect = scene.getBoundingClientRect();
+      if (rect.bottom < -viewport || rect.top > viewport * 2) continue;
+      const progress =
+        scene.dataset.scene === "pin"
+          ? -rect.top / Math.max(1, rect.height - viewport)
+          : (viewport - rect.top) / (viewport + rect.height);
+      scene.style.setProperty("--p", Math.min(1, Math.max(0, progress)).toFixed(4));
     }
 
     const focusLine = viewport * 0.55;

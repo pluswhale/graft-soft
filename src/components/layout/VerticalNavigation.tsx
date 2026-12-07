@@ -130,7 +130,7 @@ export function VerticalNavigation({ locale, nav, common }: VerticalNavigationPr
               return (
                 <li key={item.id}>
                   <a
-                    href={`#${item.id}`}
+                    href={`/${locale}#${item.id}`}
                     tabIndex={-1}
                     className="group flex h-8 items-center gap-2 px-2 font-mono text-[0.6875rem]"
                   >
@@ -191,7 +191,7 @@ export function VerticalNavigation({ locale, nav, common }: VerticalNavigationPr
                 return (
                   <li key={item.id} className="nav-panel-item border-b border-border" style={{ "--i": index + 1 }}>
                     <a
-                      href={`#${item.id}`}
+                      href={`/${locale}#${item.id}`}
                       onClick={close}
                       aria-current={isActive ? "location" : undefined}
                       className="group grid grid-cols-[2.25rem_1fr] items-baseline gap-x-2 py-3.5"

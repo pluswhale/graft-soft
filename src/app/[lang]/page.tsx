@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { getDictionary } from "@/content";
+import { listCases } from "@/content/cases";
 import { isLocale } from "@/lib/i18n";
 import { absoluteUrl, site } from "@/lib/site";
 import { AuditSection } from "@/components/sections/AuditSection";
@@ -17,6 +18,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
   if (!isLocale(lang)) notFound();
   const dict = getDictionary(lang);
   const newTab = dict.common.newTab;
+  const featured = (await listCases(lang)).filter((item) => item.featured);
 
   const structuredData = {
     "@context": "https://schema.org",
@@ -38,7 +40,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       <AuditSection audit={dict.audit} newTabLabel={newTab} />
       <ProcessSection process={dict.process} />
       <WorkStagesSection stages={dict.stages} />
-      <CasesSection cases={dict.cases} common={dict.common} />
+      <CasesSection locale={lang} cases={dict.cases} common={dict.common} caseStudy={dict.caseStudy} featured={featured} />
       <EngagementSection engagement={dict.engagement} newTabLabel={newTab} swipeHint={dict.common.swipe} />
       <ContactSection contact={dict.contact} newTabLabel={newTab} />
       <script

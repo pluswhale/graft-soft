@@ -145,6 +145,30 @@ export type StageCopy = {
 
 export type Stage = StageStructure & Omit<StageCopy, "mediaAlt"> & { media: (StageMedia & { alt: string }) | null };
 
+export type CaseStudyCopy = {
+  back: string;
+  caseLabel: string;
+  conceptBadge: string;
+  clientBadge: string;
+  openDemo: string;
+  watchVideo: string;
+  playVideo: string;
+  chapters: string;
+  scrollHint: string;
+  stack: string;
+  services: string;
+  industry: string;
+  year: string;
+  measured: string;
+  galleryHint: string;
+  close: string;
+  featured: {
+    eyebrow: string;
+    title: string;
+    cta: string;
+  };
+};
+
 export type Dictionary = {
   meta: {
     title: string;
@@ -170,6 +194,7 @@ export type Dictionary = {
     items: NavItem[];
     cta: string;
   };
+  caseStudy: CaseStudyCopy;
   hero: {
     eyebrow: string;
     title: string[];

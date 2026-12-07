@@ -1,0 +1,164 @@
+---
+title: "AI Knowledge Assistant"
+slug: "ai-knowledge-assistant"
+locale: "en"
+excerpt: "A support assistant that answers from your documents, cites every source, takes actions and shows how it reached each answer."
+status: "concept"
+category: "AI Automation"
+industry: "B2B / SaaS"
+year: 2026
+
+cover:
+  src: "/images/cases/ai-knowledge-assistant/cover.webp"
+  alt: "AI Knowledge Assistant: a chat answer with cited sources next to the trace panel with search scores"
+
+hero:
+  src: "/images/cases/ai-knowledge-assistant/chat-citations.webp"
+  alt: "Chat answer with cited sources next to the trace panel with hybrid search scores"
+
+demoUrl: "https://ai-assistant.graftsoft.com"
+video:
+  src: "/videos/cases/ai-knowledge-assistant/demo.mp4"
+  poster: "/images/cases/ai-knowledge-assistant/video-poster.webp"
+  duration: "1:32"
+
+gallery:
+  - src: "/images/cases/ai-knowledge-assistant/chat-citations.webp"
+    alt: "Chat answer about an annual plan refund with numbered citations and the trace panel showing vector, BM25, RRF and rerank scores"
+    caption: "Every fact in the answer links to the exact passage it came from"
+  - src: "/images/cases/ai-knowledge-assistant/citation-preview.webp"
+    alt: "Source preview window with the cited passage and the search terms highlighted"
+    caption: "One click opens the source passage with the matching words highlighted"
+  - src: "/images/cases/ai-knowledge-assistant/code-execution.webp"
+    alt: "Assistant runs Python in a sandbox to calculate a prorated refund of 1,134.25 dollars"
+    caption: "Calculations go to a code sandbox instead of the model's guess"
+  - src: "/images/cases/ai-knowledge-assistant/ticket-tool-call.webp"
+    alt: "Assistant creates helpdesk ticket number 1001 about a CSV import timeout"
+    caption: "Problems that need the team become tickets with a title, priority and summary"
+  - src: "/images/cases/ai-knowledge-assistant/access-agent.webp"
+    alt: "The same question answered for a support agent from an internal playbook marked with a lock"
+    caption: "Customers never see internal documents; support agents do"
+  - src: "/images/cases/ai-knowledge-assistant/evals.webp"
+    alt: "Evals page with retrieval hit@5 11 of 11, faithfulness 5.00, correctness 5.00 and refusals 4 of 4"
+    caption: "Quality is measured on a golden set, not judged by eye"
+  - src: "/images/cases/ai-knowledge-assistant/knowledge-base.webp"
+    alt: "Knowledge base with eight documents, their chunk counts and public or internal visibility"
+    caption: "Documents are parsed, chunked and embedded in the browser"
+
+architecture:
+  src: "/images/cases/ai-knowledge-assistant/architecture.webp"
+  alt: "Architecture: indexing in the browser, the agent loop with hybrid search and reranking, and the evals pipeline"
+
+metrics:
+  - value: "11/11"
+    label: "Retrieval hit@5"
+  - value: "5.0 / 5"
+    label: "Faithfulness, LLM judge"
+  - value: "4/4"
+    label: "Correct refusals"
+  - value: "5.9 s"
+    label: "Average answer time"
+metricsNote: "Measured on a 15-question golden set written for the sample knowledge base. It shows that the pipeline works end to end, not how it would perform on real support traffic."
+
+services: [AI Automation, RAG, LLM Integration]
+technologies: [TypeScript, Next.js, Tailwind CSS, shadcn/ui, Transformers.js, MiniSearch, IndexedDB (Dexie), Adaption Labs API, Vercel]
+tags: [AI, RAG, Tool Calling, Evals, Observability]
+
+featured: true
+order: 1
+
+seo:
+  title: "AI Knowledge Assistant: RAG, tool calling and evals | Graftsoft"
+  description: "Concept case: a support assistant with hybrid search, local reranking, tool calling, access control, evals and a full trace of every answer. Live demo included."
+  ogImage: "/images/cases/ai-knowledge-assistant/og.png"
+---
+
+<Chapter id="problem" index="A" layout="statement" label="Problem" title="Support teams answer the same questions every day">
+
+Most support requests are already answered somewhere: in a pricing page, a refund policy, an API guide or an internal playbook. But the knowledge is spread across many documents, so agents search by hand, copy old replies and sometimes give different answers to the same question.
+
+A plain chatbot does not fix this. It answers confidently without sources, makes up details when the documents are silent, and cannot tell a customer from an employee.
+
+</Chapter>
+
+<Chapter id="solution" index="B" layout="wide" label="Solution" title="An assistant that answers from your documents and acts on them">
+
+<Features>
+
+<Feature title="Answers with sources" image="/images/cases/ai-knowledge-assistant/chat-citations.webp" alt="Answer with numbered citations and the trace panel">
+Every fact links to the passage it came from. One click shows the original text.
+</Feature>
+
+<Feature title="Says “I don’t know”" image="/images/cases/ai-knowledge-assistant/access-customer.webp" alt="The assistant says it could not find the answer and offers a handover">
+If the documents do not cover a question, it says so and offers to pass it to a person.
+</Feature>
+
+<Feature title="Takes actions" image="/images/cases/ai-knowledge-assistant/ticket-tool-call.webp" alt="A helpdesk ticket created from the chat">
+It creates helpdesk tickets, hands the conversation to a human agent and runs calculations in a code sandbox.
+</Feature>
+
+<Feature title="Respects roles" image="/images/cases/ai-knowledge-assistant/access-agent.webp" alt="Answer for a support agent from an internal playbook">
+Customers only see public documents. Support agents also get internal playbooks.
+</Feature>
+
+<Feature title="Shows its work" image="/images/cases/ai-knowledge-assistant/evals-row.webp" alt="Trace of an answer with every step, its time and cost">
+A trace panel shows every step behind an answer: the search query, the scores, the tool calls, the time and the cost.
+</Feature>
+
+</Features>
+
+<Callout tone="concept">
+This is a concept we built to show how we work. There is no client behind it: the company in the demo, Orbitask, is fictional. Everything in the demo is real and running.
+</Callout>
+
+</Chapter>
+
+<Chapter id="how-it-works" index="C" label="How it works" title="Four decisions that make the answers reliable">
+
+<Diagram src="/images/cases/ai-knowledge-assistant/architecture.webp" alt="Architecture: indexing in the browser, the agent loop with hybrid search and reranking, and the evals pipeline" />
+
+<Decision n="0.1" title="Hybrid search and reranking">
+Vector search finds passages with a similar meaning but misses exact terms such as plan names, error codes and numbers. Keyword search (BM25) catches those but misses paraphrases. We run both, merge the rankings with Reciprocal Rank Fusion and let a cross-encoder rerank the top 20 down to 5. Embeddings and reranking run locally in the browser, so search costs nothing and works without API calls.
+</Decision>
+
+<Decision n="0.2" title="The agent decides when to search and what to do">
+Instead of a fixed "search, then answer" pipeline, the model gets tools: search the knowledge base, create a ticket, hand over to a person, run code. It writes the search query itself, using the context of the conversation, so there is no extra call to rewrite the question. A typical answer takes two model calls.
+</Decision>
+
+<Decision n="0.3" title="Access control before search, not after">
+Internal documents are removed from the index for customers before the search runs. They cannot reach the prompt, so the model cannot leak them, even by mistake. Switch the role in the demo and ask the same question to see the difference.
+</Decision>
+
+<Decision n="0.4" title="Quality is measured, not guessed">
+A golden set of questions with expected sources and reference answers runs through the same pipeline. Retrieval is scored locally (hit@5). A second model acts as a judge for faithfulness, correctness and refusals. Every answer also has a trace with latency, tokens, cost and rate-limit retries.
+</Decision>
+
+<Metrics />
+
+</Chapter>
+
+<Chapter id="demo" index="D" layout="wide" tone="dark" label="Demo" title="See it in 90 seconds, or try it yourself">
+
+<Video />
+
+<Gallery />
+
+</Chapter>
+
+<Chapter id="stack" index="E" label="Stack" title="What it is built with">
+
+<TechStack />
+
+- **Front end:** Next.js, TypeScript, Tailwind CSS, shadcn/ui.
+- **In the browser:** Transformers.js (bge-small-en-v1.5 embeddings, ms-marco-MiniLM-L-6-v2 reranker) in a Web Worker, MiniSearch for BM25, IndexedDB through Dexie, pdf.js and mammoth for documents.
+- **LLM:** Adaption Labs API: glm-5.2 for answers and tools, deepseek-v4-flash as the judge, a built-in code sandbox.
+- **Server:** one thin layer that keeps the API key, queues requests and retries on rate limits, so visitors never see an error.
+
+</Chapter>
+
+<CaseCta
+  title="Want this on your own data?"
+  text="We start with a pilot on your documents and your helpdesk. It takes two to three weeks, and you see the quality numbers before you decide anything."
+  primary="Book a call"
+  secondary="Open live demo"
+/>
