@@ -36,7 +36,7 @@ export function ToolCard({ call }: { call: ToolCallView }) {
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-1.5 font-medium">
           {meta.label}
-          <span className="font-mono text-[10px] font-normal text-muted-foreground">{call.name}</span>
+          <span className="hidden font-mono text-[10px] font-normal text-muted-foreground sm:inline">{call.name}</span>
         </div>
         <div className="truncate text-muted-foreground">{detail(call)}</div>
       </div>

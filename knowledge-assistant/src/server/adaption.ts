@@ -26,7 +26,6 @@ export interface CallStats {
 
 export interface CallOptions {
   signal?: AbortSignal;
-  /** Called before each wait caused by a rate limit or a transient upstream error. */
   onRetry?: (info: { attempt: number; waitMs: number; reason: string }) => void;
 }
 
@@ -55,11 +54,6 @@ function retryAfterMs(res: Response): number | null {
 
 const backoff = (attempt: number) => Math.min(30_000, 1000 * 2 ** attempt) * (0.75 + Math.random() * 0.5);
 
-/**
- * POSTs to the Adaption API through one shared queue: a concurrency limit, a token bucket
- * sized by ADAPTION_RPM, and retries on 429/5xx that honor Retry-After.
- * Returns an ok Response; the caller must call `release()` when it has read the body.
- */
 export async function adaptionPost(
   path: string,
   body: unknown,
@@ -72,6 +66,7 @@ export async function adaptionPost(
     const queueStart = Date.now();
     const release = await semaphore.acquire();
     const wait = bucket.reserve();
+    if (wait > 1_000) options.onRetry?.({ attempt, waitMs: wait, reason: "queued" });
     try {
       await sleep(wait, options.signal);
     } catch (error) {

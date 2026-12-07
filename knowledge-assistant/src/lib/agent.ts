@@ -28,7 +28,6 @@ export interface AgentOptions {
   codeExecution: boolean;
   signal?: AbortSignal;
   callbacks?: AgentCallbacks;
-  /** Evals run the same loop but must not create real tickets or escalations. */
   sideEffects?: boolean;
 }
 
@@ -108,7 +107,7 @@ export async function runAgent(options: AgentOptions): Promise<AgentResult> {
       res = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ input, role, codeExecution }),
+        body: JSON.stringify({ input, role, codeExecution: codeExecution && round > 0 }),
         signal,
       });
     } catch (e) {
@@ -165,7 +164,7 @@ export async function runAgent(options: AgentOptions): Promise<AgentResult> {
             kind: "llm",
             label: `LLM call ${round + 1}${pendingCalls.length ? ` → ${pendingCalls.map((c) => c.name).join(", ")}` : " → answer"}`,
             model: event.model,
-            input: { messages: input.length, tools: codeExecution ? 4 : 3, queueMs: Math.round(event.queueMs) },
+            input: { messages: input.length, tools: codeExecution && round > 0 ? 4 : 3, queueMs: Math.round(event.queueMs) },
             output: pendingCalls.length
               ? pendingCalls.map((c) => ({ tool: c.name, arguments: safeJson(c.arguments) }))
               : roundText,

@@ -5,6 +5,7 @@ import { Check, ChevronRight, FlaskConical, Gauge, Loader2, Lock, Minus, Play, S
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { useAppState } from "@/components/app-state";
 import { PageHeader } from "@/components/page-header";
+import { Markdown } from "@/components/chat/markdown";
 import { TraceView } from "@/components/trace/trace-view";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -129,7 +130,7 @@ function ResultRow({ result, index }: { result: EvalResult; index: number }) {
               <div className="space-y-3 text-sm">
                 <div>
                   <div className="mb-1 text-[11px] font-medium tracking-wide text-muted-foreground uppercase">Answer</div>
-                  <p className="leading-relaxed whitespace-pre-wrap">{result.answer || result.error || "—"}</p>
+                  {result.answer ? <Markdown text={result.answer} /> : <p>{result.error ?? "—"}</p>}
                 </div>
                 {result.judge && (
                   <div>

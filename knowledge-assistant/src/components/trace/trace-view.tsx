@@ -82,10 +82,12 @@ function Step({ step, index, onOpenChunk }: { step: TraceStep; index: number; on
             <span className="truncate">{step.label}</span>
           </div>
           <div className="mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] text-muted-foreground">
-            <span className="inline-flex items-center gap-1">
-              <Clock className="size-3" />
-              {fmtMs(step.ms)}
-            </span>
+            {step.kind !== "answer" && (
+              <span className="inline-flex items-center gap-1">
+                <Clock className="size-3" />
+                {step.kind === "tool" && step.label.startsWith("code_execution") ? "inside LLM call" : fmtMs(step.ms)}
+              </span>
+            )}
             {step.tokens && (
               <span>
                 {fmtTokens(step.tokens.input)} in · {fmtTokens(step.tokens.output)} out

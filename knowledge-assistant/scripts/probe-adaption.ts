@@ -1,8 +1,3 @@
-/**
- * Probes the Adaption Labs API to see what this key actually supports.
- * Run: pnpm probe   (reads ADAPTION_API_KEY from .env.local, never prints it)
- * Optional: pnpm probe --burst 60   (parallel requests in the 429 test; 60 is enough to hit the limit)
- */
 import { existsSync } from "node:fs";
 
 if (existsSync(".env.local")) process.loadEnvFile(".env.local");

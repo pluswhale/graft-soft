@@ -15,7 +15,6 @@ export class TokenBucket {
     this.last = now;
   }
 
-  /** Reserves one token and returns how long the caller must wait before using it. */
   reserve(): number {
     this.refill();
     this.tokens -= 1;
@@ -23,7 +22,6 @@ export class TokenBucket {
     return Math.max(deficitWait, this.blockedUntil - Date.now(), 0);
   }
 
-  /** Upstream said we are over the limit: nobody calls before `until`. */
   block(until: number) {
     this.blockedUntil = Math.max(this.blockedUntil, until);
     this.tokens = Math.min(this.tokens, 0);
@@ -54,7 +52,6 @@ export class IpWindow {
 
   constructor(private readonly perMinute: number) {}
 
-  /** Returns seconds to wait, or 0 if the request is allowed. */
   check(ip: string): number {
     const now = Date.now();
     const recent = (this.hits.get(ip) ?? []).filter((t) => now - t < 60_000);

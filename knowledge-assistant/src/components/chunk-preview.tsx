@@ -18,12 +18,12 @@ function highlightTerms(highlight?: string) {
 function Highlighted({ text, terms }: { text: string; terms: string[] }) {
   if (!terms.length) return <>{text}</>;
   const escaped = terms.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
-  const parts = text.split(new RegExp(`(${escaped.join("|")})`, "gi"));
+  const parts = text.split(new RegExp(`\\b((?:${escaped.join("|")})\\w*)`, "gi"));
   return (
     <>
       {parts.map((part, i) =>
         i % 2 === 1 ? (
-          <mark key={i} className="rounded-sm bg-primary/12 px-0.5 text-foreground">
+          <mark key={i} className="rounded-sm bg-primary/12 text-foreground">
             {part}
           </mark>
         ) : (

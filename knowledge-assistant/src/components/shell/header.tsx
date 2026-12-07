@@ -50,6 +50,7 @@ export function Header() {
           variant={traceOpen ? "secondary" : "outline"}
           size="sm"
           className="h-8"
+          aria-label="Trace"
           aria-pressed={traceOpen}
           onClick={() => setTraceOpen(!traceOpen)}
         >

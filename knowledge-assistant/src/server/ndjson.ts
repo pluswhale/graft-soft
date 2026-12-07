@@ -3,13 +3,9 @@ import "server-only";
 export function ndjsonStream<T>(run: (send: (event: T) => void) => Promise<void>): Response {
   const encoder = new TextEncoder();
   const stream = new ReadableStream<Uint8Array>({
-    async start(controller) {
+    start(controller) {
       const send = (event: T) => controller.enqueue(encoder.encode(JSON.stringify(event) + "\n"));
-      try {
-        await run(send);
-      } finally {
-        controller.close();
-      }
+      void run(send).finally(() => controller.close());
     },
   });
   return new Response(stream, {
