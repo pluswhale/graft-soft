@@ -1,6 +1,6 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import type { MouseEvent } from "react";
 import { cn } from "@/lib/cn";
 import { type Locale, localeMeta, locales } from "@/lib/i18n";
@@ -30,6 +30,8 @@ export function LanguageSwitcher({
   onNavigate,
 }: LanguageSwitcherProps) {
   const router = useRouter();
+  const pathname = usePathname();
+  const pathFor = (locale: Locale) => pathname.replace(new RegExp(`^/${current}(?=/|$)`), `/${locale}`) || `/${locale}`;
 
   const handleClick = (event: MouseEvent<HTMLAnchorElement>, locale: Locale) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
@@ -37,7 +39,8 @@ export function LanguageSwitcher({
     onNavigate?.();
     if (locale === current) return;
     const section = sectionInView();
-    router.push(section ? `/${locale}#${section}` : `/${locale}`, { scroll: Boolean(section) });
+    const path = pathFor(locale);
+    router.push(section ? `${path}#${section}` : path, { scroll: Boolean(section) });
   };
 
   return (
@@ -54,7 +57,7 @@ export function LanguageSwitcher({
         return (
           <li key={locale}>
             <a
-              href={`/${locale}`}
+              href={pathFor(locale)}
               hrefLang={locale}
               lang={locale}
               aria-current={isCurrent ? "true" : undefined}

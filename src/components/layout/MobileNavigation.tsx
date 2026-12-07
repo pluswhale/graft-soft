@@ -136,7 +136,7 @@ export function MobileNavigation({ locale, nav, common }: MobileNavigationProps)
               return (
                 <li key={item.id} className="nav-panel-item border-b border-border" style={{ "--i": index }}>
                   <a
-                    href={`#${item.id}`}
+                    href={`/${locale}#${item.id}`}
                     onClick={(event) => onNavigate(event, item.id)}
                     aria-current={isActive ? "location" : undefined}
                     className="grid grid-cols-[2.5rem_1fr] items-baseline py-4"

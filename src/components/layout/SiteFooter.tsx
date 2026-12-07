@@ -35,7 +35,7 @@ export function SiteFooter({ locale, dict }: SiteFooterProps) {
               {nav.items.map((item) => (
                 <li key={item.id}>
                   <a
-                    href={`#${item.id}`}
+                    href={`/${locale}#${item.id}`}
                     className="text-[0.9375rem] text-ink-secondary transition-colors hover:text-primary"
                   >
                     {item.label}

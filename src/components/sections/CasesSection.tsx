@@ -1,10 +1,13 @@
+import type { CaseFrontmatter } from "@/content/cases/types";
 import type { CaseConcept, Dictionary } from "@/content/types";
+import type { Locale } from "@/lib/i18n";
 import { cn } from "@/lib/cn";
 import { reveal } from "@/lib/motion";
 import { Container } from "@/components/ui/Container";
 import { Disclosure } from "@/components/ui/Disclosure";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { CaseScenario } from "@/components/visuals/CaseScenario";
+import { FeaturedCase } from "@/components/case/FeaturedCase";
 
 type Labels = Dictionary["cases"]["labels"];
 
@@ -87,11 +90,22 @@ function CaseFeature({
   );
 }
 
-export function CasesSection({ cases, common }: { cases: Dictionary["cases"]; common: Dictionary["common"] }) {
+type CasesSectionProps = {
+  locale: Locale;
+  cases: Dictionary["cases"];
+  common: Dictionary["common"];
+  caseStudy: Dictionary["caseStudy"];
+  featured: CaseFrontmatter[];
+};
+
+export function CasesSection({ locale, cases, common, caseStudy, featured }: CasesSectionProps) {
   return (
     <section id="cases" aria-labelledby="cases-title" className="section-space relative border-t border-border">
       <Container>
         <SectionHeading id="cases-title" eyebrow={cases.eyebrow} title={cases.title} lead={cases.lead} />
+        {featured.map((item) => (
+          <FeaturedCase key={item.slug} locale={locale} item={item} copy={caseStudy} newTabLabel={common.newTab} />
+        ))}
         <p
           className="mt-10 flex max-w-[52rem] gap-3 rounded-2xl border border-violet/25 bg-violet/[0.05] px-5 py-4 text-[0.9375rem] leading-relaxed text-ink"
           {...reveal()}
