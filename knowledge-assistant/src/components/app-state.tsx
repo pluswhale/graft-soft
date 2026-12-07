@@ -7,6 +7,7 @@ import { loadSampleKb } from "@/lib/ingest";
 import { loadModels, onModelProgress, type ModelProgress } from "@/lib/ml/client";
 import { invalidateIndex } from "@/lib/retrieval";
 import { useIsDesktop } from "@/lib/use-media";
+import type { AppConfig } from "@/lib/chat-protocol";
 import type { Role } from "@/lib/types";
 
 export interface ChunkPreview {
@@ -41,6 +42,9 @@ interface AppState {
   resetDemo: () => Promise<void>;
   preview: ChunkPreview | null;
   setPreview: (preview: ChunkPreview | null) => void;
+  appConfig: AppConfig | null;
+  capacityUntil: number;
+  setCapacityUntil: (until: number) => void;
 }
 
 const AppStateContext = createContext<AppState | null>(null);
@@ -61,6 +65,8 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   const [modelError, setModelError] = useState<string | null>(null);
   const [kbLoading, setKbLoading] = useState(false);
   const [preview, setPreview] = useState<ChunkPreview | null>(null);
+  const [appConfig, setAppConfig] = useState<AppConfig | null>(null);
+  const [capacityUntil, setCapacityUntil] = useState(0);
 
   const loadSample = useCallback(async () => {
     setKbLoading(true);
@@ -77,6 +83,10 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     loadModels()
       .then(() => setModelsReady(true))
       .catch((e: Error) => setModelError(e.message));
+    fetch("/api/config")
+      .then((r) => r.json())
+      .then(setAppConfig)
+      .catch(() => {});
     getSetting("initialized", false).then((done) => {
       if (!done) void loadSample();
     });
@@ -109,8 +119,11 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
       resetDemo,
       preview,
       setPreview,
+      appConfig,
+      capacityUntil,
+      setCapacityUntil,
     }),
-    [role, toggles, traceOpen, desktop, activeTraceId, models, modelsReady, modelError, kbLoading, loadSample, resetDemo, preview],
+    [role, toggles, traceOpen, desktop, activeTraceId, models, modelsReady, modelError, kbLoading, loadSample, resetDemo, preview, appConfig, capacityUntil],
   );
 
   return <AppStateContext.Provider value={value}>{children}</AppStateContext.Provider>;

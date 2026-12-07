@@ -77,6 +77,7 @@ export interface ChatMessage {
   citations: Citation[];
   toolCalls: ToolCallView[];
   traceId?: string;
+  searchQuery?: string;
   status: "streaming" | "done" | "error";
   error?: string;
   createdAt: number;
@@ -92,7 +93,7 @@ export interface TraceStep {
   output?: unknown;
   ms: number;
   tokens?: { input: number; output: number };
-  costUsd?: number;
+  cost?: number;
   retries?: number;
   retryWaitMs?: number;
   model?: string;
@@ -105,7 +106,7 @@ export interface Trace {
   steps: TraceStep[];
   totalMs: number;
   totalTokens: { input: number; output: number };
-  totalCostUsd: number;
+  totalCost: number;
   createdAt: number;
 }
 
@@ -136,7 +137,7 @@ export interface EvalResult {
   judge: JudgeScores | null;
   refusalPass: boolean | null;
   ms: number;
-  costUsd: number;
+  cost: number;
   tokens: { input: number; output: number };
   trace: Trace | null;
   error?: string;

@@ -91,10 +91,10 @@ function Step({ step, index, onOpenChunk }: { step: TraceStep; index: number; on
                 {fmtTokens(step.tokens.input)} in · {fmtTokens(step.tokens.output)} out
               </span>
             )}
-            {step.costUsd !== undefined && (
+            {step.cost !== undefined && (
               <span className="inline-flex items-center gap-1">
                 <Coins className="size-3" />
-                {fmtCost(step.costUsd)}
+                {fmtCost(step.cost)}
               </span>
             )}
             {step.model && <span className="font-mono">{step.model}</span>}
@@ -124,7 +124,7 @@ export function TraceSummary({ trace }: { trace: Trace }) {
       {[
         ["Latency", fmtMs(trace.totalMs)],
         ["Tokens", fmtTokens(trace.totalTokens.input + trace.totalTokens.output)],
-        ["Est. cost", fmtCost(trace.totalCostUsd)],
+        ["Cost", fmtCost(trace.totalCost)],
       ].map(([label, value]) => (
         <div key={label} className="rounded-lg border bg-card px-2.5 py-2">
           <div className="text-[10px] font-medium tracking-wide text-muted-foreground uppercase">{label}</div>
