@@ -363,7 +363,7 @@ export function KnowledgeBase() {
                       </div>
                       <div className="truncate text-xs text-muted-foreground">
                         {doc.fileName} · {doc.type.toUpperCase()} · {fmtBytes(doc.size)}
-                        {doc.status === "ready" && ` · ${doc.chunkCount} chunks`}
+                        {doc.status === "ready" && ` · ${doc.chunkCount} ${doc.chunkCount === 1 ? "chunk" : "chunks"}`}
                       </div>
                     </div>
                   </button>
