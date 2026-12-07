@@ -1,7 +1,7 @@
 /**
  * Probes the Adaption Labs API to see what this key actually supports.
  * Run: pnpm probe   (reads ADAPTION_API_KEY from .env.local, never prints it)
- * Optional: pnpm probe --burst 20   (number of parallel requests in the 429 test)
+ * Optional: pnpm probe --burst 60   (parallel requests in the 429 test; 60 is enough to hit the limit)
  */
 import { existsSync } from "node:fs";
 
@@ -160,6 +160,42 @@ async function probeBuiltins(model: string) {
   console.log(`  web_search: ${r.status} ${r.ms}ms ${short(r.body, 300)}`);
 }
 
+async function probeResponsesStream(model: string) {
+  console.log(`\n## /responses stream with a function tool + code_execution (${model})`);
+  const res = await fetch(`${BASE_URL}/responses`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${KEY}`, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      model,
+      stream: true,
+      input: "Compute 1200 * 292 / 365 exactly using code.",
+      tools: [{ type: "function", ...orderTool.function }, { type: "code_execution" }],
+    }),
+  });
+  const types: Record<string, number> = {};
+  let usage: unknown = null;
+  for (const line of (await res.text()).split("\n")) {
+    if (!line.startsWith("data:")) continue;
+    try {
+      const event = JSON.parse(line.slice(5));
+      types[event.type] = (types[event.type] ?? 0) + 1;
+      if (event.type === "response.completed") usage = event.response.usage;
+    } catch {}
+  }
+  console.log("  status", res.status, "events", types);
+  console.log("  usage", short(usage, 300));
+}
+
+async function probeReasoning(model: string) {
+  for (const effort of ["none", "low"]) {
+    const r = await call("/chat/completions", {
+      body: { model, messages: [{ role: "user", content: "Reply with the word pong." }], max_tokens: 50, reasoning_effort: effort },
+    });
+    const b = r.body as { choices?: { message?: { content?: string } }[]; usage?: { completion_tokens_details?: { reasoning_tokens?: number } } };
+    console.log(`  reasoning_effort=${effort}: ${r.status} ${r.ms}ms content=${short(b?.choices?.[0]?.message?.content ?? null, 60)} reasoning_tokens=${b?.usage?.completion_tokens_details?.reasoning_tokens}`);
+  }
+}
+
 async function probeBurst(model: string) {
   console.log(`\n## Burst of ${BURST} parallel requests (${model}, max_tokens=1)`);
   const results = await Promise.all(
@@ -184,8 +220,10 @@ async function main() {
     await probeTools(model);
     await probeStreamingTools(model);
     await probeStructured(model);
+    await probeReasoning(model);
   }
   await probeBuiltins(CANDIDATES[0]);
+  await probeResponsesStream(CANDIDATES[0]);
   await probeBurst(CANDIDATES[0]);
 }
 
