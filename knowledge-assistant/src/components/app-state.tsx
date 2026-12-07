@@ -1,6 +1,7 @@
 "use client";
 
 import { useLiveQuery } from "dexie-react-hooks";
+import { usePathname } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { db, getSetting, resetDatabase, setSetting } from "@/lib/db";
 import { loadSampleKb } from "@/lib/ingest";
@@ -58,7 +59,8 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   );
   const [traceOpenChoice, setTraceOpen] = useState<boolean | null>(null);
   const desktop = useIsDesktop();
-  const traceOpen = traceOpenChoice ?? desktop;
+  const pathname = usePathname();
+  const traceOpen = traceOpenChoice ?? (desktop && pathname === "/");
   const [activeTraceId, setActiveTraceId] = useState<string | null>(null);
   const [models, setModels] = useState<ModelProgress>({ embedder: 0, reranker: 0 });
   const [modelsReady, setModelsReady] = useState(false);
