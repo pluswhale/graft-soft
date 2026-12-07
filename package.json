@@ -12,7 +12,7 @@
     "@mdx-js/loader": "^3.1.1",
     "@mdx-js/react": "^3.1.1",
     "@next/mdx": "16.4.6",
-    "@xyflow/react": "^12.12.0",
+    "@xyflow/react": "^13.0.3",
     "framer-motion": "^14.14.0",
     "lucide-react": "^1.74.0",
     "next": "16.4.6",
