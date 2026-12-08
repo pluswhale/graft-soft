@@ -36,6 +36,10 @@ interface Streaming {
 
 const newId = () => crypto.randomUUID();
 
+function withBold(text: string) {
+  return text.split(/\*\*(.+?)\*\*/g).map((part, i) => (i % 2 ? <strong key={i} className="font-semibold text-foreground">{part}</strong> : part));
+}
+
 function StatusLine({ status, now }: { status: AgentStatus | null; now: number }) {
   if (!status) return null;
   if (status.kind === "retrying") {
@@ -64,7 +68,7 @@ function AssistantMessage({ message, trace, onTrace }: { message: Pick<ChatMessa
       <div className="min-w-0 flex-1 space-y-2.5">
         <StepList steps={message.steps} />
         {message.areas && <AreaChanges areas={message.areas} />}
-        {message.content && <p className="text-[14px] leading-relaxed whitespace-pre-wrap text-foreground/90">{message.content}</p>}
+        {message.content && <p className="text-[14px] leading-relaxed whitespace-pre-wrap text-foreground/90">{withBold(message.content)}</p>}
         {message.error && (
           <p className="inline-flex items-center gap-1.5 rounded-lg border border-destructive/20 bg-destructive/5 px-2.5 py-1.5 text-xs text-destructive">
             <AlertCircle className="size-3.5" /> {message.error}
@@ -276,7 +280,7 @@ export function Chat() {
                 <LogoMark className="mt-0.5 size-7 shrink-0" />
                 <div className="min-w-0 flex-1 space-y-2.5">
                   <StepList steps={streaming.steps} />
-                  {streaming.text && <p className="text-[14px] leading-relaxed whitespace-pre-wrap text-foreground/90">{streaming.text}</p>}
+                  {streaming.text && <p className="text-[14px] leading-relaxed whitespace-pre-wrap text-foreground/90">{withBold(streaming.text)}</p>}
                   <StatusLine status={streaming.status} now={now} />
                 </div>
               </div>
