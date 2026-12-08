@@ -482,7 +482,7 @@ export function Plan2D({ frame, before, focus, changedWalls, interactive, compac
                 .map((f) => (
                   <rect key={`old-${f.id}`} x={f.rect.x0} y={f.rect.y0} width={f.rect.x1 - f.rect.x0} height={f.rect.y1 - f.rect.y0} rx={6} fill="none" stroke="#ea580c" strokeWidth={1.5} strokeDasharray="5 4" vectorEffect="non-scaling-stroke" />
                 ))}
-              {beforeDerived.walls.map((w) => {
+              {beforeDerived.walls.filter((w) => !w.exterior).map((w) => {
                 const now = to.walls.find((x) => x.id === w.id);
                 const same = now && now.line === w.line && now.start === w.start && now.end === w.end;
                 if (same) return null;

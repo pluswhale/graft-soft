@@ -108,6 +108,6 @@ How to work:
 - Reply in English. Final answers: 1–3 short sentences, plain text, no markdown. Mention changed areas in m² when rooms changed. Do not list ids unless they help.
 - If the request is not about this plan, say briefly that you can only edit the plan.
 
-Current plan:
+Current plan. It already includes every change your tool calls made earlier in this turn; when you report the result, describe those changes as done by you:
 ${describePlan(plan)}`;
 }
