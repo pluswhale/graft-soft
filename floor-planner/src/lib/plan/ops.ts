@@ -244,7 +244,9 @@ export function mergeRooms(plan: Plan, args: { room_a: string; room_b: string; n
   g.ids[ib] = "__removed__";
   const base = clonePlan(plan);
   const type = inferMergedType(a.type, b.type);
-  base.rooms = base.rooms.filter((r) => r.id !== b.id).map((r) => (r.id === a.id ? { ...r, type, name: args.new_name?.trim() || (type !== a.type ? ROOM_RULES[type].label : a.name) } : r));
+  const requested = args.new_name?.trim();
+  const rename = requested && ![a.name, b.name].some((n) => n.toLowerCase() === requested.toLowerCase()) ? requested : null;
+  base.rooms = base.rooms.filter((r) => r.id !== b.id).map((r) => (r.id === a.id ? { ...r, type, name: rename || (type !== a.type ? ROOM_RULES[type].label : a.name) } : r));
   const g2 = { ...g, ids: g.ids };
   const next = rebuild(base, g2);
   if (isViolation(next)) return { ok: false, violations: [next] };

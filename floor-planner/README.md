@@ -83,6 +83,8 @@ The server layer is the same as in the AI Knowledge Assistant demo.
 | Evals | Strictly one command at a time, paced so the average stays under `ADAPTION_RPM`. Stop button. |
 | Last resort | If the wait budget runs out: "Demo is at capacity, try again in a minute" banner. Evals then show the saved reference run. |
 
+Checked on 2026-12-08 on the production deployment: 35 parallel chat requests from one machine all finished with a tool call; 20 of them streamed a "queued/retrying" notice first, the slowest took 30 s, and none returned a 429.
+
 Limitation: the token bucket is in memory, per server instance. On Vercel several instances can run at once and do not share the bucket; the retries cover that case.
 
 ## Evals
