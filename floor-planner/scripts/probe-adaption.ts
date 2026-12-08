@@ -54,9 +54,10 @@ async function runAgent(model: string, plan: Plan, request: string) {
   let answer = "";
   let llmCalls = 0;
   let cost = 0;
+  let rejected = false;
   const started = Date.now();
   for (let round = 0; round < 6; round++) {
-    const r = await post("/responses", { model, input, tools: TOOLS, tool_choice: round === 0 ? "required" : "auto", reasoning: { effort: "none" }, max_output_tokens: 1200 });
+    const r = await post("/responses", { model, input, tools: TOOLS, tool_choice: round === 0 ? "required" : rejected ? "none" : "auto", reasoning: { effort: "none" }, max_output_tokens: 1200 });
     llmCalls++;
     if (r.status !== 200) return { error: `${r.status} ${JSON.stringify(r.json).slice(0, 300)}`, calls, answer, llmCalls, ms: Date.now() - started, cost, plan: current };
     cost += ((r.json.usage as { cost?: number })?.cost ?? 0) as number;
@@ -77,6 +78,7 @@ async function runAgent(model: string, plan: Plan, request: string) {
       const exec = executeTool(current, call.name as string, args);
       current = exec.plan;
       calls.push({ name: call.name as string, args, ok: exec.ok });
+      if (!exec.ok) rejected = true;
       input.push({ type: "function_call", call_id: call.call_id, name: call.name, arguments: call.arguments });
       input.push({ type: "function_call_output", call_id: call.call_id, output: JSON.stringify(exec.output) });
     }

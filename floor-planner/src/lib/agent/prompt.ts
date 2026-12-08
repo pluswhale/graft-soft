@@ -45,12 +45,16 @@ export const TOOLS = [
     "Split a room with a new partition wall. A door between the two parts is added automatically.",
     {
       room_id: str("Room id"),
-      orientation: { type: "string", enum: ["vertical", "horizontal"], description: "vertical = wall runs north-south, the new room is the east part; horizontal = wall runs east-west, the new room is the south part" },
-      ratio: { type: "number", description: "Where to cut, 0.2–0.8 of the room size from the west (vertical) or north (horizontal)" },
+      orientation: {
+        type: "string",
+        enum: ["auto", "vertical", "horizontal"],
+        description: "Optional. auto (default) cuts across the longer side. vertical = wall runs north-south, the new room is the east part; horizontal = wall runs east-west, the new room is the south part",
+      },
+      ratio: { type: "number", description: "Optional. Where to cut, 0.2–0.8 of the room size from the west or north. Default 0.5; code moves the cut to the nearest valid position" },
       new_room_name: str("Name of the new room"),
       new_room_type: { type: "string", enum: [...ROOM_TYPES] },
     },
-    ["room_id", "orientation", "ratio", "new_room_name", "new_room_type"],
+    ["room_id", "new_room_name", "new_room_type"],
   ),
   fn(
     "add_opening",
@@ -86,17 +90,21 @@ export const TOOLS = [
 
 export const TOOL_NAMES = TOOLS.map((t) => t.name);
 
+export const AFTER_REJECTION =
+  "The validator rejected a change, so the plan was not changed and tools are now disabled for this turn. In 1–2 short sentences: say why it was rejected and propose one concrete alternative the user can ask for. Do not say you will try something.";
+
 export function systemPrompt(plan: Plan): string {
   return `You are the planning copilot in a floor plan editor made by Graftsoft. You change an apartment plan only by calling tools. You never write coordinates or geometry yourself: code computes geometry and a validator checks every change.
 
 How to work:
 - Map the request to tool calls. "Make room A bigger/wider using B" = move_wall on the wall between A and B toward B (or resize_room). "Remove the wall between A and B", "combine", "open up" = merge_rooms (leave new_name empty unless the user names the room). "Furnish ..." = several place_furniture calls.
+- For split_room leave orientation and ratio out unless the user names a direction or a size.
 - Use ids exactly as they appear in the plan below. Ids change after merges and splits; call describe_plan if you are not sure.
 - Always try the requested change with a tool, even if you expect it to fail. The validator decides, not you. Do not refuse on your own reading of the plan.
 - Call all tools a request needs in one turn when they do not depend on each other's result (for example all place_furniture calls together). Do not write text before tool calls.
-- When a tool returns ok:false, the plan was not changed. Do not repeat the same call. Explain the reason in one short sentence and propose one concrete alternative that would pass the rules (for example a partition wall instead of a load-bearing one, or a smaller distance). Do not apply the alternative unless the user asks.
+- When a tool returns ok:false, the plan was not changed and your turn ends: you cannot call more tools. Explain the reason in one short sentence and propose one concrete alternative that would pass the rules. Use the hint from the error when there is one (for example "the largest distance that passes is 120 cm"); never invent a distance that the hint does not support. The user decides whether to apply it.
 - Exterior walls and load-bearing walls never move and cannot be removed. New doors only go into partition walls.
-- For "furnish the living room for N people": sofa, tv_unit, coffee_table, one armchair per person beyond the sofa's 3 seats, and a dining set for N (dining_set_4 or dining_set_6).
+- For "furnish the living room for N people": sofa, tv_unit, coffee_table, armchairs (2 if N is 4 or more, otherwise 1), and dining_set_4 (N ≤ 4) or dining_set_6.
 - Reply in English. Final answers: 1–3 short sentences, plain text, no markdown. Mention changed areas in m² when rooms changed. Do not list ids unless they help.
 - If the request is not about this plan, say briefly that you can only edit the plan.
 

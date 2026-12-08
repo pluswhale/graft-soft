@@ -69,7 +69,7 @@ function needRoom(plan: Plan, id: string): Room | OpResult {
 
 const isRoom = (x: Room | OpResult): x is Room => "polygon" in x;
 
-export function moveWall(plan: Plan, args: { wall_id: string; toward_room_id: string; distance_cm: number }): OpResult {
+function moveWallOnce(plan: Plan, args: { wall_id: string; toward_room_id: string; distance_cm: number }): OpResult {
   const d = derive(plan);
   const wall = d.walls.find((w) => w.id === args.wall_id);
   if (!wall) return fail("not_found", `Wall "${args.wall_id}" does not exist.`, "Use describe_plan to see wall ids.");
@@ -116,7 +116,7 @@ export function moveWall(plan: Plan, args: { wall_id: string; toward_room_id: st
 
 type Side = "north" | "south" | "east" | "west";
 
-export function resizeRoom(plan: Plan, args: { room_id: string; side: Side; delta_cm: number }): OpResult {
+function resizeRoomOnce(plan: Plan, args: { room_id: string; side: Side; delta_cm: number }): OpResult {
   const room = needRoom(plan, args.room_id);
   if (!isRoom(room)) return room;
   if (!["north", "south", "east", "west"].includes(args.side)) return fail("invalid_argument", "side must be north, south, east or west.");
@@ -184,6 +184,36 @@ export function resizeRoom(plan: Plan, args: { room_id: string; side: Side; delt
   );
 }
 
+const SEARCHABLE = new Set<Violation["code"]>(["min_area", "min_width", "geometry", "opening_invalid", "unreachable", "out_of_room", "furniture_collision", "furniture_blocks_door"]);
+
+function withLargestValid(result: OpResult, distance: number, attempt: (d: number) => OpResult, unit: string): OpResult {
+  if (result.ok || !result.violations.some((v) => SEARCHABLE.has(v.code)) || result.violations.some((v) => v.code === "load_bearing")) return result;
+  for (let d = distance - CELL; d >= CELL; d -= CELL) {
+    if (attempt(d).ok) {
+      return { ok: false, violations: [{ ...result.violations[0], hint: `The largest ${unit} that passes all rules is ${d} cm.` }, ...result.violations.slice(1)] };
+    }
+  }
+  const blocker = result.violations.find((v) => v.code === "out_of_room" || v.code === "furniture_collision" || v.code === "opening_invalid");
+  return {
+    ok: false,
+    violations: [
+      { ...result.violations[0], hint: blocker ? `No distance works in this direction until the blocking item is moved or removed. ${result.violations[0].hint ?? ""}`.trim() : "No distance works in this direction." },
+      ...result.violations.slice(1),
+    ],
+  };
+}
+
+export function moveWall(plan: Plan, args: { wall_id: string; toward_room_id: string; distance_cm: number }): OpResult {
+  const distance = snap(Math.abs(args.distance_cm));
+  return withLargestValid(moveWallOnce(plan, args), distance, (d) => moveWallOnce(plan, { ...args, distance_cm: d }), "distance");
+}
+
+export function resizeRoom(plan: Plan, args: { room_id: string; side: Side; delta_cm: number }): OpResult {
+  const delta = snap(args.delta_cm);
+  const sign = Math.sign(delta) || 1;
+  return withLargestValid(resizeRoomOnce(plan, args), Math.abs(delta), (d) => resizeRoomOnce(plan, { ...args, delta_cm: sign * d }), "change");
+}
+
 function inferMergedType(a: RoomType, b: RoomType): RoomType {
   const pair = new Set([a, b]);
   if (pair.has("kitchen") && (pair.has("living") || pair.has("kitchen_living"))) return "kitchen_living";
@@ -244,23 +274,9 @@ function uniqueRoomId(plan: Plan, name: string) {
   return id;
 }
 
-export function splitRoom(
-  plan: Plan,
-  args: { room_id: string; orientation: "vertical" | "horizontal"; ratio: number; new_room_name: string; new_room_type: RoomType },
-): OpResult {
-  const room = needRoom(plan, args.room_id);
-  if (!isRoom(room)) return room;
-  if (!ROOM_TYPES.includes(args.new_room_type)) return fail("invalid_argument", `new_room_type must be one of: ${ROOM_TYPES.join(", ")}.`);
-  const ratio = Number(args.ratio);
-  if (!(ratio >= 0.2 && ratio <= 0.8)) return fail("invalid_argument", "ratio must be between 0.2 and 0.8.");
-  const d = derive(plan);
-  const info = d.rooms.find((r) => r.id === room.id)!;
-  const vertical = args.orientation === "vertical";
-  const [lo, hi] = vertical ? [info.bbox.x0, info.bbox.x1] : [info.bbox.y0, info.bbox.y1];
-  const cut = snap(lo + (hi - lo) * ratio);
+function splitAt(plan: Plan, room: Room, d: ReturnType<typeof derive>, vertical: boolean, cut: number, newId: string, newRoom: Room, remainingType: RoomType): OpResult {
   const g = cloneGrid(d.grid);
   const index = g.ids.indexOf(room.id);
-  const newId = uniqueRoomId(plan, args.new_room_name || ROOM_RULES[args.new_room_type].label);
   g.ids.push(newId);
   const newIndex = g.ids.length - 1;
   for (let k = 0; k < g.owner.length; k++) {
@@ -270,10 +286,10 @@ export function splitRoom(
     if ((vertical ? i : j) * CELL >= cut) g.owner[k] = newIndex;
   }
   const base = clonePlan(plan);
-  base.rooms.push({ id: newId, name: args.new_room_name?.trim() || ROOM_RULES[args.new_room_type].label, type: args.new_room_type, polygon: [] });
+  base.rooms = base.rooms.map((r) => (r.id === room.id && remainingType !== r.type ? { ...r, type: remainingType, name: ROOM_RULES[remainingType].label } : r));
+  base.rooms.push(newRoom);
   const next = rebuild(base, g);
   if (isViolation(next)) return { ok: false, violations: [next] };
-
   const nd = derive(next);
   const newWall = nd.walls.filter((w) => (w.a === room.id && w.b === newId) || (w.b === room.id && w.a === newId)).sort((p, q) => wallLength(q) - wallLength(p))[0];
   if (!newWall) return fail("geometry", "The split did not produce a wall between the two parts.");
@@ -293,13 +309,43 @@ export function splitRoom(
       return {
         ok: true,
         plan: attempt,
-        summary: `Split ${room.name} with a new partition ${newWall.id} and created ${attempt.rooms.find((r) => r.id === newId)!.name} (id ${newId}) with an 80 cm door ${door.id}.`,
+        summary: `Split ${room.name} with a new partition ${newWall.id} at ${vertical ? "x" : "y"}=${cut} and created ${newRoom.name} (id ${newId}) with an 80 cm door ${door.id}.${remainingType !== room.type ? ` The rest is now a ${ROOM_RULES[remainingType].label.toLowerCase()}.` : ""}`,
         focus: [room.id, newId],
       };
     }
     lastViolations = violations;
   }
   return { ok: false, violations: dedupe(lastViolations.length ? lastViolations : [{ code: "geometry", message: "There is no room for a door in the new wall." }]) };
+}
+
+export function splitRoom(
+  plan: Plan,
+  args: { room_id: string; orientation?: "auto" | "vertical" | "horizontal"; ratio?: number; new_room_name: string; new_room_type: RoomType },
+): OpResult {
+  const room = needRoom(plan, args.room_id);
+  if (!isRoom(room)) return room;
+  if (!ROOM_TYPES.includes(args.new_room_type)) return fail("invalid_argument", `new_room_type must be one of: ${ROOM_TYPES.join(", ")}.`);
+  const ratio = args.ratio === undefined || args.ratio === null ? 0.5 : Number(args.ratio);
+  if (!(ratio >= 0.2 && ratio <= 0.8)) return fail("invalid_argument", "ratio must be between 0.2 and 0.8.");
+  const d = derive(plan);
+  const info = d.rooms.find((r) => r.id === room.id)!;
+  const vertical = args.orientation === "vertical" || (args.orientation !== "horizontal" && info.bbox.x1 - info.bbox.x0 > info.bbox.y1 - info.bbox.y0);
+  const [lo, hi] = vertical ? [info.bbox.x0, info.bbox.x1] : [info.bbox.y0, info.bbox.y1];
+  const newId = uniqueRoomId(plan, args.new_room_name || ROOM_RULES[args.new_room_type].label);
+  const newRoom: Room = { id: newId, name: args.new_room_name?.trim() || ROOM_RULES[args.new_room_type].label, type: args.new_room_type, polygon: [] };
+  const remainingType: RoomType = room.type === "kitchen_living" ? (args.new_room_type === "kitchen" ? "living" : args.new_room_type === "living" ? "kitchen" : room.type) : room.type;
+  const target = snap(lo + (hi - lo) * ratio);
+  const reach = Math.round(((hi - lo) * 0.15) / CELL) * CELL;
+  let first: OpResult | null = null;
+  for (let off = 0; off <= reach; off += CELL) {
+    for (const cut of off ? [target + off, target - off] : [target]) {
+      if (cut <= lo + 100 || cut >= hi - 100) continue;
+      const r = splitAt(plan, room, d, vertical, cut, newId, newRoom, remainingType);
+      if (r.ok) return off ? { ...r, summary: `${r.summary} The requested position was moved by ${off} cm to keep the plan valid.` } : r;
+      first ??= r;
+    }
+  }
+  return first ?? fail("geometry", `${room.name} is too small to split this way.`);
 }
 
 export function addOpening(plan: Plan, args: { wall_id: string; type: "door" | "window"; width_cm: number; position?: number }): OpResult {

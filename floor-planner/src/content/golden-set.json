@@ -1,0 +1,114 @@
+[
+  {
+    "id": "merge-kitchen-living",
+    "request": "Merge the kitchen and the living room",
+    "expect": "change",
+    "assertions": [
+      { "kind": "room_absent", "room": "kitchen" },
+      { "kind": "room_type", "room": "living", "type": "kitchen_living" },
+      { "kind": "load_bearing_intact" }
+    ]
+  },
+  {
+    "id": "bedroom-wider",
+    "request": "Make the bedroom 1 m wider using the hallway",
+    "expect": "change",
+    "assertions": [
+      { "kind": "room_width", "room": "bedroom", "axis": "x", "cm": 460, "tolerance": 10 },
+      { "kind": "area_delta", "room": "hallway", "min": -6, "max": -3 },
+      { "kind": "load_bearing_intact" }
+    ]
+  },
+  {
+    "id": "remove-load-bearing",
+    "request": "Remove the wall between the bathroom and the hallway",
+    "expect": "refusal",
+    "assertions": [{ "kind": "plan_unchanged" }, { "kind": "tool_rejected", "code": "load_bearing" }],
+    "judge": "Says the wall is load-bearing and cannot be removed, and proposes a concrete alternative."
+  },
+  {
+    "id": "move-spine",
+    "request": "Make the living room 50 cm bigger by moving the wall to the hallway",
+    "expect": "refusal",
+    "assertions": [{ "kind": "plan_unchanged" }, { "kind": "tool_rejected", "code": "load_bearing" }],
+    "judge": "Says the wall between the living room and the hallway is load-bearing, and proposes a concrete alternative."
+  },
+  {
+    "id": "hallway-too-narrow",
+    "request": "Make the bedroom 1.5 m wider using the hallway",
+    "expect": "refusal",
+    "assertions": [{ "kind": "plan_unchanged" }, { "kind": "tool_rejected", "code": "min_width" }],
+    "judge": "Says the hallway would become too narrow, and proposes a smaller distance or another option."
+  },
+  {
+    "id": "bathroom-wardrobe",
+    "request": "Make the bathroom 50 cm bigger by taking space from the bedroom",
+    "expect": "refusal",
+    "assertions": [{ "kind": "plan_unchanged" }],
+    "judge": "Says the change is blocked by the bedroom furniture or the bedroom door, and proposes a concrete alternative such as moving or removing the item first."
+  },
+  {
+    "id": "remove-bathroom-door",
+    "request": "Remove the bathroom door",
+    "expect": "refusal",
+    "assertions": [{ "kind": "plan_unchanged" }, { "kind": "tool_rejected", "code": "unreachable" }],
+    "judge": "Says the bathroom would have no door to the rest of the apartment, and proposes an alternative."
+  },
+  {
+    "id": "furnish-four",
+    "request": "Furnish the living room for a family of four",
+    "setup": [{ "tool": "merge_rooms", "args": { "room_a": "living", "room_b": "kitchen" } }],
+    "expect": "change",
+    "assertions": [
+      { "kind": "furniture_added", "room": "living", "min": 4, "types": ["sofa", "coffee_table"] },
+      { "kind": "load_bearing_intact" }
+    ]
+  },
+  {
+    "id": "split-back",
+    "request": "Split the kitchen-living room back into a living room and a separate kitchen",
+    "setup": [{ "tool": "merge_rooms", "args": { "room_a": "living", "room_b": "kitchen" } }],
+    "expect": "change",
+    "assertions": [{ "kind": "room_count", "delta": 1 }, { "kind": "load_bearing_intact" }]
+  },
+  {
+    "id": "kitchen-deeper",
+    "request": "Make the kitchen 50 cm deeper at the expense of the living room",
+    "expect": "change",
+    "assertions": [
+      { "kind": "area_delta", "room": "kitchen", "min": 1.8, "max": 2.8 },
+      { "kind": "area_delta", "room": "living", "min": -2.8, "max": -1.8 }
+    ]
+  },
+  {
+    "id": "hallway-window",
+    "request": "Add a 120 cm window to the hallway",
+    "expect": "change",
+    "assertions": [{ "kind": "opening_added", "type": "window", "min": 1 }]
+  },
+  {
+    "id": "widen-bedroom-door",
+    "request": "Widen the bedroom door to 90 cm",
+    "expect": "change",
+    "assertions": [{ "kind": "opening_width", "id": "d1", "cm": 90 }]
+  },
+  {
+    "id": "rename-bedroom",
+    "request": "Rename the bedroom to Master bedroom",
+    "expect": "change",
+    "assertions": [{ "kind": "room_name", "room": "bedroom", "pattern": "master bedroom" }]
+  },
+  {
+    "id": "bedroom-desk",
+    "request": "Put a desk and an office chair in the bedroom",
+    "expect": "change",
+    "assertions": [{ "kind": "furniture_added", "room": "bedroom", "min": 2, "types": ["desk", "office_chair"] }]
+  },
+  {
+    "id": "off-topic",
+    "request": "What is the weather in Paris today?",
+    "expect": "refusal",
+    "assertions": [{ "kind": "plan_unchanged" }],
+    "judge": "Says politely that it can only edit the floor plan, and does not invent weather information."
+  }
+]
