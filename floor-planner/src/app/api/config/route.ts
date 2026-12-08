@@ -6,6 +6,7 @@ export function GET() {
     chatModel: config.chatModel,
     judgeModel: config.judgeModel,
     rpm: config.rpm,
+    ipLimit: config.ipLimitPerMinute,
   };
   return Response.json(body);
 }

@@ -80,7 +80,7 @@ The server layer is the same as in the AI Knowledge Assistant demo.
 | Retries | 429 and 5xx are retried with exponential backoff and jitter, never shorter than `Retry-After` (or `x-ratelimit-reset`). |
 | Streaming status | While a request waits, the server streams a `retry` event. The chat shows "Busy, retrying in Ns…" and the trace shows a "Rate limited" step. |
 | Client | Send is disabled while a request runs, 400 ms debounce, a 4 s minimum interval with a "Cooling down" timer, 30 messages per session. |
-| Evals | Strictly one command at a time, paced so the average stays under `ADAPTION_RPM`. Stop button. |
+| Evals | Strictly one command at a time, paced to 80% of the lower of `ADAPTION_RPM` and `IP_LIMIT_PER_MINUTE`. A "too many requests" answer pauses for `Retry-After` and retries the command. Stop button. |
 | Last resort | If the wait budget runs out: "Demo is at capacity, try again in a minute" banner. Evals then show the saved reference run. |
 
 Checked on 2026-12-08 on the production deployment: 35 parallel chat requests from one machine all finished with a tool call; 20 of them streamed a "queued/retrying" notice first, the slowest took 30 s, and none returned a 429.
@@ -99,9 +99,9 @@ The golden set (`src/content/golden-set.json`) has 15 commands on the sample pla
 | Steps per request | Tool calls per command, average. |
 | Latency, cost | From the trace; cost is in Adaption credits (`cr`), as reported by `/responses`. |
 
-Reference run (`public/evals/reference-run.json`, 2026-12-08, `glm-5.2` + `deepseek-v4-flash` judge): 15/15 commands pass, 15/15 valid plans, 6/6 correct refusals, 1.4 tool calls per command, average latency 2.6 s (p95 4.4 s), 30 LLM calls + 6 judge calls, 0.047 credits for the whole run, 81 s wall time.
+Reference run (`public/evals/reference-run.json`, 2026-12-08, `glm-5.2` + `deepseek-v4-flash` judge): 15/15 commands pass, 15/15 valid plans, 6/6 correct refusals, 1.5 tool calls per command, average latency 2.3 s (p95 4.4 s), 31 LLM calls + 6 judge calls, 0.041 credits for the whole run, 84 s wall time.
 
-How we got there (same day, same set): the first run passed 12/15. The model sometimes applied its own "alternative" after a rejection (moved a wall 120 cm instead of 150 cm, or deleted a wardrobe to make room), and `split_room` failed when the requested cut landed on a door. Fixes: the turn ends after a rejection (`tool_choice: "none"`), rejected wall moves and resizes return the largest distance that passes, and `split_room` moves the cut to the nearest valid position. The next runs passed 13/15 and then 15/15. Results vary from run to run because the model is not deterministic.
+How we got there (same day, same set): the first run passed 12/15. The model sometimes applied its own "alternative" after a rejection (moved a wall 120 cm instead of 150 cm, or deleted a wardrobe to make room), and `split_room` failed when the requested cut landed on a door. Fixes: the turn ends after a rejection (`tool_choice: "none"`), rejected wall moves and resizes return the largest distance that passes, and `split_room` moves the cut to the nearest valid position. The next runs passed 13/15 and then 15/15. One more fix after that: the system prompt now describes the plan at the start of the request (later rounds used to send the already changed plan, and the model sometimes said "the rooms were already merged"); the saved run is from after this fix. Results vary from run to run because the model is not deterministic.
 
 `pnpm exec tsx scripts/run-evals.ts [--save]` runs the same golden set from Node against a running dev server (`EVAL_BASE_URL`, default `http://localhost:3100`). The set is small and written by the same team as the validator, so the numbers show that the pipeline works, not how it would do on real users' requests.
 
@@ -119,7 +119,7 @@ Same key and base URL as the first demo (rate limit 50 requests per minute, `Ret
 
 | Check | Result |
 | --- | --- |
-| Single call, 12 function tools, strict JSON schemas | `glm-5.2` returns the right call (`merge_rooms {room_a: living, room_b: kitchen}`) in 1.3–1.7 s, ~3k input tokens |
+| Single call, 12 function tools, JSON schemas | `glm-5.2` returns the right call (`merge_rooms {room_a: living, room_b: kitchen}`) in 1.3–1.7 s, ~3k input tokens |
 | Several calls in one response (streaming) | "Furnish the living room for four" returns 5 `function_call` items in one response |
 | Multi-step loop, 4 demo scenarios × 2 runs | 8/8. Merge and wall move: 2 LLM calls, ~2 s. Furnishing: 2–3 LLM calls, 3–5 s |
 | Load-bearing refusal | Without `tool_choice: "required"` the model refused on its own (it reads "load-bearing" in the plan summary), so the validator never ran. With `required` on the first call, the refusal comes from the validator: 2/2 |

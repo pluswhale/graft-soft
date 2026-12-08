@@ -13,7 +13,14 @@ export const GOLDEN_SET = golden as EvalCase[];
 
 export type EvalProgress = { kind: "running"; index: number } | { kind: "pausing"; index: number; until: number } | { kind: "idle" };
 
-export class EvalCapacityError extends Error {}
+export class EvalCapacityError extends Error {
+  constructor(
+    public readonly kind: "capacity" | "too_many_requests",
+    public readonly retryAfterSec = 60,
+  ) {
+    super(kind);
+  }
+}
 
 const sleep = (ms: number, signal: AbortSignal) =>
   new Promise<void>((resolve, reject) => {
@@ -102,7 +109,7 @@ export async function runCase(
   const before = startPlan(c);
   const started = Date.now();
   const agent = await runAgent({ request: c.request, history: [], plan: before, signal: options.signal, endpoint: options.chatEndpoint });
-  if (agent.error?.code === "capacity" || agent.error?.code === "too_many_requests") throw new EvalCapacityError("capacity");
+  if (agent.error?.code === "capacity" || agent.error?.code === "too_many_requests") throw new EvalCapacityError(agent.error.code, agent.error.retryAfterSec);
   const rejected = agent.steps.flatMap((s) => (s.status === "rejected" ? (s.violations ?? []).map((v) => v.code) : []));
   const assertions = c.assertions.map((a) => checkAssertion(a, before, agent.plan, rejected));
   const validPlan = validate(agent.plan, before).length === 0 || !agent.changed;
@@ -121,7 +128,8 @@ export async function runCase(
       signal: options.signal,
     });
     calls++;
-    if (res.status === 503 || res.status === 429) throw new EvalCapacityError("capacity");
+    if (res.status === 503) throw new EvalCapacityError("capacity");
+    if (res.status === 429) throw new EvalCapacityError("too_many_requests", ((await res.json().catch(() => ({}))) as { retryAfterSec?: number }).retryAfterSec);
     if (res.ok) {
       const body = (await res.json()) as JudgeResponse;
       judge = { pass: body.verdict.pass, reasoning: body.verdict.reasoning };
@@ -169,7 +177,20 @@ export async function runEvals(options: {
     for (const [index, c] of cases.entries()) {
       options.onProgress({ kind: "running", index });
       const itemStarted = Date.now();
-      const { result, calls } = await runCase(c, options);
+      let attempt = 0;
+      let outcome: Awaited<ReturnType<typeof runCase>> | null = null;
+      while (!outcome) {
+        try {
+          outcome = await runCase(c, options);
+        } catch (error) {
+          if (!(error instanceof EvalCapacityError) || error.kind !== "too_many_requests" || attempt++ >= 2) throw error;
+          const wait = (error.retryAfterSec + 1) * 1000;
+          options.onProgress({ kind: "pausing", index, until: Date.now() + wait });
+          await sleep(wait, options.signal);
+          options.onProgress({ kind: "running", index });
+        }
+      }
+      const { result, calls } = outcome;
       run.results.push(result);
       await options.onResult?.(run);
       if (index < cases.length - 1) {

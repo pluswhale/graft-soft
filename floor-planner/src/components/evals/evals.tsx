@@ -179,7 +179,7 @@ export function Evals() {
     setProgress({ kind: "running", index: 0 });
     try {
       await runEvals({
-        rpm: appConfig.rpm,
+        rpm: Math.min(appConfig.rpm, appConfig.ipLimit) * 0.8,
         model: appConfig.chatModel,
         judgeModel: appConfig.judgeModel,
         signal: controller.signal,
@@ -236,7 +236,7 @@ export function Evals() {
                 Judge <span className="font-mono text-foreground">{appConfig.judgeModel}</span>
               </span>
               <span className="rounded-md border bg-card px-2 py-1">
-                Sequential · paced to <span className="font-mono text-foreground">{appConfig.rpm}</span> requests/min
+                Sequential · paced to <span className="font-mono text-foreground">{Math.round(Math.min(appConfig.rpm, appConfig.ipLimit) * 0.8)}</span> requests/min
               </span>
             </>
           )}

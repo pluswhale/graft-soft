@@ -53,6 +53,7 @@ export interface AppConfig {
   chatModel: string;
   judgeModel: string;
   rpm: number;
+  ipLimit: number;
 }
 
 export const LIMITS = {

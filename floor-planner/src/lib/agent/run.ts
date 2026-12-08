@@ -96,7 +96,7 @@ export async function runAgent(options: AgentOptions): Promise<AgentResult> {
       res = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ input, plan, toolChoice }),
+        body: JSON.stringify({ input, plan: options.plan, toolChoice }),
         signal,
       });
     } catch (e) {
