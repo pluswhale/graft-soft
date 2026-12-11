@@ -37,7 +37,7 @@ export function CaseHero({ locale, fm, copy, newTabLabel }: CaseHeroProps) {
         </Link>
 
         <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 font-mono text-[0.75rem] uppercase tracking-[0.12em] text-ink-muted" {...reveal()}>
-          <span>[ {copy.caseLabel} 01 ]</span>
+          <span>[ {copy.caseLabel} {String(fm.order).padStart(2, "0")} ]</span>
           <span className="inline-flex items-center gap-2 rounded-full border border-violet/30 bg-violet/[0.07] px-3 py-1 font-sans text-[0.75rem] font-semibold normal-case tracking-normal text-violet-ink">
             <span aria-hidden className="size-1.5 rounded-full bg-violet" />
             {badge}
