@@ -1,0 +1,178 @@
+---
+title: "COST//FORGE: an expense tracker with an AI assistant"
+slug: "cost-forge"
+locale: "en"
+excerpt: "An expense tracker where a receipt photo or a phrase like “add coffee 250” becomes journal entries. The model only proposes a plan; the backend validates it and writes the data."
+status: "concept"
+category: "AI Automation"
+industry: "Personal finance"
+year: 2026
+
+cover:
+  src: "/images/cases/cost-forge/cover.webp"
+  alt: "COST//FORGE: the dashboard in the dark NEON CORE theme, the same dashboard in light SLATE LIGHT, and a receipt parsed by the assistant"
+
+hero:
+  src: "/images/cases/cost-forge/assistant-receipt.webp"
+  alt: "FORGE//AI parsed a receipt photo: four lines with quantity, weight and a 692.45 ₽ total went straight into the expense journal"
+
+demoUrl: "https://cost-forge.graftsoft.com"
+video:
+  src: "/videos/cases/cost-forge/demo.mp4"
+  poster: "/images/cases/cost-forge/video-poster.webp"
+  duration: "1:18"
+
+gallery:
+  - src: "/images/cases/cost-forge/assistant-receipt.webp"
+    alt: "FORGE//AI chat: a receipt photo, a line-by-line summary and an “Expenses added: 4” card with amounts in Belarusian rubles"
+    caption: "A receipt photo becomes journal lines with quantity, weight and purchase date in a few seconds"
+  - src: "/images/cases/cost-forge/assistant-command.webp"
+    alt: "The command “Add coffee 250 rubles and a taxi 18 BYN” and a card with two added expenses in different categories"
+    caption: "One phrase, several expenses, each in its own currency and category"
+  - src: "/images/cases/cost-forge/dashboard.webp"
+    alt: "Dashboard in the NEON CORE theme: 30-day spend, average purchase, top category and a list of expiring items"
+    caption: "The dashboard after loading demo data in one click"
+  - src: "/images/cases/cost-forge/dashboard-forecast.webp"
+    alt: "Dashboard charts: daily spend, category shares, top items and recent transactions"
+    caption: "Daily spend, category shares and a month forecast at the current pace"
+  - src: "/images/cases/cost-forge/expenses-filter.webp"
+    alt: "The Expenses journal filtered to 90 days and the Groceries category, with a total for the selection"
+    caption: "Expenses is a financial journal with filters by period, category and amount"
+  - src: "/images/cases/cost-forge/expiries.webp"
+    alt: "The Expiries section: cards for subscriptions, groceries and belongings with an “Active” status and an “active until” date"
+    caption: "Expiries tracks best-before dates, subscriptions and warranties"
+  - src: "/images/cases/cost-forge/expiries-filter.webp"
+    alt: "The Expiring tab in Expiries: four items that run out in the next few days"
+    caption: "The Expiring tab shows what to buy or renew next"
+  - src: "/images/cases/cost-forge/themes.webp"
+    alt: "The themes page: a custom theme builder and five built-in themes, with NEON CORE active"
+    caption: "Five built-in themes and a builder for your own; colors are stored as CSS variables"
+  - src: "/images/cases/cost-forge/dashboard-slate.webp"
+    alt: "The same dashboard in the light SLATE LIGHT theme"
+    caption: "The light SLATE LIGHT theme switches instantly, without a reload"
+  - src: "/images/cases/cost-forge/onboarding.webp"
+    alt: "Step 9 of the 20-step built-in tour: a highlighted card in Expiries and a tooltip with a bullet list"
+    caption: "A 20-step tour walks through every section and resumes where you left off"
+  - src: "/images/cases/cost-forge/admin.webp"
+    alt: "Admin console: counts of expenses, tracked items and users, database size, database tables and quick actions"
+    caption: "The admin console is locked by a key that is set only on the server in production"
+
+architecture:
+  src: "/images/cases/cost-forge/architecture.webp"
+  alt: "Architecture: a Next.js web app, a NestJS and Prisma API that builds the prompt, an Adaption Labs model that returns a JSON plan, and a backend that validates it and writes to PostgreSQL"
+
+metrics:
+  - value: "45/45"
+    label: "Scenarios passed (15 × 3 runs)"
+  - value: "48/48"
+    label: "Items with the right amount, quantity and category"
+  - value: "4.0 s"
+    label: "Average receipt parse, p95 5.5 s"
+  - value: "1.4 s"
+    label: "Average text command, p95 3.1 s"
+metricsNote: "Measured on 11 Dec 2026 on a reference set: 12 text commands in Russian and English and 3 synthetic receipts, each scenario run 3 times through the API with the gemma-4-31b-it model. The receipts were rendered by a script, so 100% is an upper bound, not the accuracy to expect on phone photos. In a separate probe, one vision request out of four hung until the 90-second timeout."
+
+services: [AI Automation, LLM Integration, Web Development]
+technologies: [TypeScript, Next.js, React, Tailwind CSS, NestJS, Prisma, PostgreSQL, Supabase, Adaption Labs API, Vercel, Render]
+tags: [AI, Vision, Receipt parsing, Evals, Full-stack]
+
+featured: true
+order: 2
+
+seo:
+  title: "COST//FORGE: an expense tracker with AI receipt parsing | Graftsoft"
+  description: "Concept case: an expense and expiry tracker with an AI assistant that parses receipt photos and commands in Russian and English. The model proposes a JSON plan, the backend validates and writes. Live demo and real metrics included."
+  ogImage: "/images/cases/cost-forge/og.png"
+---
+
+<Chapter id="problem" index="A" layout="statement" label="Problem" title="People stop tracking expenses because typing them in is tedious">
+
+A receipt has to be retyped line by line, each item needs a category, and purchases in another currency need converting. After a week receipts pile up; after a month tracking is abandoned. Expiry dates live elsewhere: best-before dates, subscription renewals, warranties are kept in someone's head or in reminders.
+
+Plugging in a chatbot “with database access” is risky too. The model can get an amount wrong, invent an item or delete the wrong record, and the user has no time to check.
+
+</Chapter>
+
+<Chapter id="solution" index="B" layout="wide" label="Solution" title="An assistant that keeps the journal for you but never touches the data itself">
+
+<Features>
+
+<Feature title="Receipt photo straight to the journal" image="/images/cases/cost-forge/assistant-receipt.webp" alt="A parsed receipt: four lines and a card of added expenses">
+FORGE//AI reads items, quantities, weighed goods and discounts, skips VAT and payment lines, and uses the date from the receipt.
+</Feature>
+
+<Feature title="Commands in plain words" image="/images/cases/cost-forge/assistant-command.webp" alt="A command to add coffee and a taxi and a card with two expenses">
+“Add coffee 250 rubles and a taxi 18 BYN”, “delete the last expense”, “how much did I spend on coffee?” — in Russian and English.
+</Feature>
+
+<Feature title="Deletes only with confirmation" image="/images/cases/cost-forge/expenses.webp" alt="The Expenses journal: transactions with date, category, note and amount">
+When exactly one expense matches, the assistant deletes it at once and shows what it removed. When several match, it asks for confirmation.
+</Feature>
+
+<Feature title="Expenses and expiries in one place" image="/images/cases/cost-forge/expiries-filter.webp" alt="The Expiring tab in the Expiries section">
+Any purchase becomes a tracked expiry in one click: a best-before date, a subscription or a warranty.
+</Feature>
+
+<Feature title="Five themes and two languages" image="/images/cases/cost-forge/dashboard-slate.webp" alt="The dashboard in the light SLATE LIGHT theme">
+Dark NEON CORE, light SLATE LIGHT and custom themes. The interface, the tour and the assistant's replies are in Russian and English.
+</Feature>
+
+</Features>
+
+<Callout tone="concept">
+This is a concept we built as an R&D project. There is no client: the demo data is an example, the receipts are generated by a script and the shops are fictional. Everything in the demo is real and works, including the model calls.
+</Callout>
+
+</Chapter>
+
+<Chapter id="how-it-works" index="C" label="How it works" title="Four decisions the project rests on">
+
+<Diagram src="/images/cases/cost-forge/architecture.webp" alt="Architecture: a Next.js web app, a NestJS and Prisma API, an Adaption Labs model returning a JSON plan, data in PostgreSQL" />
+
+<Decision n="0.1" title="The model proposes a plan, the backend decides">
+The model does not call tools and never sees the database. It returns one JSON object: the reply text, items to add and ids to delete. The backend normalizes currency, date and weighed goods, writes expenses through the same service as manual entry, and deletes only this visitor's records. The format works with any chat model, even one without tool calling.
+</Decision>
+
+<Decision n="0.2" title="Money is stored in one base currency">
+All amounts are stored in rubles as Decimal(12,2). Belarusian rubles, dollars and euros are calculated for display at the National Bank of Belarus rate, cached for 6 hours, so switching currency in the interface never touches the data. There is no sign-up: an anonymous visitor is identified by the X-Client-Id header, and every request is scoped to their data.
+</Decision>
+
+<Decision n="0.3" title="Two independent apps">
+The Next.js web app deploys to Vercel, the NestJS and Prisma API to Render, and the database is PostgreSQL on Supabase. The Adaption Labs key lives only on the server, each visitor is limited to 20 requests a minute, and model calls time out after 90 seconds. Prisma migrations are applied on every deploy.
+</Decision>
+
+<Decision n="0.4" title="Themes are variables, languages are dictionaries">
+Colors of the five built-in and custom themes are stored in the database and applied through CSS variables that Tailwind references, so a theme switch is instant and re-renders nothing. Translations are our own dictionary of 462 keys per language, and a script checks that both languages match.
+</Decision>
+
+We tested the assistant on a reference set: 15 scenarios, from “add coffee” to a receipt with a per-line discount, each run three times through the API. A separate script probed the external API directly: latency, error codes and timeout behavior.
+
+<Metrics />
+
+</Chapter>
+
+<Chapter id="demo" index="D" layout="wide" tone="dark" label="Demo" title="See it in 80 seconds, or try it yourself">
+
+<Video />
+
+<Gallery />
+
+</Chapter>
+
+<Chapter id="stack" index="E" label="Stack" title="What it is built with">
+
+<TechStack />
+
+- **Interface:** Next.js 14 (App Router), React, TypeScript, Tailwind CSS, themes on CSS variables, our own i18n, Web Speech API for voice input.
+- **API:** NestJS 10, Prisma 5, class-validator, an ownership check on every record, CORS allow-list, a healthcheck for Render.
+- **LLM:** Adaption Labs API, the gemma-4-31b-it model for text and receipt photos, a strict JSON plan without tool calling.
+- **Data and infrastructure:** PostgreSQL on Supabase (pooler for the app, direct connection for migrations), web on Vercel, API on Render.
+
+</Chapter>
+
+<CaseCta
+  title="Want an assistant like this in your product?"
+  text="We start with a short call: we look at your process, find where manual entry costs the most time, and show how to measure quality before launch."
+  primary="Book a call"
+  secondary="Open live demo"
+/>
