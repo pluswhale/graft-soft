@@ -10,7 +10,7 @@ year: 2026
 
 cover:
   src: "/images/cases/cost-forge/cover.webp"
-  alt: "COST//FORGE: the dashboard in the dark NEON CORE theme, the same dashboard in light SLATE LIGHT, and a receipt parsed by the assistant"
+  alt: "COST//FORGE: the dashboard in the light SLATE LIGHT theme, the same dashboard in dark NEON CORE, and a receipt parsed by the assistant"
 
 hero:
   src: "/images/cases/cost-forge/assistant-receipt.webp"
@@ -20,7 +20,7 @@ demoUrl: "https://cost-forge.graftsoft.com"
 video:
   src: "/videos/cases/cost-forge/demo.mp4"
   poster: "/images/cases/cost-forge/video-poster.webp"
-  duration: "1:18"
+  duration: "1:17"
 
 gallery:
   - src: "/images/cases/cost-forge/assistant-receipt.webp"
@@ -30,7 +30,7 @@ gallery:
     alt: "The command “Add coffee 250 rubles and a taxi 18 BYN” and a card with two added expenses in different categories"
     caption: "One phrase, several expenses, each in its own currency and category"
   - src: "/images/cases/cost-forge/dashboard.webp"
-    alt: "Dashboard in the NEON CORE theme: 30-day spend, average purchase, top category and a list of expiring items"
+    alt: "Dashboard in the SLATE LIGHT theme: 30-day spend, average purchase, top category and a list of expiring items"
     caption: "The dashboard after loading demo data in one click"
   - src: "/images/cases/cost-forge/dashboard-forecast.webp"
     alt: "Dashboard charts: daily spend, category shares, top items and recent transactions"
@@ -45,11 +45,11 @@ gallery:
     alt: "The Expiring tab in Expiries: four items that run out in the next few days"
     caption: "The Expiring tab shows what to buy or renew next"
   - src: "/images/cases/cost-forge/themes.webp"
-    alt: "The themes page: a custom theme builder and five built-in themes, with NEON CORE active"
+    alt: "The themes page: a custom theme builder and five built-in themes, with SLATE LIGHT active"
     caption: "Five built-in themes and a builder for your own; colors are stored as CSS variables"
-  - src: "/images/cases/cost-forge/dashboard-slate.webp"
-    alt: "The same dashboard in the light SLATE LIGHT theme"
-    caption: "The light SLATE LIGHT theme switches instantly, without a reload"
+  - src: "/images/cases/cost-forge/dashboard-neon.webp"
+    alt: "The same dashboard in the dark NEON CORE theme"
+    caption: "The dark NEON CORE theme switches instantly, without a reload"
   - src: "/images/cases/cost-forge/onboarding.webp"
     alt: "Step 9 of the 20-step built-in tour: a highlighted card in Expiries and a tooltip with a bullet list"
     caption: "A 20-step tour walks through every section and resumes where you left off"
@@ -73,7 +73,7 @@ metrics:
 metricsNote: "Measured on 11 Dec 2026 on a reference set: 12 text commands in Russian and English and 3 synthetic receipts, each scenario run 3 times through the API with the gemma-4-31b-it model. The receipts were rendered by a script, so 100% is an upper bound, not the accuracy to expect on phone photos. In a separate probe, one vision request out of four hung until the 90-second timeout."
 
 services: [AI Automation, LLM Integration, Web Development]
-technologies: [TypeScript, Next.js, React, Tailwind CSS, NestJS, Prisma, PostgreSQL, Supabase, Adaption Labs API, Vercel, Render]
+technologies: [TypeScript, Next.js, React, Tailwind CSS, NestJS, Prisma, PostgreSQL, Supabase, Adaption Labs API, Vercel]
 tags: [AI, Vision, Receipt parsing, Evals, Full-stack]
 
 featured: true
@@ -113,8 +113,8 @@ When exactly one expense matches, the assistant deletes it at once and shows wha
 Any purchase becomes a tracked expiry in one click: a best-before date, a subscription or a warranty.
 </Feature>
 
-<Feature title="Five themes and two languages" image="/images/cases/cost-forge/dashboard-slate.webp" alt="The dashboard in the light SLATE LIGHT theme">
-Dark NEON CORE, light SLATE LIGHT and custom themes. The interface, the tour and the assistant's replies are in Russian and English.
+<Feature title="Five themes and two languages" image="/images/cases/cost-forge/dashboard-neon.webp" alt="The dashboard in the dark NEON CORE theme">
+Light SLATE LIGHT by default, dark NEON CORE and custom themes. The interface, the tour and the assistant's replies are in Russian and English.
 </Feature>
 
 </Features>
@@ -138,7 +138,7 @@ All amounts are stored in rubles as Decimal(12,2). Belarusian rubles, dollars an
 </Decision>
 
 <Decision n="0.3" title="Two independent apps">
-The Next.js web app deploys to Vercel, the NestJS and Prisma API to Render, and the database is PostgreSQL on Supabase. The Adaption Labs key lives only on the server, each visitor is limited to 20 requests a minute, and model calls time out after 90 seconds. Prisma migrations are applied on every deploy.
+The Next.js web app deploys to Vercel, the NestJS and Prisma API to Vercel as well (functions in Dublin, next to the database), and the database is PostgreSQL on Supabase. The Adaption Labs key lives only on the server, each visitor is limited to 20 requests a minute, and model calls time out after 90 seconds. Prisma migrations are applied on every deploy.
 </Decision>
 
 <Decision n="0.4" title="Themes are variables, languages are dictionaries">
@@ -164,9 +164,9 @@ We tested the assistant on a reference set: 15 scenarios, from “add coffee” 
 <TechStack />
 
 - **Interface:** Next.js 14 (App Router), React, TypeScript, Tailwind CSS, themes on CSS variables, our own i18n, Web Speech API for voice input.
-- **API:** NestJS 10, Prisma 5, class-validator, an ownership check on every record, CORS allow-list, a healthcheck for Render.
+- **API:** NestJS 10, Prisma 5, class-validator, an ownership check on every record, CORS allow-list, a healthcheck.
 - **LLM:** Adaption Labs API, the gemma-4-31b-it model for text and receipt photos, a strict JSON plan without tool calling.
-- **Data and infrastructure:** PostgreSQL on Supabase (pooler for the app, direct connection for migrations), web on Vercel, API on Render.
+- **Data and infrastructure:** PostgreSQL on Supabase (pooler for the app, direct connection for migrations), web and API on Vercel.
 
 </Chapter>
 

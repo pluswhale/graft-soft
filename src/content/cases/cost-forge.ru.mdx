@@ -10,7 +10,7 @@ year: 2026
 
 cover:
   src: "/images/cases/cost-forge/cover.webp"
-  alt: "COST//FORGE: дашборд в тёмной теме NEON CORE, тот же дашборд в светлой SLATE LIGHT и разобранный ассистентом чек"
+  alt: "COST//FORGE: дашборд в светлой теме SLATE LIGHT, тот же дашборд в тёмной NEON CORE и разобранный ассистентом чек"
 
 hero:
   src: "/images/cases/cost-forge/assistant-receipt.webp"
@@ -20,7 +20,7 @@ demoUrl: "https://cost-forge.graftsoft.com"
 video:
   src: "/videos/cases/cost-forge/demo.mp4"
   poster: "/images/cases/cost-forge/video-poster.webp"
-  duration: "1:18"
+  duration: "1:17"
 
 gallery:
   - src: "/images/cases/cost-forge/assistant-receipt.webp"
@@ -30,7 +30,7 @@ gallery:
     alt: "Команда «Добавь кофе 250 рублей и такси 18 BYN» и карточка с двумя добавленными тратами в разных категориях"
     caption: "Одна фраза — несколько трат, каждая в своей валюте и своей категории"
   - src: "/images/cases/cost-forge/dashboard.webp"
-    alt: "Дашборд в теме NEON CORE: траты за 30 дней, средний чек, топ-категория и список истекающих позиций"
+    alt: "Дашборд в теме SLATE LIGHT: траты за 30 дней, средний чек, топ-категория и список истекающих позиций"
     caption: "Дашборд после загрузки демо-данных в один клик"
   - src: "/images/cases/cost-forge/dashboard-forecast.webp"
     alt: "Графики дашборда: расходы по дням, доли категорий, топ позиций и последние операции"
@@ -45,11 +45,11 @@ gallery:
     alt: "Вкладка «Истекает» в разделе «Сроки»: четыре позиции, срок которых заканчивается в ближайшие дни"
     caption: "Вкладка «Истекает» показывает, что пора купить или продлить"
   - src: "/images/cases/cost-forge/themes.webp"
-    alt: "Страница тем: конструктор своей темы и пять встроенных тем, NEON CORE активна"
+    alt: "Страница тем: конструктор своей темы и пять встроенных тем, SLATE LIGHT активна"
     caption: "Пять встроенных тем и конструктор своей — цвета хранятся как CSS-переменные"
-  - src: "/images/cases/cost-forge/dashboard-slate.webp"
-    alt: "Тот же дашборд в светлой теме SLATE LIGHT"
-    caption: "Светлая тема SLATE LIGHT — переключение мгновенное, без перезагрузки"
+  - src: "/images/cases/cost-forge/dashboard-neon.webp"
+    alt: "Тот же дашборд в тёмной теме NEON CORE"
+    caption: "Тёмная тема NEON CORE — переключение мгновенное, без перезагрузки"
   - src: "/images/cases/cost-forge/onboarding.webp"
     alt: "Шаг 9 из 20 встроенного тура: подсветка карточки в «Сроках» и подсказка с маркированным списком"
     caption: "Тур из 20 шагов проводит по всем разделам и умеет продолжать с места остановки"
@@ -73,7 +73,7 @@ metrics:
 metricsNote: "Измерено 11.12.2026 на эталонном наборе: 12 текстовых команд на русском и английском и 3 синтетических чека, каждый сценарий прогнан 3 раза через API с моделью gemma-4-31b-it. Чеки отрисованы программно, поэтому 100 % — верхняя граница, а не ожидаемая точность на фото с телефона. В отдельной пробе один vision-запрос из четырёх завис до 90-секундного таймаута."
 
 services: [AI-автоматизация, Интеграция LLM, Веб-разработка]
-technologies: [TypeScript, Next.js, React, Tailwind CSS, NestJS, Prisma, PostgreSQL, Supabase, Adaption Labs API, Vercel, Render]
+technologies: [TypeScript, Next.js, React, Tailwind CSS, NestJS, Prisma, PostgreSQL, Supabase, Adaption Labs API, Vercel]
 tags: [AI, Vision, Receipt parsing, Evals, Full-stack]
 
 featured: true
@@ -113,8 +113,8 @@ FORGE//AI распознаёт позиции, количество, весов�
 Любую покупку можно одним кликом превратить в отслеживаемый срок: годность, подписку или гарантию.
 </Feature>
 
-<Feature title="Пять тем и два языка" image="/images/cases/cost-forge/dashboard-slate.webp" alt="Дашборд в светлой теме SLATE LIGHT">
-Тёмная NEON CORE, светлая SLATE LIGHT и свои темы. Интерфейс, тур и ответы ассистента — на русском и английском.
+<Feature title="Пять тем и два языка" image="/images/cases/cost-forge/dashboard-neon.webp" alt="Дашборд в тёмной теме NEON CORE">
+Светлая SLATE LIGHT по умолчанию, тёмная NEON CORE и свои темы. Интерфейс, тур и ответы ассистента — на русском и английском.
 </Feature>
 
 </Features>
@@ -138,7 +138,7 @@ FORGE//AI распознаёт позиции, количество, весов�
 </Decision>
 
 <Decision n="0.3" title="Два независимых приложения">
-Веб на Next.js деплоится на Vercel, API на NestJS и Prisma — на Render, база — PostgreSQL в Supabase. Ключ Adaption Labs живёт только на сервере, на посетителя действует лимит 20 запросов в минуту, на модель — таймаут 90 секунд. Миграции Prisma применяются при каждом деплое.
+Веб на Next.js деплоится на Vercel, API на NestJS и Prisma — тоже на Vercel (функции в Дублине, рядом с базой), база — PostgreSQL в Supabase. Ключ Adaption Labs живёт только на сервере, на посетителя действует лимит 20 запросов в минуту, на модель — таймаут 90 секунд. Миграции Prisma применяются при каждом деплое.
 </Decision>
 
 <Decision n="0.4" title="Темы — это переменные, языки — словари">
@@ -164,9 +164,9 @@ FORGE//AI распознаёт позиции, количество, весов�
 <TechStack />
 
 - **Интерфейс:** Next.js 14 (App Router), React, TypeScript, Tailwind CSS, темы на CSS-переменных, собственный i18n, Web Speech API для голосового ввода.
-- **API:** NestJS 10, Prisma 5, class-validator, проверка владельца на каждой записи, CORS по списку доменов, healthcheck для Render.
+- **API:** NestJS 10, Prisma 5, class-validator, проверка владельца на каждой записи, CORS по списку доменов, healthcheck.
 - **LLM:** Adaption Labs API, модель gemma-4-31b-it для текста и фото чеков, строгий JSON-план без tool calling.
-- **Данные и инфраструктура:** PostgreSQL в Supabase (пулер для приложения, прямое подключение для миграций), веб на Vercel, API на Render.
+- **Данные и инфраструктура:** PostgreSQL в Supabase (пулер для приложения, прямое подключение для миграций), веб и API на Vercel.
 
 </Chapter>
 
