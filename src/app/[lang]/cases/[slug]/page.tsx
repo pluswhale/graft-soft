@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getDictionary } from "@/content";
 import { caseSlugs, casePath, loadCase } from "@/content/cases";
-import { isLocale, localeMeta, locales } from "@/lib/i18n";
-import { absoluteUrl, site } from "@/lib/site";
+import { isLocale, locales } from "@/lib/i18n";
+import { caseSchema } from "@/lib/schema";
+import { pageMetadata } from "@/lib/seo";
 import { Callout, Decision, Diagram, Metrics, TechStack } from "@/components/case/Blocks";
 import { CaseCta } from "@/components/case/CaseCta";
 import { CaseHero } from "@/components/case/CaseHero";
@@ -12,7 +13,7 @@ import { ChapterRail } from "@/components/case/ChapterRail";
 import { Feature, Features } from "@/components/case/Features";
 import { Gallery } from "@/components/case/Gallery";
 import { VideoBlock } from "@/components/case/VideoBlock";
-
+import { JsonLd } from "@/components/seo/JsonLd";
 
 export function generateStaticParams() {
   return locales.flatMap((lang) => caseSlugs.map((slug) => ({ lang, slug })));
@@ -24,25 +25,14 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/cases/[slu
   const loaded = await loadCase(slug, lang);
   if (!loaded) return {};
   const { seo, excerpt, title } = loaded.frontmatter;
-  const path = casePath(lang, slug);
-  return {
+  return pageMetadata({
+    locale: lang,
+    path: `/cases/${slug}`,
     title: seo.title || title,
     description: seo.description || excerpt,
-    alternates: {
-      canonical: path,
-      languages: { ru: casePath("ru", slug), en: casePath("en", slug), "x-default": casePath("ru", slug) },
-    },
-    openGraph: {
-      type: "article",
-      url: path,
-      siteName: site.name,
-      title: seo.title || title,
-      description: seo.description || excerpt,
-      locale: localeMeta[lang].openGraph,
-      images: [{ url: seo.ogImage, width: 1200, height: 630, alt: title }],
-    },
-    twitter: { card: "summary_large_image", title: seo.title || title, description: seo.description || excerpt, images: [seo.ogImage] },
-  };
+    image: { url: seo.ogImage, alt: title },
+    type: "article",
+  });
 }
 
 export default async function CasePage({ params }: PageProps<"/[lang]/cases/[slug]">) {
@@ -72,28 +62,12 @@ export default async function CasePage({ params }: PageProps<"/[lang]/cases/[slu
     ),
   };
 
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@type": "CreativeWork",
-    name: fm.title,
-    headline: fm.seo.title || fm.title,
-    description: fm.seo.description || fm.excerpt,
-    url: absoluteUrl(casePath(lang, slug)),
-    image: absoluteUrl(fm.cover.src),
-    inLanguage: lang,
-    keywords: fm.tags.join(", "),
-    author: { "@type": "Organization", name: site.name, url: site.url },
-  };
-
   return (
     <>
       <CaseHero locale={lang} fm={fm} copy={copy} newTabLabel={newTab} />
       <Content components={components} />
       <ChapterRail label={copy.chapters} />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
-      />
+      <JsonLd data={caseSchema(lang, casePath(lang, slug), fm)} />
     </>
   );
 }
