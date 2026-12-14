@@ -1,27 +1,24 @@
 import type { MetadataRoute } from "next";
-import { caseSlugs, casePath } from "@/content/cases";
+import { listCases } from "@/content/cases";
 import { defaultLocale, locales } from "@/lib/i18n";
+import { languageUrls } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const languages = Object.fromEntries(locales.map((locale) => [locale, absoluteUrl(`/${locale}`)]));
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const cases = await listCases(defaultLocale);
+  const pages = [
+    { path: "" },
+    ...cases.map(({ slug, cover }) => ({
+      path: `/cases/${slug}`,
+      images: [absoluteUrl(cover.src)],
+    })),
+  ];
 
-  const home = locales.map((locale) => ({
-    url: absoluteUrl(`/${locale}`),
-    changeFrequency: "monthly" as const,
-    priority: locale === defaultLocale ? 1 : 0.8,
-    alternates: { languages },
-  }));
-
-  const cases = caseSlugs.flatMap((slug) => {
-    const caseLanguages = Object.fromEntries(locales.map((locale) => [locale, absoluteUrl(casePath(locale, slug))]));
-    return locales.map((locale) => ({
-      url: absoluteUrl(casePath(locale, slug)),
-      changeFrequency: "monthly" as const,
-      priority: 0.7,
-      alternates: { languages: caseLanguages },
-    }));
-  });
-
-  return [...home, ...cases];
+  return pages.flatMap(({ path, ...rest }) =>
+    locales.map((locale) => ({
+      url: absoluteUrl(`/${locale}${path}`),
+      alternates: { languages: languageUrls(path) },
+      ...rest,
+    })),
+  );
 }
