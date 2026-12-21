@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { getDictionary } from "@/content";
 import { listCases } from "@/content/cases";
 import { isLocale } from "@/lib/i18n";
-import { absoluteUrl, site } from "@/lib/site";
+import { homeSchema } from "@/lib/schema";
 import { AuditSection } from "@/components/sections/AuditSection";
 import { CasesSection } from "@/components/sections/CasesSection";
 import { ContactSection } from "@/components/sections/ContactSection";
@@ -12,6 +12,7 @@ import { ProcessSection } from "@/components/sections/ProcessSection";
 import { WorkStagesSection } from "@/components/sections/WorkStagesSection";
 import { ServicesSection } from "@/components/sections/ServicesSection";
 import { StudioSection } from "@/components/sections/StudioSection";
+import { JsonLd } from "@/components/seo/JsonLd";
 
 export default async function HomePage({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
@@ -19,18 +20,6 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
   const dict = getDictionary(lang);
   const newTab = dict.common.newTab;
   const featured = (await listCases(lang)).filter((item) => item.featured);
-
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    name: site.name,
-    url: site.url,
-    description: dict.meta.description,
-    inLanguage: lang,
-    image: absoluteUrl("/og.png"),
-    sameAs: [site.telegram],
-    knowsLanguage: ["ru", "en"],
-  };
 
   return (
     <>
@@ -43,10 +32,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       <CasesSection locale={lang} cases={dict.cases} common={dict.common} caseStudy={dict.caseStudy} featured={featured} />
       <EngagementSection engagement={dict.engagement} newTabLabel={newTab} swipeHint={dict.common.swipe} />
       <ContactSection contact={dict.contact} newTabLabel={newTab} />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
-      />
+      <JsonLd data={homeSchema(dict.meta.description)} />
     </>
   );
 }
