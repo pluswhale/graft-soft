@@ -222,6 +222,20 @@ export type Dictionary = {
     };
     principles: TitledText[];
   };
+  agentAtWork: {
+    eyebrow: string;
+    title: string;
+    lead: string;
+    promptApp: string;
+    promptText: string;
+    governedLabel: string;
+    rows: { kind: string; name: string; status: string }[];
+    streamTitle: string;
+    pauseLabel: string;
+    playLabel: string;
+    stats: { value: string; label: string }[];
+    disclaimer: string;
+  };
   services: {
     eyebrow: string;
     title: string;

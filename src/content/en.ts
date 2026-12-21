@@ -158,6 +158,30 @@ export const en: Dictionary = {
       { title: "Value first", text: "We say so honestly when automation won't pay off." },
     ],
   },
+  agentAtWork: {
+    eyebrow: "Agent at work",
+    title: "From a prompt to a working pipeline",
+    lead: "Describe the task in plain words; the agent assembles the process from ready-made blocks: app, integrations, reporting. Every step is governed and logged.",
+    promptApp: "Prompt",
+    promptText:
+      "Build a pipeline: leads from email and Telegram flow into the CRM, the agent qualifies them and books slots. End-of-day report lands in a spreadsheet.",
+    governedLabel: "Governed",
+    rows: [
+      { kind: "Agent", name: "Lead qualification", status: "live" },
+      { kind: "Integration", name: "Email & Telegram → CRM", status: "live" },
+      { kind: "Report", name: "Daily lead summary", status: "live" },
+      { kind: "Tool", name: "CRM + sheets + calendar", status: "connected" },
+    ],
+    streamTitle: "Agent run log",
+    pauseLabel: "Pause",
+    playLabel: "Resume",
+    stats: [
+      { value: "1st minute", label: "reply to a lead after it arrives" },
+      { value: "24/7", label: "the agent never takes a day off" },
+      { value: "0", label: "manual data transfers" },
+    ],
+    disclaimer: "Illustrative scenario. We measure the real effect on your process during the audit.",
+  },
   services: {
     eyebrow: "02 — Services",
     title: "What we build",

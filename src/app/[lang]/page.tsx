@@ -8,6 +8,7 @@ import { CasesSection } from "@/components/sections/CasesSection";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { EngagementSection } from "@/components/sections/EngagementSection";
 import { HeroSection } from "@/components/sections/HeroSection";
+import { AgentAtWorkSection } from "@/components/sections/AgentAtWorkSection";
 import { ProcessSection } from "@/components/sections/ProcessSection";
 import { WorkStagesSection } from "@/components/sections/WorkStagesSection";
 import { ServicesSection } from "@/components/sections/ServicesSection";
@@ -25,6 +26,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
     <>
       <HeroSection hero={dict.hero} newTabLabel={newTab} />
       <StudioSection studio={dict.studio} />
+      <AgentAtWorkSection agentAtWork={dict.agentAtWork} />
       <ServicesSection services={dict.services} swipeHint={dict.common.swipe} />
       <AuditSection audit={dict.audit} newTabLabel={newTab} />
       <ProcessSection process={dict.process} />

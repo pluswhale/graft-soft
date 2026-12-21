@@ -642,3 +642,63 @@ html.motion-ready [data-step]:not(.is-active) .step-node::after {
   width: 1.25rem;
   background: var(--color-primary);
 }
+
+/* ---------- Агент за работой: терминал ---------- */
+
+.agent-stream-body {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(255 255 255 / 0.2) transparent;
+}
+
+.agent-line {
+  animation: agent-line-in 0.4s var(--ease-out-quart) both;
+}
+
+@keyframes agent-line-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.35rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agent-line {
+    animation: none;
+  }
+}
+
+.agent-live-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: var(--color-mint);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .agent-live-dot {
+    animation: agent-pulse 2.2s ease-in-out infinite;
+  }
+}
+
+@keyframes agent-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 6px rgb(124 232 191 / 0.08);
+  }
+  50% {
+    box-shadow: 0 0 0 12px rgb(124 232 191 / 0.14);
+  }
+}
+
+.agent-stat {
+  transition: padding-left 0.4s var(--ease-expo), border-color 0.4s var(--ease-out-quart);
+}
+
+.agent-stat:hover {
+  padding-left: 0.75rem;
+  border-color: rgb(124 232 191 / 0.5);
+}
