@@ -543,6 +543,108 @@ export const en: Dictionary = {
     note: "Cost depends on the scope and is agreed individually.",
     cta: "Discuss the format",
   },
+  beforeAfter: {
+    eyebrow: "Before and after",
+    title: "We retire “gray”",
+    titleHighlight: "processes",
+    paragraphs: [
+      "Even in small companies part of the work lives outside real systems: in spreadsheet copies, email threads and chats. People patched the process as best they could — and now hold it together with attention and memory.",
+      "The result: lost leads, duplicates and approvals that drag on for days in messengers.",
+    ],
+    resolve: "We fix this",
+    resolveText:
+      "by bringing every data source together and automating the routine — extending your existing IT landscape instead of replacing it.",
+    reader: {
+      prev: "Previous page",
+      next: "Next page",
+      page: "Page",
+      of: "of",
+      swipeHint: "Flip the pages",
+    },
+    pages: [
+      {
+        tag: "Before",
+        title: "Processes outside your systems",
+        text: "Work lives in personal files and chat threads — held together by people's attention.",
+        items: [
+          { text: "Copies of Excel files", tone: "minus" },
+          { text: "Requests and history lost in email", tone: "minus" },
+          { text: "Chaos in shared folders", tone: "minus" },
+          { text: "Approvals buried in chats", tone: "minus" },
+        ],
+      },
+      {
+        tag: "After",
+        title: "Managed processes",
+        text: "All data in the systems of record, routine steps handled by automation.",
+        items: [
+          { text: "Shared sheets and CRM instead of copies", tone: "plus" },
+          { text: "Everything in a single system", tone: "plus" },
+          { text: "Files inside deal cards", tone: "plus" },
+          { text: "Approvals that follow a route", tone: "plus" },
+        ],
+      },
+      {
+        tag: "Clinics and salons",
+        title: "An AI receptionist that misses no request",
+        text: "Calls and messages never get lost: the agent answers, hard cases go to a human.",
+        items: [
+          { text: "Answers calls and messages 24/7", tone: "plus" },
+          { text: "Books the client into your scheduling system", tone: "dot" },
+          { text: "Sends visit reminders", tone: "dot" },
+          { text: "Hands complex cases to a human", tone: "dot" },
+        ],
+        footnote: "Systems: telephony, messengers, YCLIENTS or a medical CRM.",
+      },
+      {
+        tag: "Wholesale and distribution",
+        title: "Orders from email and messengers — straight into ERP",
+        text: "The manager reviews the order instead of retyping it.",
+        items: [
+          { text: "The AI reads the order from an email or chat", tone: "plus" },
+          { text: "Finds the items in your product catalogue", tone: "dot" },
+          { text: "Creates a draft order for review", tone: "dot" },
+        ],
+        footnote: "Systems: email, messengers, ERP / 1C.",
+      },
+      {
+        tag: "Sales teams",
+        title: "Every call under control",
+        text: "The manager sees the full picture of conversations, not a sample.",
+        items: [
+          { text: "Transcription of every call", tone: "plus" },
+          { text: "Checks against the sales script", tone: "dot" },
+          { text: "Fills in the CRM deal", tone: "dot" },
+          { text: "Morning report for the manager", tone: "dot" },
+        ],
+        footnote: "Systems: telephony, amoCRM or Bitrix24, Telegram.",
+      },
+      {
+        tag: "B2B / SaaS",
+        title: "AI knowledge assistant",
+        text: "Answers for clients and staff, with links to the source documents.",
+        items: [
+          { text: "Answers from your internal documents", tone: "plus" },
+          { text: "Shows the source behind every answer", tone: "dot" },
+          { text: "No made-up answers: no data — goes to a human", tone: "dot" },
+        ],
+      },
+      {
+        tag: "Personal finance",
+        title: "COST//FORGE: an expense tracker with an AI assistant",
+        text: "Snap a receipt — the assistant files every purchase into categories.",
+        items: [
+          { text: "Expenses land in the tracker from a single photo", tone: "plus" },
+          { text: "Subscriptions and expiry dates stay tracked", tone: "dot" },
+          { text: "Ask about your spending in plain messages", tone: "dot" },
+        ],
+      },
+    ],
+    base: {
+      title: "Corporate systems of record",
+      text: "ERP, CRM and the rest — we don't replace them, we complete the pipeline around them.",
+    },
+  },
   contact: {
     eyebrow: "07 — Contact",
     title: "Show us how your business works. We'll find what to improve.",

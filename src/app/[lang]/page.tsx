@@ -9,6 +9,7 @@ import { IntegrationsSection } from "@/components/sections/IntegrationsSection";
 import { CasesSection } from "@/components/sections/CasesSection";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { EngagementSection } from "@/components/sections/EngagementSection";
+import { BeforeAfterSection } from "@/components/sections/BeforeAfterSection";
 import { FloatingCtaPanel } from "@/components/layout/FloatingCtaPanel";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { AgentAtWorkSection } from "@/components/sections/AgentAtWorkSection";
@@ -43,6 +44,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       <WorkStagesSection stages={dict.stages} />
       <CasesSection locale={lang} cases={dict.cases} common={dict.common} caseStudy={dict.caseStudy} featured={featured} />
       <EngagementSection engagement={dict.engagement} newTabLabel={newTab} swipeHint={dict.common.swipe} />
+      <BeforeAfterSection beforeAfter={dict.beforeAfter} />
       <ContactSection contact={dict.contact} newTabLabel={newTab} />
       <JsonLd data={homeSchema(dict.meta.description)} />
     </>

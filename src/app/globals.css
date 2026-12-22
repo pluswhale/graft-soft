@@ -699,6 +699,66 @@ html.motion-ready [data-step]:not(.is-active) .step-node::after {
   transform: scale(1.03);
 }
 
+/* ---------- Before/After: книга-ридер ---------- */
+
+.ba-scene {
+  perspective: 1600px;
+}
+
+.ba-page {
+  transform-origin: 50% 80%;
+}
+
+.ba-page[data-dir="next"] {
+  animation: ba-turn-next 0.55s var(--ease-expo);
+}
+
+.ba-page[data-dir="prev"] {
+  animation: ba-turn-prev 0.55s var(--ease-expo);
+}
+
+@keyframes ba-turn-next {
+  from {
+    transform: rotateY(-10deg) translateZ(-24px);
+    opacity: 0.3;
+  }
+  to {
+    transform: rotateY(0deg) translateZ(0);
+    opacity: 1;
+  }
+}
+
+@keyframes ba-turn-prev {
+  from {
+    transform: rotateY(10deg) translateZ(-24px);
+    opacity: 0.3;
+  }
+  to {
+    transform: rotateY(0deg) translateZ(0);
+    opacity: 1;
+  }
+}
+
+.before-after-marker-dark {
+  background: linear-gradient(180deg, transparent 12%, rgb(124 232 191 / 0.25) 12%, rgb(124 232 191 / 0.25) 92%, transparent 92%);
+  border-radius: 6px;
+  padding-inline: 0.2em;
+  box-decoration-break: clone;
+}
+
+.before-after-resolve-dark {
+  background: linear-gradient(180deg, transparent 18%, rgb(124 232 191 / 0.35) 18%, rgb(124 232 191 / 0.35) 88%, transparent 88%);
+  border-radius: 4px;
+  padding-inline: 0.15em;
+  box-decoration-break: clone;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ba-page[data-dir] {
+    animation: none;
+  }
+}
+
 .case-rail a[aria-current="true"] {
   color: var(--color-ink);
 }

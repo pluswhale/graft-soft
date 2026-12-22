@@ -115,6 +115,19 @@ export type EngagementModel = {
   fit: string;
 };
 
+export type ReaderBookItem = {
+  text: string;
+  tone: "minus" | "plus" | "dot";
+};
+
+export type ReaderBookPage = {
+  tag: string;
+  title: string;
+  text: string;
+  items: ReaderBookItem[];
+  footnote?: string;
+};
+
 export type ProcessStep = TitledText & {
   output: string;
 };
@@ -328,6 +341,26 @@ export type Dictionary = {
     models: EngagementModel[];
     note: string;
     cta: string;
+  };
+  beforeAfter: {
+    eyebrow: string;
+    title: string;
+    titleHighlight: string;
+    paragraphs: string[];
+    resolve: string;
+    resolveText: string;
+    reader: {
+      prev: string;
+      next: string;
+      page: string;
+      of: string;
+      swipeHint: string;
+    };
+    pages: ReaderBookPage[];
+    base: {
+      title: string;
+      text: string;
+    };
   };
   contact: {
     eyebrow: string;
