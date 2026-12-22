@@ -372,6 +372,71 @@ html.motion-ready [data-step]:not(.is-active) .step-node::after {
   transform: translateY(0);
 }
 
+/* ---------- Floating CTA panel ---------- */
+
+.cta-float {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 0.5s var(--ease-out-quart),
+    transform 0.55s var(--ease-expo);
+}
+
+.cta-float[data-hidden="true"] {
+  opacity: 0;
+  transform: translate3d(0, calc(100% + 1.5rem), 0);
+  pointer-events: none;
+}
+
+/* Dimmed at rest per the brief: not as loud as in the original spot,
+   back to full strength on hover/focus. */
+.cta-float .cta-btn {
+  min-height: 2.75rem;
+  padding-inline: 1.1rem;
+  font-size: 0.85rem;
+  opacity: 0.55;
+  filter: saturate(0.5);
+  transition:
+    opacity 0.4s var(--ease-out-quart),
+    filter 0.4s var(--ease-out-quart),
+    transform 0.5s var(--ease-expo),
+    background-color 0.3s,
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+
+.cta-float .cta-btn:hover,
+.cta-float .cta-btn:focus-visible {
+  opacity: 1;
+  filter: none;
+  transform: translate3d(0, -2px, 0);
+}
+
+@media (min-width: 40rem) {
+  .cta-float .cta-btn {
+    min-height: 3.25rem;
+    padding-inline: 1.5rem;
+    font-size: 0.95rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cta-float-enter {
+    animation: cta-float-in 1s var(--ease-expo) 0.9s both;
+  }
+}
+
+@keyframes cta-float-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 1.5rem, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 /* ---------- Navigation panel ---------- */
 
 .nav-panel {

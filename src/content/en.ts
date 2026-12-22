@@ -62,8 +62,8 @@ export const en: Dictionary = {
     eyebrow: "AI automation · Software engineering · Integrations",
     title: ["We automate processes.", "We free up time.", "We cut costs."],
     lead: "We build AI into your processes: requests are handled at once, data reaches the right systems on its own, and your team focuses on what matters.",
-    primaryCta: "Discuss a project",
-    secondaryCta: "How we work",
+    primaryCta: "Contact us",
+    secondaryCta: "See case studies",
     systemsLabel: "We work with what you already have",
     systems: ["CRM", "1C", "Telephony", "Messengers", "Email and PDF", "Spreadsheets"],
     map: {

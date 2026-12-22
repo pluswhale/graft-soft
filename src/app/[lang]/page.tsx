@@ -2,11 +2,13 @@ import { notFound } from "next/navigation";
 import { getDictionary } from "@/content";
 import { listCases } from "@/content/cases";
 import { isLocale } from "@/lib/i18n";
+import { site } from "@/lib/site";
 import { homeSchema } from "@/lib/schema";
 import { AuditSection } from "@/components/sections/AuditSection";
 import { CasesSection } from "@/components/sections/CasesSection";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { EngagementSection } from "@/components/sections/EngagementSection";
+import { FloatingCtaPanel } from "@/components/layout/FloatingCtaPanel";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { AgentAtWorkSection } from "@/components/sections/AgentAtWorkSection";
 import { ProcessSection } from "@/components/sections/ProcessSection";
@@ -24,7 +26,13 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
 
   return (
     <>
-      <HeroSection hero={dict.hero} newTabLabel={newTab} />
+      <FloatingCtaPanel
+        primaryCta={dict.hero.primaryCta}
+        secondaryCta={dict.hero.secondaryCta}
+        primaryHref={site.telegram}
+        newTabLabel={newTab}
+      />
+      <HeroSection hero={dict.hero} />
       <StudioSection studio={dict.studio} />
       <AgentAtWorkSection agentAtWork={dict.agentAtWork} />
       <ServicesSection services={dict.services} swipeHint={dict.common.swipe} />

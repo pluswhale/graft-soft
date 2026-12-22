@@ -1,17 +1,14 @@
 import type { Dictionary } from "@/content/types";
-import { site } from "@/lib/site";
 import { PointerGlow } from "@/components/motion/PointerGlow";
-import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { HeroMap } from "@/components/visuals/HeroMap";
 
 type HeroSectionProps = {
   hero: Dictionary["hero"];
-  newTabLabel: string;
 };
 
-export function HeroSection({ hero, newTabLabel }: HeroSectionProps) {
+export function HeroSection({ hero }: HeroSectionProps) {
   return (
     <section
       id="top"
@@ -44,14 +41,6 @@ export function HeroSection({ hero, newTabLabel }: HeroSectionProps) {
         <div className="mt-12 grid gap-14 lg:mt-16 xl:grid-cols-12 xl:items-end xl:gap-10">
           <div className="hero-fade xl:col-span-5 xl:pb-6" style={{ "--delay": "520ms" }}>
             <p className="max-w-[34rem] text-lead text-ink-secondary">{hero.lead}</p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <Button href={site.telegram} external newTabLabel={newTabLabel}>
-                {hero.primaryCta}
-              </Button>
-              <Button href="#process" variant="secondary" icon="down">
-                {hero.secondaryCta}
-              </Button>
-            </div>
           </div>
           <div className="hero-fade xl:col-span-7" style={{ "--delay": "680ms" }}>
             <div className="md:ml-auto md:max-w-[46rem] xl:max-w-none">
