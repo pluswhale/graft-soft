@@ -1,7 +1,6 @@
 import type { Dictionary } from "@/content/types";
 import { PointerGlow } from "@/components/motion/PointerGlow";
 import { Container } from "@/components/ui/Container";
-import { Eyebrow } from "@/components/ui/Eyebrow";
 import { HeroMap } from "@/components/visuals/HeroMap";
 
 type HeroSectionProps = {
@@ -24,11 +23,7 @@ export function HeroSection({ hero }: HeroSectionProps) {
       />
 
       <Container>
-        <div className="hero-fade flex items-center justify-between gap-6" style={{ "--delay": "0ms" }}>
-          <Eyebrow>{hero.eyebrow}</Eyebrow>
-        </div>
-
-        <h1 id="hero-title" className="mt-10 text-display font-semibold lg:mt-14">
+        <h1 id="hero-title" className="hero-fade text-center text-display font-semibold" style={{ "--delay": "0ms" }}>
           {hero.title.map((line, index) => (
             <span key={line} className="hero-line" style={{ "--i": index }}>
               <span className={index === 1 ? "text-primary" : undefined}>

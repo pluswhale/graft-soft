@@ -63,7 +63,6 @@ export function BeforeAfterSection({ beforeAfter }: { beforeAfter: Dictionary["b
       <Container>
         <div className="mx-auto max-w-3xl text-center" {...reveal()}>
           <p className="font-mono text-[0.75rem] uppercase tracking-[0.12em] text-mint">
-            <span aria-hidden className="mr-3 inline-block h-px w-8 bg-mint align-middle" />
             {beforeAfter.eyebrow}
           </p>
           <h2 id="before-after-title" className="mt-6 text-heading font-semibold text-white">

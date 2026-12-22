@@ -59,7 +59,6 @@ export const en: Dictionary = {
     },
   },
   hero: {
-    eyebrow: "AI automation · Software engineering · Integrations",
     title: ["We automate processes.", "We free up time.", "We cut costs."],
     lead: "We build AI into your processes: requests are handled at once, data reaches the right systems on its own, and your team focuses on what matters.",
     primaryCta: "Contact us",

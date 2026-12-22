@@ -209,7 +209,6 @@ export type Dictionary = {
   };
   caseStudy: CaseStudyCopy;
   hero: {
-    eyebrow: string;
     title: string[];
     lead: string;
     primaryCta: string;

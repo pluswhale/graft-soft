@@ -64,11 +64,7 @@ export function EngagementSection({ engagement, newTabLabel, swipeHint }: Engage
       <Container>
         <SectionHeading id="engagement-title" eyebrow={engagement.eyebrow} title={engagement.title} lead={engagement.lead} />
 
-        <p
-          className="mt-12 flex max-w-[44rem] items-start gap-4 text-statement font-medium text-ink lg:mt-16"
-          {...reveal()}
-        >
-          <span aria-hidden className="mt-[0.55em] h-px w-10 shrink-0 bg-primary" />
+        <p className="mt-12 max-w-[44rem] text-statement font-medium text-ink lg:mt-16" {...reveal()}>
           {engagement.pilot}
         </p>
 
