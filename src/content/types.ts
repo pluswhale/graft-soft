@@ -277,6 +277,13 @@ export type Dictionary = {
     disclaimer: string;
     cta: string;
   };
+  integrations: {
+    eyebrow: string;
+    title: string;
+    lead: string;
+    stacks: string[];
+    brands: string[];
+  };
   process: {
     eyebrow: string;
     title: string;

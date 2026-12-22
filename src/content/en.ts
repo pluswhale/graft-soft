@@ -263,6 +263,13 @@ export const en: Dictionary = {
     disclaimer: "Estimates depend on your business and are checked against real data before work starts.",
     cta: "Discuss an audit",
   },
+  integrations: {
+    eyebrow: "Integrations",
+    title: "We work in the tools you already use",
+    lead: "CRM, ERP, messengers, email, sheets and calendar — agents and automations live in your environment. For anything non-standard we write API integrations and webhooks.",
+    stacks: ["React", "Next.js", "TypeScript", "Node.js", "NestJS", "Prisma", "Python", "PostgreSQL", "Docker", "Tailwind CSS", "GitHub", "Vercel"],
+    brands: ["Google", "OpenAI", "Telegram", "Slack", "Notion", "Jira", "WhatsApp", "Gmail", "Stripe", "Shopify", "SAP", "Airtable"],
+  },
   process: {
     eyebrow: "04 — How we work",
     title: "Five steps to a working system",

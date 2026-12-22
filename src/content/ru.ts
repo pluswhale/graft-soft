@@ -263,6 +263,13 @@ export const ru: Dictionary = {
     disclaimer: "Оценки зависят от вашего бизнеса и проверяются на данных до начала работ.",
     cta: "Обсудить аудит",
   },
+  integrations: {
+    eyebrow: "Интеграции",
+    title: "Работаем в инструментах, которые у вас уже есть",
+    lead: "CRM, 1С, мессенджеры, почта, таблицы и календарь — агент и автоматизации живут в вашей среде. Для нестандартных систем пишем API-интеграции и вебхуки.",
+    stacks: ["React", "Next.js", "TypeScript", "Node.js", "NestJS", "Prisma", "Python", "PostgreSQL", "Docker", "Tailwind CSS", "GitHub", "Vercel"],
+    brands: ["Google", "OpenAI", "Telegram", "Slack", "Notion", "Jira", "WhatsApp", "Gmail", "Stripe", "Shopify", "SAP", "Airtable"],
+  },
   process: {
     eyebrow: "04 — Как мы работаем",
     title: "Пять шагов до работающей системы",
