@@ -371,6 +371,24 @@ export type Dictionary = {
     ctaNote: string;
     prepareTitle: string;
     prepare: string[];
+    form: {
+      title: string;
+      trigger: string;
+      triggerNote: string;
+      who: string;
+      whoPlaceholder: string;
+      phone: string;
+      phonePlaceholder: string;
+      problem: string;
+      problemPlaceholder: string;
+      time: string;
+      timePlaceholder: string;
+      submit: string;
+      sending: string;
+      success: string;
+      again: string;
+      close: string;
+    };
   };
   footer: {
     tagline: string;
