@@ -939,3 +939,66 @@ html.motion-ready [data-step]:not(.is-active) .step-node::after {
 .pricing-range:disabled {
   cursor: not-allowed;
 }
+
+/* ---------- Схема «Контур»: лёгкий светлый 3D (шаг 16) ---------- */
+
+/* Едва заметная инженерная сетка из точек на панели схемы. */
+.security-dots {
+  background-image: radial-gradient(rgb(19 27 46 / 0.07) 1px, transparent 1.4px);
+  background-size: 18px 18px;
+  background-position: 9px 9px;
+}
+
+.security-perspective {
+  perspective: 1400px;
+}
+
+.security-p3d {
+  transform-style: preserve-3d;
+}
+
+/* Слои схемы: приглушение и плавный «подъём» по Z при связке с колонками. */
+.security-layer {
+  transition:
+    opacity 0.4s var(--ease-out-quart),
+    filter 0.4s var(--ease-out-quart),
+    transform 0.5s var(--ease-out-quart);
+}
+
+.security-layer[data-dim="true"] {
+  opacity: 0.5;
+  filter: saturate(0.55);
+}
+
+/* Физическая толщина карточек: мягкие светлые тени + нижняя кромка 2px. */
+.security-card-3d {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    0 2px 0 rgb(255 255 255 / 0.85),
+    0 10px 24px -12px rgb(19 27 46 / 0.16),
+    0 24px 48px -24px rgb(49 94 251 / 0.28);
+}
+
+/* Транзитный канал к внешнему API: пакет ходит туда-обратно. */
+@media (prefers-reduced-motion: no-preference) {
+  .contour-packet-x {
+    animation: contour-transit 1.6s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes contour-transit {
+  0% {
+    left: 0;
+    opacity: 0.25;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    left: calc(100% - 6px);
+    opacity: 0.25;
+  }
+}

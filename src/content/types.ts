@@ -413,6 +413,42 @@ export type Dictionary = {
     hint: string;
     items: StageCopy[];
   };
+  security: {
+    eyebrow: string;
+    title: string;
+    lead: string;
+    trustLink: string;
+    items: { title: string; note: string; accent: AccentToken }[];
+    diagram: {
+      label: string;
+      meta: string;
+      contour: string;
+      contourCaption: string;
+      systems: string[];
+      systemsLabel: string;
+      agent: string;
+      agentNote: string;
+      llm: string;
+      llmNote: string;
+      journal: string;
+      journalNote: string;
+      outside: string;
+      outsideNote: string;
+      outsideBanned: string;
+      caseTag: string;
+      modes: { api: string; local: string };
+      localBadge: string;
+      zeroCalls: string;
+      transitNote: string;
+      rbacOk: string;
+      stepContext: string;
+      runLabel: string;
+      logIdle: string;
+    };
+    cases: { slug: "ai-knowledge-assistant" | "cost-forge"; title: string }[];
+    facts: { key: string; value: string }[];
+    archLink: string;
+  };
   cases: {
     eyebrow: string;
     title: string;

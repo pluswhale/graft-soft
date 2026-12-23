@@ -14,6 +14,7 @@ import { HeroSection } from "@/components/sections/HeroSection";
 import { AgentAtWorkSection } from "@/components/sections/AgentAtWorkSection";
 import { ProcessSection } from "@/components/sections/ProcessSection";
 import { WorkStagesSection } from "@/components/sections/WorkStagesSection";
+import { SecuritySection } from "@/components/sections/SecuritySection";
 import { ServicesSection } from "@/components/sections/ServicesSection";
 import { StudioSection } from "@/components/sections/StudioSection";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -39,6 +40,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       <IntegrationsSection integrations={dict.integrations} />
       <ProcessSection process={dict.process} />
       <WorkStagesSection stages={dict.stages} />
+      <SecuritySection security={dict.security} locale={lang} />
       <CasesSection locale={lang} cases={dict.cases} common={dict.common} caseStudy={dict.caseStudy} featured={featured} />
       <EngagementSection engagement={dict.engagement} newTabLabel={newTab} swipeHint={dict.common.swipe} />
       <PricingSection pricing={dict.pricing} locale={lang} />
