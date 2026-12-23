@@ -928,3 +928,14 @@ html.motion-ready [data-step]:not(.is-active) .step-node::after {
     transform: translateX(-50%);
   }
 }
+
+/* ---------- Калькулятор стоимости (шаг 9) ---------- */
+
+.pricing-range {
+  cursor: pointer;
+  accent-color: var(--color-primary);
+}
+
+.pricing-range:disabled {
+  cursor: not-allowed;
+}

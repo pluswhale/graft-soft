@@ -17,13 +17,30 @@ const labelClass = "font-mono text-[0.75rem] uppercase tracking-[0.12em] text-in
 
 export function ContactForm({ form }: ContactFormProps) {
   const [status, setStatus] = useState<FormStatus>("idle");
+  // Конфигурация из калькулятора стоимости (шаг 9): сохраняется при клике
+  // «Зафиксировать расчёт» и подставляется в запрос один раз.
+  const [problem, setProblem] = useState(() => {
+    if (typeof window === "undefined") return "";
+    try {
+      return window.sessionStorage.getItem("graftsoft-pricing-config") ?? "";
+    } catch {
+      return "";
+    }
+  });
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (status !== "idle") return;
     setStatus("sending");
     // Visual-only submission for now: the form is not delivered anywhere yet.
-    window.setTimeout(() => setStatus("sent"), 900);
+    window.setTimeout(() => {
+      setStatus("sent");
+      try {
+        window.sessionStorage.removeItem("graftsoft-pricing-config");
+      } catch {
+        // ignore
+      }
+    }, 900);
   }
 
   return (
@@ -91,6 +108,8 @@ export function ContactForm({ form }: ContactFormProps) {
               name="problem"
               required
               rows={4}
+              value={problem}
+              onChange={(event) => setProblem(event.target.value)}
               placeholder={form.problemPlaceholder}
               className={`${fieldClass} resize-none`}
             />
