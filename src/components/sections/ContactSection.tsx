@@ -28,7 +28,7 @@ export function ContactSection({ contact, newTabLabel }: ContactSectionProps) {
           />
 
           <div {...reveal()}>
-            <OverlayLabel>{contact.eyebrow}</OverlayLabel>
+            <OverlayLabel id="contact">{contact.eyebrow}</OverlayLabel>
             <h2
               id="contact-title"
               className="mt-2 max-w-[62rem] text-[clamp(2.25rem,1.1rem+4.2vw,5.25rem)] font-semibold leading-[1.02] tracking-[-0.045em]"

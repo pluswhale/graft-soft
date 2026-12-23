@@ -11,7 +11,7 @@ export function StudioSection({ studio }: { studio: Dictionary["studio"] }) {
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-7">
             <div {...reveal()}>
-              <OverlayLabel>{studio.eyebrow}</OverlayLabel>
+              <OverlayLabel id="studio">{studio.eyebrow}</OverlayLabel>
               <h2 id="studio-title" className="mt-2 text-heading font-semibold">
                 {studio.title}
               </h2>
