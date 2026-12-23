@@ -4,7 +4,6 @@ import { listCases } from "@/content/cases";
 import { isLocale } from "@/lib/i18n";
 import { site } from "@/lib/site";
 import { homeSchema } from "@/lib/schema";
-import { AuditSection } from "@/components/sections/AuditSection";
 import { IntegrationsSection } from "@/components/sections/IntegrationsSection";
 import { CasesSection } from "@/components/sections/CasesSection";
 import { ContactSection } from "@/components/sections/ContactSection";
@@ -39,7 +38,6 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       <StudioSection studio={dict.studio} />
       <AgentAtWorkSection agentAtWork={dict.agentAtWork} />
       <ServicesSection services={dict.services} swipeHint={dict.common.swipe} />
-      <AuditSection audit={dict.audit} newTabLabel={newTab} />
       <IntegrationsSection integrations={dict.integrations} />
       <ProcessSection process={dict.process} />
       <WorkStagesSection stages={dict.stages} />

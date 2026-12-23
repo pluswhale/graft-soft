@@ -1,7 +1,6 @@
 export type SectionId =
   | "studio"
   | "services"
-  | "audit"
   | "process"
   | "stages"
   | "cases"
@@ -390,33 +389,6 @@ export type Dictionary = {
       };
     };
     items: Service[];
-  };
-  audit: {
-    eyebrow: string;
-    title: string;
-    lead: string;
-    examineTitle: string;
-    examine: string[];
-    deliverablesTitle: string;
-    deliverables: TitledText[];
-    sheets: {
-      map: string;
-      mapNodes: string[];
-      priorities: string;
-      impact: string;
-      effort: string;
-      startHere: string;
-      roadmap: string;
-      roadmapRows: string[];
-    };
-    example: {
-      label: string;
-      factors: string[];
-      result: string;
-      note: string;
-    };
-    disclaimer: string;
-    cta: string;
   };
   integrations: {
     eyebrow: string;
