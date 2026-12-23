@@ -7,7 +7,6 @@ type FloatingCtaPanelProps = {
   primaryCta: string;
   secondaryCta: string;
   primaryHref: string;
-  newTabLabel: string;
 };
 
 /**
@@ -17,7 +16,7 @@ type FloatingCtaPanelProps = {
  * once the contact section / footer (which carry their own CTAs) scrolls
  * into view.
  */
-export function FloatingCtaPanel({ primaryCta, secondaryCta, primaryHref, newTabLabel }: FloatingCtaPanelProps) {
+export function FloatingCtaPanel({ primaryCta, secondaryCta, primaryHref }: FloatingCtaPanelProps) {
   const [hidden, setHidden] = useState(false);
 
   useEffect(() => {
@@ -44,7 +43,7 @@ export function FloatingCtaPanel({ primaryCta, secondaryCta, primaryHref, newTab
     >
       <div className="cta-float-enter pointer-events-auto max-w-full">
         <nav data-hidden={hidden} inert={hidden} aria-label={primaryCta} className="cta-float flex flex-wrap items-center justify-center gap-3 px-5">
-          <Button href={primaryHref} external newTabLabel={newTabLabel} className="cta-btn">
+          <Button href={primaryHref} className="cta-btn">
             {primaryCta}
           </Button>
           <Button href="#cases" variant="secondary" icon="arrow" className="cta-btn">

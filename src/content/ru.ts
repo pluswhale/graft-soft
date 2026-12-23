@@ -936,7 +936,8 @@ export const ru: Dictionary = {
   footer: {
     tagline: "Студия ИИ-автоматизации и разработки",
     sections: "Разделы",
-    contact: "Связаться",
+    contact: "Связь",
+    social: "Соц. сети",
     language: "Язык",
     rights: "© Graftsoft",
   },

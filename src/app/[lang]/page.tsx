@@ -2,7 +2,6 @@ import { notFound } from "next/navigation";
 import { getDictionary } from "@/content";
 import { listCases } from "@/content/cases";
 import { isLocale } from "@/lib/i18n";
-import { site } from "@/lib/site";
 import { homeSchema } from "@/lib/schema";
 import { IntegrationsSection } from "@/components/sections/IntegrationsSection";
 import { CasesSection } from "@/components/sections/CasesSection";
@@ -31,8 +30,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       <FloatingCtaPanel
         primaryCta={dict.hero.primaryCta}
         secondaryCta={dict.hero.secondaryCta}
-        primaryHref={site.telegram}
-        newTabLabel={newTab}
+        primaryHref="#contact-footer"
       />
       <HeroSection hero={dict.hero} />
       <StudioSection studio={dict.studio} />

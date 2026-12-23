@@ -931,7 +931,8 @@ export const en: Dictionary = {
   footer: {
     tagline: "AI automation and software engineering studio",
     sections: "Sections",
-    contact: "Get in touch",
+    contact: "Contact",
+    social: "Socials",
     language: "Language",
     rights: "© Graftsoft",
   },

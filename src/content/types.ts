@@ -540,6 +540,7 @@ export type Dictionary = {
     tagline: string;
     sections: string;
     contact: string;
+    social: string;
     language: string;
     rights: string;
   };
