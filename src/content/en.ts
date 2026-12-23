@@ -232,7 +232,7 @@ export const en: Dictionary = {
     brands: ["Google", "OpenAI", "Telegram", "Slack", "Notion", "Jira", "WhatsApp", "Gmail", "Stripe", "Shopify", "SAP", "Airtable"],
   },
   process: {
-    eyebrow: "04 — How we work",
+    eyebrow: "03 — How we work",
     title: "Five steps to a working system",
     lead: "Each step ends with a clear result. You decide whether to continue.",
     outputLabel: "Result",
@@ -245,7 +245,7 @@ export const en: Dictionary = {
     ],
   },
   stages: {
-    eyebrow: "Project journey",
+    eyebrow: "04 — Stages",
     title: "Six stages. One operating system for growth.",
     lead: "An interactive timeline of how an engagement runs. Click a stage to expand it — click again to collapse.",
     stageLabel: "Stage",
@@ -505,7 +505,7 @@ export const en: Dictionary = {
     cta: "Discuss the format",
   },
   pricing: {
-    eyebrow: "Indicative pricing",
+    eyebrow: "07 — Cost calculator",
     title: "What does automation cost",
     lead: "Assemble your configuration — the calculator shows a budget range, launch time and a free SLA package. The exact estimate is fixed after the free audit.",
     serviceLabel: "Service",
@@ -901,7 +901,7 @@ export const en: Dictionary = {
     },
   },
   contact: {
-    eyebrow: "07 — Contact",
+    eyebrow: "08 — Contact",
     title: "Show us how your business works. We'll find what to improve.",
     lead: "Tell us about your company and processes. If automation will help, we'll suggest a next step. If not, we'll say so.",
     primaryCta: "Book a call",

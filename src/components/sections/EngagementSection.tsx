@@ -62,7 +62,7 @@ export function EngagementSection({ engagement, newTabLabel, swipeHint }: Engage
   return (
     <section id="engagement" aria-labelledby="engagement-title" className="section-space relative bg-surface-muted">
       <Container>
-        <SectionHeading id="engagement-title" eyebrow={engagement.eyebrow} title={engagement.title} lead={engagement.lead} />
+        <SectionHeading id="engagement-title" eyebrow={engagement.eyebrow} title={engagement.title} lead={engagement.lead} overlay />
 
         <p className="mt-12 max-w-[44rem] text-statement font-medium text-ink lg:mt-16" {...reveal()}>
           {engagement.pilot}

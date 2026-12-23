@@ -102,7 +102,7 @@ export function CasesSection({ locale, cases, common, caseStudy, featured }: Cas
   return (
     <section id="cases" aria-labelledby="cases-title" className="section-space relative border-t border-border">
       <Container>
-        <SectionHeading id="cases-title" eyebrow={cases.eyebrow} title={cases.title} lead={cases.lead} />
+        <SectionHeading id="cases-title" eyebrow={cases.eyebrow} title={cases.title} lead={cases.lead} overlay />
         {featured.map((item) => (
           <FeaturedCase key={item.slug} locale={locale} item={item} copy={caseStudy} newTabLabel={common.newTab} />
         ))}

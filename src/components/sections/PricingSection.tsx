@@ -421,7 +421,7 @@ export function PricingSection({ pricing, locale }: PricingSectionProps) {
   return (
     <section id="pricing" aria-labelledby="pricing-title" className="section-space relative bg-surface">
       <Container>
-        <SectionHeading id="pricing-title" eyebrow={pricing.eyebrow} title={pricing.title} lead={pricing.lead} />
+        <SectionHeading id="pricing-title" eyebrow={pricing.eyebrow} title={pricing.title} lead={pricing.lead} overlay />
 
         {/* Мини-панель услуг сверху */}
         <fieldset className="mt-12 lg:mt-16" {...reveal()}>
