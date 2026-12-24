@@ -32,6 +32,7 @@ export const en: Dictionary = {
       { id: "engagement", label: "Ways to work", hint: "Project or subscription" },
       { id: "pricing", label: "Cost calculator", hint: "Order-of-magnitude estimate" },
       { id: "contact", label: "Contact", hint: "Discuss your task" },
+      { id: "faq", label: "Questions", hint: "Common questions" },
     ],
     cta: "Discuss a project",
   },
@@ -876,6 +877,52 @@ export const en: Dictionary = {
       again: "Send another request",
       close: "Close",
     },
+  },
+  faq: {
+    eyebrow: "09 — Questions",
+    title: "What you might be wondering",
+    items: [
+      {
+        question: "What if an AI agent makes a mistake or damages live data?",
+        answer:
+          "Every agent operates within strict boundaries: an allowlist of actions, backend code validation, and role-based access (RBAC). High-impact actions — refunds, discounts, record deletions — always require human approval. We test workflows on staging data before go-live, and every step is logged.",
+      },
+      {
+        question: "We don't have a formal spec or clean SOPs — where do we start?",
+        answer:
+          "No spec is needed upfront. During the free audit (1–2 calls of 45 minutes), we walk through real tickets and documents, capture your rules, and write the technical spec ourselves. If your guidelines live across chats and spreadsheets, we help structure them.",
+      },
+      {
+        question: "What if we run legacy ERP, custom software, or spreadsheets?",
+        answer:
+          "We integrate via APIs, webhooks, direct database sync, or file exchanges. When no open API exists, we build a dedicated integration layer around your stack — you don't have to replace existing tools or retrain your team.",
+      },
+      {
+        question: "How long does launch take and when do we see the first result?",
+        answer:
+          "A pilot workflow or first AI agent typically goes live in 2–4 weeks: audit, prototype on sample data, integration, and rollout. Instead of building in the dark for six months, we launch the highest-ROI step first and expand from there.",
+      },
+      {
+        question: "Are there ongoing costs beyond development — tokens, servers, licenses?",
+        answer:
+          "We charge no hidden platform fees, and development is quoted per milestone after the audit. Once live, you pay providers directly for actual LLM token usage and cloud hosting (unless deployed on-premise) — typically $30–$150/month for standard workloads.",
+      },
+      {
+        question: "Who owns the code, and are we locked in to working with you?",
+        answer:
+          "Full ownership of the code, workflows, prompts, and integration layer transfers to you under contract. You get the repository, documentation, and runbooks — zero vendor lock-in, so your internal IT team can take over at any time.",
+      },
+      {
+        question: "How is an AI agent different from a button-based chatbot?",
+        answer:
+          "A chatbot follows a rigid script and breaks on unexpected input. An agent reads free-form messages and attachments, pulls the right policy from your knowledge base, checks your CRM/ERP, and completes the task — creating a deal, booking a slot, or escalating with a clean summary.",
+      },
+      {
+        question: "What happens after launch — who maintains the system?",
+        answer:
+          "Every project includes an initial SLA period with 24/7 monitoring, bug fixes, and team guides. Business rules live in configuration so they can be adjusted without rewriting code. After the starter period, you can extend SLA for ongoing development or run it in-house.",
+      },
+    ],
   },
   brandTouch: {
     eyebrow: "Company slogan",

@@ -907,6 +907,47 @@ html.motion-ready [data-step]:not(.is-active) .step-node::after {
   flex-shrink: 0;
 }
 
+/* ---------- FAQ: плавное раскрытие ответа по клику (step 18) ---------- */
+
+.faq-answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.5s var(--ease-expo);
+}
+
+.faq-answer[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-answer {
+    transition: none;
+  }
+}
+
+/* ---------- FAQ: плашка «09 — ВОПРОСЫ» над первым словом заголовка ---------- */
+
+/*
+ * Плашка привязана к span-обёртке первого слова заголовка (position: relative,
+ * vertical-align: top — чтобы верх span-бокса совпадал с верхом строки
+ * заголовка) и повторяет геометрию OverlayLabel из секций 07/08:
+ *   - кегль 1.5rem и наклон -10deg — как у OverlayLabel;
+ *   - сдвиг влево -1.1875rem — как marginLeft у OverlayLabel;
+ *   - верх плашки совпадает с верхом первой строки заголовка (top: 0) с
+ *     калибровочной поправкой -0.4em (≈10px при кегле плашки 1.5rem), чтобы
+ *     заезд низа плашки на строку заголовка был таким же, как у 07/08,
+ *     при любом кегле заголовка (clamp) и на любой ширине экрана.
+ */
+.faq-label {
+  position: absolute;
+  top: -0.4em;
+  left: 0;
+  white-space: nowrap;
+  font-size: 1.5rem;
+  transform: translateX(-1.1875rem) rotate(-10deg);
+}
+
+
 .logo-chip-name {
   font-family: var(--font-mono);
   font-size: 0.875rem;

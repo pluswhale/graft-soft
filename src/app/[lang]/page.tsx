@@ -10,6 +10,7 @@ import { EngagementSection } from "@/components/sections/EngagementSection";
 import { PricingSection } from "@/components/sections/PricingSection";
 import { BeforeAfterSection } from "@/components/sections/BeforeAfterSection";
 import { BrandTouchSection } from "@/components/sections/BrandTouchSection";
+import { FaqSection } from "@/components/sections/FaqSection";
 import { FloatingCtaPanel } from "@/components/layout/FloatingCtaPanel";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { AgentAtWorkSection } from "@/components/sections/AgentAtWorkSection";
@@ -48,6 +49,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       <PricingSection pricing={dict.pricing} locale={lang} />
       <BeforeAfterSection beforeAfter={dict.beforeAfter} />
       <ContactSection contact={dict.contact} newTabLabel={newTab} />
+      <FaqSection faq={dict.faq} />
       <JsonLd data={homeSchema(dict.meta.description)} />
     </>
   );

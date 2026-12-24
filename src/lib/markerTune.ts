@@ -143,6 +143,18 @@ export const BAKED_MARKER_TUNES: Record<string, Partial<MarkerTune>> = {
     roughness: 2.5,
     tilt: 1,
   },
+  faq: {
+    enabled: true,
+    color: "#315efb",
+    thickness: 3,
+    opacity: 0.75,
+    offsetY: 0.02,
+    lengthPct: 105,
+    amplitude: 8.5,
+    cycles: 1.8,
+    roughness: 2.5,
+    tilt: 1,
+  },
 };
 
 /** FNV-1a — stable string hash used as the default per-label seed. */

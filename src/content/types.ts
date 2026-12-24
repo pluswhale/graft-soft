@@ -6,12 +6,18 @@ export type SectionId =
   | "cases"
   | "engagement"
   | "pricing"
-  | "contact";
+  | "contact"
+  | "faq";
 
 export type NavItem = {
   id: SectionId;
   label: string;
   hint: string;
+};
+
+export type FaqEntry = {
+  question: string;
+  answer: string;
 };
 
 export type TitledText = {
@@ -571,6 +577,11 @@ export type Dictionary = {
       again: string;
       close: string;
     };
+  };
+  faq: {
+    eyebrow: string;
+    title: string;
+    items: FaqEntry[];
   };
   brandTouch: {
     eyebrow: string;
