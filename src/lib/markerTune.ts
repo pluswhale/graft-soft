@@ -4,9 +4,6 @@
  * Every label owns a stable seed derived from its id, so each stroke has its
  * own unique wave, drift, roughness and tilt (requirement 3). The same pure
  * code runs on the server and the client, which keeps SSR hydration exact.
- *
- * The tuning panel (`MarkerTuner`) persists per-label overrides in
- * localStorage and pokes `MARKER_EVENT`; `MarkerLine` picks the changes up.
  */
 
 export type MarkerTune = {
@@ -46,9 +43,8 @@ export const DEFAULT_MARKER_TUNE: MarkerTune = {
 };
 
 /**
- * Tuned values frozen from the MarkerTuner session (per-label overrides the
- * owner approved). They ship as defaults for every visitor; the panel can
- * still override them on top via localStorage.
+ * Tuned values frozen from a tuning session (per-label overrides the
+ * owner approved). They ship as defaults for every visitor.
  */
 export const BAKED_MARKER_TUNES: Record<string, Partial<MarkerTune>> = {
   studio: {
@@ -149,11 +145,6 @@ export const BAKED_MARKER_TUNES: Record<string, Partial<MarkerTune>> = {
   },
 };
 
-export const MARKER_STORAGE_KEY = "marker-tune-v1";
-export const MARKER_EVENT = "marker-tune-change";
-
-export type MarkerTuneMap = Record<string, Partial<MarkerTune>>;
-
 /** FNV-1a — stable string hash used as the default per-label seed. */
 export function hashSeed(id: string): number {
   let hash = 0x811c9dc5;
@@ -243,38 +234,11 @@ export function buildMarkerPath(tune: MarkerTune): MarkerShape {
   return { d: toSmoothPath(points), d2: toSmoothPath(retraced), rotate };
 }
 
-/** Merges defaults + baked session values + stored overrides; resolves the seed. */
-export function resolveTune(id: string, override?: Partial<MarkerTune> | null): MarkerTune {
+/** Merges defaults + baked session values; resolves the seed. */
+export function resolveTune(id: string): MarkerTune {
   return {
     ...DEFAULT_MARKER_TUNE,
     ...BAKED_MARKER_TUNES[id],
-    ...(override ?? {}),
-    seed: override?.seed || hashSeed(id),
+    seed: hashSeed(id),
   };
-}
-
-export function randomSeed(): number {
-  return Math.floor(Math.random() * 1e9) + 1;
-}
-
-export function loadMarkerTunes(): MarkerTuneMap {
-  if (typeof window === "undefined") return {};
-  try {
-    const raw = window.localStorage.getItem(MARKER_STORAGE_KEY);
-    if (!raw) return {};
-    const parsed: unknown = JSON.parse(raw);
-    return parsed && typeof parsed === "object" ? (parsed as MarkerTuneMap) : {};
-  } catch {
-    return {};
-  }
-}
-
-export function saveMarkerTunes(map: MarkerTuneMap): void {
-  if (typeof window === "undefined") return;
-  try {
-    window.localStorage.setItem(MARKER_STORAGE_KEY, JSON.stringify(map));
-  } catch {
-    // Private mode / quota — the panel still works for this session.
-  }
-  window.dispatchEvent(new CustomEvent(MARKER_EVENT));
 }

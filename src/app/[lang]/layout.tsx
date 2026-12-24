@@ -6,7 +6,6 @@ import { isLocale, locales } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { MobileNavigation } from "@/components/layout/MobileNavigation";
-import { MarkerTuner } from "@/components/layout/MarkerTuner";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { VerticalNavigation } from "@/components/layout/VerticalNavigation";
 import { CustomCursor } from "@/components/motion/CustomCursor";
@@ -76,18 +75,6 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
         </div>
         <MotionRuntime />
         <CustomCursor />
-        <MarkerTuner
-          labels={[
-            { id: "studio", label: dict.studio.eyebrow },
-            { id: "services", label: dict.services.eyebrow },
-            { id: "process", label: dict.process.eyebrow },
-            { id: "stages", label: dict.stages.eyebrow },
-            { id: "cases", label: dict.cases.eyebrow },
-            { id: "engagement", label: dict.engagement.eyebrow },
-            { id: "pricing", label: dict.pricing.eyebrow },
-            { id: "contact", label: dict.contact.eyebrow },
-          ]}
-        />
       </body>
     </html>
   );

@@ -1,10 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
 import {
   buildMarkerPath,
-  loadMarkerTunes,
-  MARKER_EVENT,
   resolveTune,
   type MarkerTune,
 } from "@/lib/markerTune";
@@ -13,24 +11,11 @@ import {
  * Red hand-drawn marker stroke behind an angled overlay label (step 11).
  *
  * It sits on the background layer (z-index below the text) and rides up onto
- * the bottom of the letters. The wave shape is unique per label id, and the
- * `MarkerTuner` panel can override any parameter at runtime (localStorage).
+ * the bottom of the letters. The wave shape is unique per label id; parameters
+ * are frozen in `BAKED_MARKER_TUNES` (see `lib/markerTune.ts`).
  */
 export function MarkerLine({ id }: { id: string }) {
-  const [override, setOverride] = useState<Partial<MarkerTune> | null>(null);
-
-  useEffect(() => {
-    const read = () => setOverride(loadMarkerTunes()[id] ?? null);
-    read();
-    window.addEventListener(MARKER_EVENT, read);
-    window.addEventListener("storage", read);
-    return () => {
-      window.removeEventListener(MARKER_EVENT, read);
-      window.removeEventListener("storage", read);
-    };
-  }, [id]);
-
-  const tune = resolveTune(id, override);
+  const tune = resolveTune(id);
   const tuneKey = JSON.stringify(tune);
   const shape = useMemo(() => buildMarkerPath(JSON.parse(tuneKey) as MarkerTune), [tuneKey]);
 

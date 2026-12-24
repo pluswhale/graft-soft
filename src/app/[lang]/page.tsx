@@ -9,6 +9,7 @@ import { ContactSection } from "@/components/sections/ContactSection";
 import { EngagementSection } from "@/components/sections/EngagementSection";
 import { PricingSection } from "@/components/sections/PricingSection";
 import { BeforeAfterSection } from "@/components/sections/BeforeAfterSection";
+import { BrandTouchSection } from "@/components/sections/BrandTouchSection";
 import { FloatingCtaPanel } from "@/components/layout/FloatingCtaPanel";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { AgentAtWorkSection } from "@/components/sections/AgentAtWorkSection";
@@ -42,6 +43,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       <WorkStagesSection stages={dict.stages} />
       <SecuritySection security={dict.security} locale={lang} />
       <CasesSection locale={lang} cases={dict.cases} common={dict.common} caseStudy={dict.caseStudy} featured={featured} />
+      <BrandTouchSection brandTouch={dict.brandTouch} newTabLabel={newTab} />
       <EngagementSection engagement={dict.engagement} newTabLabel={newTab} swipeHint={dict.common.swipe} />
       <PricingSection pricing={dict.pricing} locale={lang} />
       <BeforeAfterSection beforeAfter={dict.beforeAfter} />

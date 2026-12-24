@@ -881,6 +881,27 @@ export const ru: Dictionary = {
       close: "Закрыть",
     },
   },
+  brandTouch: {
+    eyebrow: "Лозунг компании",
+    accentWord: "Никаких",
+    lines: [
+      { text: "Никаких повторяющихся задач — их забирают агенты.", strong: true },
+      { text: "Никаких разрывов в данных — системы связаны напрямую.", strong: true },
+      { text: "Никаких решений вслепую — метрики обновляются сами.", strong: true },
+      { text: "Автоматизация создаёт время, время — возможности.", strong: false },
+    ],
+    stickersTitle: "Быстрая навигация по студии",
+    stickers: [
+      { label: "Телеграм", href: "https://t.me/pluswhale", external: true },
+      { label: "Услуги", href: "#services", external: false },
+      { label: "Интеграции", href: "#integrations", external: false },
+      { label: "Было и стало", href: "#beforeafter", external: false },
+      { label: "Кейсы", href: "#cases", external: false },
+      { label: "Манифест", href: "#manifesto", external: false },
+      { label: "Безопасность", href: "#security", external: false },
+      { label: "Тарифы", href: "#pricing", external: false },
+    ],
+  },
   footer: {
     tagline: "Студия ИИ-автоматизации и разработки",
     sections: "Разделы",

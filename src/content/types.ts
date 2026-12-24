@@ -572,6 +572,13 @@ export type Dictionary = {
       close: string;
     };
   };
+  brandTouch: {
+    eyebrow: string;
+    accentWord: string;
+    lines: { text: string; strong: boolean }[];
+    stickersTitle: string;
+    stickers: { label: string; href: string; external: boolean }[];
+  };
   footer: {
     tagline: string;
     sections: string;

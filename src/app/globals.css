@@ -929,6 +929,69 @@ html.motion-ready [data-step]:not(.is-active) .step-node::after {
   }
 }
 
+.marquee-track--slow {
+  animation-duration: 48s;
+}
+
+/* ---------- Фирменный штрих: блок-манифест (шаг 17) ---------- */
+
+.brand-line {
+  color: var(--color-ink-muted);
+}
+
+.brand-line[data-active="true"] {
+  color: var(--color-ink);
+}
+
+.brand-lines::after {
+  content: "";
+  display: inline-block;
+  width: 0.55em;
+  height: 0.14em;
+  margin-top: 0.35rem;
+  border-radius: 2px;
+  background: #e0442a;
+}
+
+.sticker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  border: 2.5px solid var(--color-ink);
+  border-radius: 999px;
+  background: var(--color-surface);
+  padding: 0.7rem 1.35rem;
+  font-weight: 800;
+  font-size: 0.9375rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  box-shadow: 0 3px 0 var(--color-ink);
+  transition: transform 0.35s var(--ease-expo), box-shadow 0.35s var(--ease-expo), background-color 0.35s var(--ease-expo);
+}
+
+.sticker:hover {
+  transform: translateY(-2px);
+  background: var(--color-lime);
+}
+
+/* Иллюзия «зависшего сайта»: наведение на стикер навигации замирает и бегущую строку, и звезду-печать */
+#manifesto:has(.sticker:hover) .brand-stamp {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .brand-stamp {
+    animation: stamp-spin 24s linear infinite;
+  }
+}
+
+@keyframes stamp-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 /* ---------- Калькулятор стоимости (шаг 9) ---------- */
 
 .pricing-range {

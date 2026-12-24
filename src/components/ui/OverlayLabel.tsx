@@ -7,7 +7,7 @@ type OverlayLabelProps = {
   className?: string;
   /**
    * Stable id of the label ("studio", "services", …). Drives the unique
-   * marker-underline shape and links the label to the MarkerTuner panel.
+   * marker-underline shape for the label.
    */
   id?: string;
 };
@@ -22,7 +22,7 @@ type OverlayLabelProps = {
  *
  * Step 11 addition: a hand-drawn red marker stroke sits on the background
  * layer behind the letters and rides up onto their bottom edge. Every label
- * gets its own unique stroke (seeded from `id`); tune it via MarkerTuner.
+ * gets its own unique stroke (seeded from `id`).
  */
 export function OverlayLabel({ children, className, id = "overlay" }: OverlayLabelProps) {
   return (

@@ -877,6 +877,27 @@ export const en: Dictionary = {
       close: "Close",
     },
   },
+  brandTouch: {
+    eyebrow: "Company slogan",
+    accentWord: "No more",
+    lines: [
+      { text: "No more repetitive tasks — agents handle them.", strong: true },
+      { text: "No more data gaps — systems connect directly.", strong: true },
+      { text: "No more blind decisions — metrics update themselves.", strong: true },
+      { text: "Automation creates time, time creates opportunity.", strong: false },
+    ],
+    stickersTitle: "Quick navigation around the studio",
+    stickers: [
+      { label: "Telegram", href: "https://t.me/pluswhale", external: true },
+      { label: "Services", href: "#services", external: false },
+      { label: "Integrations", href: "#integrations", external: false },
+      { label: "Before / after", href: "#beforeafter", external: false },
+      { label: "Cases", href: "#cases", external: false },
+      { label: "Manifesto", href: "#manifesto", external: false },
+      { label: "Security", href: "#security", external: false },
+      { label: "Pricing", href: "#pricing", external: false },
+    ],
+  },
   footer: {
     tagline: "AI automation and software engineering studio",
     sections: "Sections",

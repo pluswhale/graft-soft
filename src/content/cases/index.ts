@@ -1,6 +1,7 @@
 import type { MDXProps } from "mdx/types";
 import type { ComponentType } from "react";
 import type { Locale } from "@/lib/i18n";
+import { fixDashesDeep } from "@/lib/typography";
 import type { CaseFrontmatter } from "./types";
 
 type CaseModule = { default: ComponentType<MDXProps>; frontmatter: unknown };
@@ -23,7 +24,7 @@ function assertFrontmatter(value: unknown, file: string): CaseFrontmatter {
   const required: (keyof CaseFrontmatter)[] = ["title", "slug", "excerpt", "status", "cover", "gallery", "seo"];
   const missing = required.filter((key) => fm?.[key] === undefined);
   if (missing.length) throw new Error(`${file}: missing frontmatter ${missing.join(", ")}`);
-  return { metrics: [], services: [], technologies: [], tags: [], ...fm } as CaseFrontmatter;
+  return { metrics: [], services: [], technologies: [], tags: [], ...fixDashesDeep(fm) } as CaseFrontmatter;
 }
 
 export async function loadCase(slug: string, locale: Locale) {
