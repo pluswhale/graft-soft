@@ -974,6 +974,9 @@ html.motion-ready [data-step]:not(.is-active) .step-node::after {
   transform: translateY(-2px);
   background: var(--color-lime);
 }
+#manifesto {
+  margin-top: -197px;
+}
 
 /* Иллюзия «зависшего сайта»: наведение на стикер навигации замирает и бегущую строку, и звезду-печать */
 #manifesto:has(.sticker:hover) .brand-stamp {
