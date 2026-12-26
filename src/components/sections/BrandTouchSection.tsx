@@ -15,26 +15,27 @@ export function BrandTouchSection({ brandTouch, newTabLabel }: BrandTouchSection
         <h2 id="brand-touch-title" className="text-[0.9375rem] font-medium text-ink-secondary">
           {brandTouch.eyebrow}
         </h2>
-        <ul className="mt-6 border-t border-border-strong">
+        <ul className="mt-8 grid gap-y-8 md:grid-cols-[auto_minmax(0,1fr)] md:gap-x-[clamp(2rem,4vw,4.5rem)] md:gap-y-5 lg:mt-10">
           {brandTouch.lines.map((line, index) => (
             <li
               key={line.text}
-              className="flex flex-col gap-2 border-b border-border-strong py-6 md:flex-row md:items-center md:gap-8 md:py-8"
+              className="grid gap-y-1.5 text-[clamp(1.5rem,0.6rem+2.1vw,3.25rem)] max-md:text-[1.75rem] leading-[1.1] tracking-[-0.045em] md:col-span-2 md:grid-cols-subgrid md:items-baseline"
               {...reveal(index * 90)}
             >
-              <p className="text-[clamp(1.75rem,0.9rem+3.1vw,3.75rem)] font-semibold leading-[1.04] tracking-[-0.045em]">{line.text}</p>
-              <span aria-hidden className="hidden h-px min-w-8 flex-1 bg-[linear-gradient(to_right,#c3b1f3,var(--color-pearl))] md:block" />
-              <p className="text-[1.0625rem] text-ink-secondary md:max-w-[12rem] md:text-right lg:text-[1.25rem] lg:leading-snug">{line.answer}</p>
+              <p className="font-semibold md:whitespace-nowrap">
+                <span className="text-berry">{line.accent}</span> {line.text}
+              </p>
+              <p className="text-ink-secondary max-md:text-[1.25rem] max-md:tracking-[-0.025em]">{line.answer}</p>
             </li>
           ))}
         </ul>
-        <p className="mt-10 max-w-[22ch] text-[clamp(1.375rem,1.1rem+1vw,2rem)] font-medium leading-snug tracking-[-0.03em] md:ml-auto md:text-right">
+        <p className="mt-10 text-[clamp(1.25rem,1rem+0.8vw,1.75rem)] font-medium leading-snug tracking-[-0.03em] lg:mt-14">
           <span className="text-iridescent">{brandTouch.finale}</span>
         </p>
       </Container>
 
-      <nav aria-label={brandTouch.stickersTitle} className="marquee mt-12 lg:mt-16">
-        <div className="integrations-mask">
+      <nav aria-label={brandTouch.stickersTitle} className="marquee mt-10 lg:mt-14">
+        <div className="sticker-rail">
           <div className="marquee-track marquee-track--slow">
             {[...brandTouch.stickers, ...brandTouch.stickers].map((sticker, index) => {
               const copy = index >= brandTouch.stickers.length;
@@ -47,11 +48,12 @@ export function BrandTouchSection({ brandTouch, newTabLabel }: BrandTouchSection
                   rel={sticker.external ? "noopener noreferrer" : undefined}
                   data-cursor="button"
                   className="sticker"
+                  data-tone={(index % brandTouch.stickers.length) % 3}
                   tabIndex={copy ? -1 : undefined}
                   aria-hidden={copy}
                 >
                   {sticker.label}
-                  <Icon aria-hidden className="size-4 text-violet" strokeWidth={1.75} />
+                  <Icon aria-hidden className="size-4" strokeWidth={2.25} />
                   {sticker.external ? <span className="sr-only">({newTabLabel})</span> : null}
                 </a>
               );

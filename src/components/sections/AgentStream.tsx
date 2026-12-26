@@ -70,8 +70,7 @@ export function AgentStream({ agentAtWork }: AgentStreamProps) {
   return (
     <div ref={rootRef} className="surface-silver relative rounded-[32px_32px_12px_32px] p-2.5">
       <header className="flex items-center justify-between gap-3 pb-2.5 pl-4 pr-1 pt-0.5">
-        <p className="flex items-center gap-3 text-[1rem] font-semibold tracking-[-0.02em]">
-          <span aria-hidden className="agent-live-dot" />
+        <p className="text-[1rem] font-semibold tracking-[-0.02em]">
           {agentAtWork.streamTitle}
         </p>
         <button

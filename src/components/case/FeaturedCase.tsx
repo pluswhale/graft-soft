@@ -30,7 +30,6 @@ export function FeaturedCase({ locale, item, copy, newTabLabel, surface }: Featu
           <div className="flex flex-wrap items-center gap-3 font-mono text-[0.75rem] uppercase tracking-[0.12em] text-ink-secondary">
             <span>[ {copy.featured.eyebrow} ]</span>
             <span className="inline-flex items-center gap-2 rounded-full bg-white/70 px-3 py-1 font-sans text-[0.75rem] font-semibold normal-case tracking-normal text-ink">
-              <span aria-hidden className="size-1.5 rounded-full bg-violet" />
               {item.status === "concept" ? copy.conceptBadge : copy.clientBadge}
             </span>
           </div>

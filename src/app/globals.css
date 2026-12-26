@@ -22,6 +22,7 @@
   --color-lavender: #a78bfa;
   --color-cyan: #6de5f5;
   --color-pearl: #f0a9dc;
+  --color-berry: #c9356f;
 
   --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, "SFMono-Regular", monospace;
@@ -229,13 +230,6 @@
 
 @utility section-space {
   padding-block: clamp(5rem, 3rem + 7vw, 10rem);
-}
-
-@utility hairline-grid {
-  background-image:
-    linear-gradient(to right, rgb(43 37 57 / 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(43 37 57 / 0.055) 1px, transparent 1px);
-  background-size: 48px 48px;
 }
 
 /* ---------- Reveal ---------- */
@@ -1008,29 +1002,6 @@ html.motion-ready [data-step]:not(.is-active) .step-node::after {
   }
 }
 
-.agent-live-dot {
-  width: 0.45rem;
-  height: 0.45rem;
-  border-radius: 999px;
-  background: var(--color-lavender);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .agent-live-dot {
-    animation: agent-pulse 2.2s ease-in-out infinite;
-  }
-}
-
-@keyframes agent-pulse {
-  0%,
-  100% {
-    box-shadow: 0 0 0 6px rgb(167 139 250 / 0.08);
-  }
-  50% {
-    box-shadow: 0 0 0 12px rgb(167 139 250 / 0.14);
-  }
-}
-
 .agent-stat {
   transition: padding-left 0.4s var(--ease-expo), border-color 0.4s var(--ease-out-quart);
 }
@@ -1178,6 +1149,28 @@ html.motion-ready [data-step]:not(.is-active) .step-node::after {
   }
 }
 
+.hero-tile {
+  background: linear-gradient(165deg, rgb(255 255 255 / 0.86), rgb(228 231 239 / 0.62) 60%, rgb(250 250 253 / 0.8));
+  backdrop-filter: blur(14px);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    inset 0 0 0 1px rgb(255 255 255 / 0.75),
+    0 0 0 1px rgb(110 116 136 / 0.16),
+    0 22px 36px -24px rgb(58 62 80 / 0.5);
+  transition:
+    transform 0.5s var(--ease-expo),
+    box-shadow 0.5s var(--ease-expo);
+}
+
+.hero-tile:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    inset 0 0 0 1px #fff,
+    0 0 0 1px rgb(110 116 136 / 0.2),
+    0 32px 44px -24px rgb(58 62 80 / 0.55);
+}
+
 /* ---------- Stages ---------- */
 
 .stages {
@@ -1286,27 +1279,6 @@ html.motion-ready [data-step]:not(.is-active) .step-node::after {
 }
 
 /* ---------- Metal ---------- */
-
-.metal-underline {
-  background: var(--silver);
-  background-size: 220% 100%;
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.9),
-    inset 0 -1px 1px rgb(70 75 95 / 0.45),
-    0 3px 6px -2px rgb(58 62 80 / 0.4);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .metal-underline {
-    animation: metal-sheen 7s ease-in-out infinite alternate;
-  }
-}
-
-@keyframes metal-sheen {
-  to {
-    background-position: 100% 0;
-  }
-}
 
 .console-screen {
   background: linear-gradient(170deg, #dfe2ea, #eceef3 30%, #e6e8ef);
@@ -1457,22 +1429,76 @@ html.motion-ready [data-step]:not(.is-active) .step-node::after {
 /* ---------- Slogan ---------- */
 
 .sticker {
+  --face: linear-gradient(180deg, #e9e0ff, #c9b8fb);
+  --edge: #9a83dc;
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.65rem;
   border-radius: 999px;
-  background: linear-gradient(150deg, #fff, #f3eeff);
-  padding: 0.85rem 1.5rem;
-  font-weight: 600;
-  font-size: 1rem;
-  letter-spacing: -0.01em;
+  background: var(--face);
+  padding: 1.05rem 1.75rem;
+  font-weight: 700;
+  font-size: 1.0625rem;
+  letter-spacing: -0.015em;
   white-space: nowrap;
   box-shadow:
-    inset 0 0 0 1px rgb(167 139 250 / 0.3),
-    0 10px 20px -16px rgb(74 56 120 / 0.5);
-  transition: transform 0.35s var(--ease-expo);
+    inset 0 2px 1px rgb(255 255 255 / 0.85),
+    inset 0 -3px 6px rgb(255 255 255 / 0.3),
+    0 6px 0 var(--edge),
+    0 16px 20px -8px rgb(58 42 100 / 0.38);
+  transition:
+    transform 0.18s var(--ease-out-quart),
+    box-shadow 0.18s var(--ease-out-quart);
+}
+
+.sticker[data-tone="1"] {
+  --face: linear-gradient(180deg, #ffdcec, #f7a9cd);
+  --edge: #cf6f9f;
+}
+
+.sticker[data-tone="2"] {
+  --face: linear-gradient(180deg, #dcf6f8, #a3dde6);
+  --edge: #64aebc;
 }
 
 .sticker:hover {
-  transform: translateY(-2px);
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 2px 1px rgb(255 255 255 / 0.85),
+    inset 0 -3px 6px rgb(255 255 255 / 0.3),
+    0 3px 0 var(--edge),
+    0 9px 14px -8px rgb(58 42 100 / 0.38);
+}
+
+.sticker:active {
+  transform: translateY(6px);
+  box-shadow:
+    inset 0 2px 4px rgb(58 42 100 / 0.2),
+    0 0 0 var(--edge);
+}
+
+.sticker-rail {
+  overflow: hidden;
+  padding-block: 0.75rem 2rem;
+}
+
+.sticker-rail .marquee-track {
+  gap: 1.25rem;
+}
+
+/* ---------- Brush ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .brush-draw {
+    animation: brush-draw 0.9s var(--ease-out-quart) 0.75s both;
+  }
+}
+
+@keyframes brush-draw {
+  from {
+    clip-path: inset(-100% 100% -100% -5%);
+  }
+  to {
+    clip-path: inset(-100% -5% -100% -5%);
+  }
 }

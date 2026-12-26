@@ -272,7 +272,6 @@ export type Dictionary = {
     eyebrow: string;
     title: string;
     lead: string;
-    integrityNote: string;
     badge: string;
     labels: {
       problem: string;
@@ -344,7 +343,7 @@ export type Dictionary = {
   };
   brandTouch: {
     eyebrow: string;
-    lines: { text: string; answer: string }[];
+    lines: { accent: string; text: string; answer: string }[];
     finale: string;
     stickersTitle: string;
     stickers: { label: string; href: string; external: boolean }[];

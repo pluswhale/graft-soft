@@ -114,25 +114,25 @@ export const en: Dictionary = {
     directions: [
       {
         title: "AI agents",
-        note: "customers · support · sales",
+        note: "customers, support, sales",
         text: "They answer customers and staff, understand intent, and carry it through to an action: a booking, a deal or a task.",
         section: "services",
       },
       {
         title: "Integrations",
-        note: "CRM · 1C · API",
+        note: "CRM, 1C, API",
         text: "We connect the systems your team already uses, so data is neither lost nor re-keyed by hand.",
         section: "integrations",
       },
       {
         title: "Engineering",
-        note: "services · interfaces",
+        note: "services, interfaces",
         text: "We build services and interfaces for the job when off-the-shelf tools fall short. The code and docs stay with you.",
         section: "services",
       },
       {
         title: "Data",
-        note: "reports · dashboards",
+        note: "reports, dashboards",
         text: "We pull data from every system into one clear picture, so leadership sees sales and operations without building spreadsheets by hand.",
         section: "services",
       },
@@ -429,7 +429,6 @@ export const en: Dictionary = {
     eyebrow: "06 — Solution concepts",
     title: "How it could work for you",
     lead: "Common automation scenarios we are working through.",
-    integrityNote: "These are concepts, not project reports. The effect is a hypothesis we test on your data.",
     badge: "Automation concept",
     labels: {
       problem: "Problem",
@@ -650,9 +649,9 @@ export const en: Dictionary = {
   brandTouch: {
     eyebrow: "Company slogan",
     lines: [
-      { text: "No more repetitive tasks", answer: "Agents handle them" },
-      { text: "No more data gaps", answer: "Systems connect directly" },
-      { text: "No more blind decisions", answer: "Metrics update themselves" },
+      { accent: "No more", text: "repetitive tasks", answer: "Agents handle them" },
+      { accent: "No more", text: "data gaps", answer: "Systems connect directly" },
+      { accent: "No more", text: "blind decisions", answer: "Metrics update themselves" },
     ],
     finale: "Automation creates time, time creates opportunity.",
     stickersTitle: "Quick navigation around the studio",

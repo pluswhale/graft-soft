@@ -2,6 +2,7 @@ import type { Dictionary } from "@/content/types";
 import { PointerGlow } from "@/components/motion/PointerGlow";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import { MarkerLine } from "@/components/ui/MarkerLine";
 import { HeroDirections } from "@/components/visuals/HeroDirections";
 
 type HeroSectionProps = {
@@ -19,10 +20,6 @@ export function HeroSection({ hero }: HeroSectionProps) {
     >
       <div aria-hidden className="hero-aurora" />
       <PointerGlow />
-      <div
-        aria-hidden
-        className="hairline-grid absolute inset-0 -z-10 opacity-70 [mask-image:radial-gradient(70%_60%_at_70%_35%,#000_10%,transparent_75%)]"
-      />
 
       <Container>
         <h1 id="hero-title" className="hero-fade text-center text-display font-semibold" style={{ "--delay": "0ms" }}>
@@ -55,8 +52,7 @@ export function HeroSection({ hero }: HeroSectionProps) {
             <p className="shrink-0 font-mono text-[0.75rem] uppercase tracking-[0.12em] text-ink-muted">{hero.systemsLabel}</p>
             <ul className="flex flex-wrap gap-x-6 gap-y-2">
               {hero.systems.map((system) => (
-                <li key={system} className="flex items-center gap-2 text-[0.9375rem] font-medium text-ink">
-                  <span aria-hidden className="size-1 rounded-full bg-primary" />
+                <li key={system} className="text-[0.9375rem] font-medium text-ink">
                   {system}
                 </li>
               ))}
@@ -76,10 +72,7 @@ function HighlightLast({ text }: { text: string }) {
     <>
       {head}
       <span className="relative isolate inline-block">
-        <span
-          aria-hidden
-          className="metal-underline absolute inset-x-[-0.02em] bottom-[-0.03em] -z-10 h-[0.1em] rounded-full"
-        />
+        <MarkerLine id="hero" className="brush-draw -z-10" />
         {tail}
       </span>
     </>

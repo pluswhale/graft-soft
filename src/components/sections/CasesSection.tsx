@@ -56,7 +56,6 @@ function CaseFeature({
           <div className="flex flex-wrap items-center gap-3">
             <span className="font-mono text-[0.75rem] text-ink-muted">05.{index + 1}</span>
             <span className="inline-flex items-center gap-2 rounded-full border border-violet/30 bg-violet/[0.07] px-3 py-1 text-[0.75rem] font-semibold text-violet-ink">
-              <span aria-hidden className="size-1.5 rounded-full bg-violet" />
               {badge}
             </span>
           </div>
@@ -106,19 +105,13 @@ export function CasesSection({ locale, cases, common, caseStudy, featured }: Cas
         {featured.map((item, index) => (
           <FeaturedCase key={item.slug} locale={locale} item={item} copy={caseStudy} newTabLabel={common.newTab} surface={index % 2 === 0 ? "surface-dusk" : "surface-pearl"} />
         ))}
-        <p
-          className="mt-10 flex max-w-[52rem] gap-3 rounded-2xl border border-violet/25 bg-violet/[0.05] px-5 py-4 text-[0.9375rem] leading-relaxed text-ink"
-          {...reveal()}
-        >
-          <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-violet" />
-          {cases.integrityNote}
-        </p>
-
-        <div className="mt-14 space-y-16 lg:mt-24 lg:space-y-32">
-          {cases.items.map((item, index) => (
-            <CaseFeature key={item.id} item={item} index={index} labels={cases.labels} badge={cases.badge} common={common} />
-          ))}
-        </div>
+        {cases.items.length > 0 ? (
+          <div className="mt-14 space-y-16 lg:mt-24 lg:space-y-32">
+            {cases.items.map((item, index) => (
+              <CaseFeature key={item.id} item={item} index={index} labels={cases.labels} badge={cases.badge} common={common} />
+            ))}
+          </div>
+        ) : null}
       </Container>
     </section>
   );

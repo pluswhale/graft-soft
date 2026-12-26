@@ -29,9 +29,8 @@ export function AgentFlow({ flow }: { flow: Flow }) {
           </li>
         ))}
       </ol>
-      <div className="flex items-center justify-between rounded-2xl bg-white px-4 py-3 text-[0.875rem] font-semibold shadow-soft">
+      <div className="rounded-2xl bg-white px-4 py-3 text-[0.875rem] font-semibold shadow-soft">
         {flow.output}
-        <span className="size-2 rounded-full bg-violet" />
       </div>
     </div>
   );

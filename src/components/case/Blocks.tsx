@@ -5,9 +5,8 @@ import { reveal } from "@/lib/motion";
 
 export function Callout({ children }: { tone?: string; children: ReactNode }) {
   return (
-    <aside className="flex gap-3 rounded-2xl border border-violet/25 bg-violet/[0.05] px-5 py-4 text-[0.9375rem] leading-relaxed text-ink [&_p]:text-[0.9375rem] [&_p]:text-ink">
-      <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-violet" />
-      <div>{children}</div>
+    <aside className="rounded-2xl border border-violet/25 bg-violet/[0.05] px-5 py-4 text-[0.9375rem] leading-relaxed text-ink [&_p]:text-[0.9375rem] [&_p]:text-ink">
+      {children}
     </aside>
   );
 }

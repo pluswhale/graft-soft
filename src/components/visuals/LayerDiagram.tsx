@@ -24,14 +24,7 @@ export function LayerDiagram({ approach }: { approach: Approach }) {
       <Connector />
       <div className="relative isolate overflow-hidden rounded-2xl pearl-fill px-4 py-4">
         <span className="layer-sheen absolute inset-y-0 -left-1/3 -z-10 w-1/3 bg-[linear-gradient(90deg,transparent,rgb(255_255_255/0.7),transparent)]" />
-        <div className="flex items-center justify-between gap-4">
-          <span className="text-[0.9375rem] font-semibold">{approach.layer}</span>
-          <span className="flex gap-1">
-            <span className="size-1.5 rounded-full bg-violet" />
-            <span className="size-1.5 rounded-full bg-violet/50" />
-            <span className="size-1.5 rounded-full bg-violet/25" />
-          </span>
-        </div>
+        <p className="text-[0.9375rem] font-semibold">{approach.layer}</p>
         <p className="mt-1 font-mono text-[0.6875rem] text-ink-secondary">{approach.layerNote}</p>
       </div>
       <Connector />

@@ -42,7 +42,6 @@ export function Chapter({ id, index, label, title, layout = "split", tone = "lig
       <section id={id} data-chapter={index} data-label={label} aria-labelledby={`${id}-title`} className="relative surface-dusk">
         <div data-scene="pin" className="relative h-[220vh]">
           <div className="sticky top-0 flex h-svh flex-col justify-center overflow-hidden">
-            <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.07] hairline-grid" />
             <Container className="relative">
               <ChapterLabel index={index} label={label} />
               <h2
