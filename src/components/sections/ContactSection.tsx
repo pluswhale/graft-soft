@@ -5,7 +5,6 @@ import { PointerGlow } from "@/components/motion/PointerGlow";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { OverlayLabel } from "@/components/ui/OverlayLabel";
-import { ContactFormDialog } from "@/components/sections/ContactFormDialog";
 
 type ContactSectionProps = {
   contact: Dictionary["contact"];
@@ -40,10 +39,7 @@ export function ContactSection({ contact, newTabLabel }: ContactSectionProps) {
           <div className="mt-14 grid gap-14 lg:grid-cols-12 lg:gap-10">
             <div className="lg:col-span-6" {...reveal(120)}>
               <p className="max-w-[34rem] text-lead text-ink-secondary">{contact.lead}</p>
-              <div className="mt-10" {...reveal(160)}>
-                <ContactFormDialog form={contact.form} />
-              </div>
-              <div className="mt-4 flex flex-wrap gap-3">
+              <div className="mt-10 flex flex-wrap gap-3">
                 <Button href={site.telegram} external newTabLabel={newTabLabel}>
                   {contact.primaryCta}
                 </Button>

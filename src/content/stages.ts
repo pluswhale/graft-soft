@@ -12,7 +12,6 @@ export const STAGES: StageStructure[] = [
     accent: "primary",
     icon: "Compass",
     media: {
-      url: "https://picsum.photos/seed/graft-discover/1280/800",
       gradientFrom: "#315efb",
       gradientTo: "#8067f7",
     },
@@ -33,7 +32,6 @@ export const STAGES: StageStructure[] = [
     accent: "violet",
     icon: "PenTool",
     media: {
-      url: "https://picsum.photos/seed/graft-design/1280/800",
       gradientFrom: "#8067f7",
       gradientTo: "#d946ef",
     },
@@ -54,7 +52,6 @@ export const STAGES: StageStructure[] = [
     accent: "amber",
     icon: "Rocket",
     media: {
-      url: "https://picsum.photos/seed/graft-launch/1280/800",
       gradientFrom: "#e39a34",
       gradientTo: "#f97316",
     },

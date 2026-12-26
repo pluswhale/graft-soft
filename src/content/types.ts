@@ -5,7 +5,6 @@ export type SectionId =
   | "stages"
   | "cases"
   | "engagement"
-  | "pricing"
   | "contact"
   | "faq";
 
@@ -119,134 +118,6 @@ export type EngagementModel = {
   text: string;
   items: string[];
   fit: string;
-};
-
-export type PricingWeeks = [number, number];
-
-export type PricingSliderNoun = { one: string; few: string; many: string };
-
-/** Процентная доплата: от стоимости систем (интеграции) или от всего расчёта. */
-export type PricingPercent = { of: "systems" | "total"; value: number; min?: number };
-
-export type PricingOption = {
-  id: string;
-  name: string;
-  /** Доплата в рублях; 0 или без поля — включено в стоимость. */
-  price?: number;
-  /** Дополнительный срок в неделях (мин–макс). */
-  weeks?: PricingWeeks;
-  percent?: PricingPercent;
-  /** Опция сокращает общий срок (срочный запуск). */
-  speedup?: boolean;
-  /** Короткая подсказка под названием варианта. */
-  hint?: string;
-  /** Короткое имя для строки формулы (чипсы систем). */
-  short?: string;
-};
-
-export type PricingSliderPricing =
-  | { mode: "perUnit"; unitPriceFrom?: string; unitPrice?: number; extraDiscount?: number }
-  | {
-      mode: "firstPlus";
-      /** Цена первой связки. */
-      firstPrice: number;
-      /** Сколько единиц входит в первую связку (у интеграций — 2). */
-      firstUnits: number;
-      /** Цена каждой следующей единицы. */
-      nextPrice: number;
-    };
-
-export type PricingGroup =
-  | {
-      id: string;
-      label: string;
-      kind: "slider";
-      min: number;
-      max: number;
-      /** Модель цены; если цены считает другая группа (unitChoice), поле не задаётся. */
-      pricing?: PricingSliderPricing;
-      unitNoun: PricingSliderNoun;
-      /** Срок за каждую единицу сверх первой (недели мин–макс). */
-      weeksPerExtra?: PricingWeeks;
-      /** Значение шкалы, которое пропускается (1 у интеграций). */
-      skipValue?: number;
-    }
-  | {
-      id: string;
-      label: string;
-      kind: "unitChoice";
-      unitNoun: PricingSliderNoun;
-      /** Название единицы для заголовков («Процесс»). */
-      unitLabel: string;
-      options: PricingOption[];
-      /** Вариант, подставляемый новым единицам. */
-      defaultId?: string;
-      /** Скидка на каждую единицу после первой: 0.8 = −20%. */
-      extraDiscount?: number;
-      /** Список выборов синхронизируется с ползунком количества. */
-      syncsWithQty?: boolean;
-      hint?: string;
-      /** Группа раскрывается только когда услуга активна. */
-      revealedWithService?: boolean;
-    }
-  | {
-      id: string;
-      label: string;
-      hint?: string;
-      kind: "single";
-      options: PricingOption[];
-      /** Вариант, выбранный по умолчанию при активации услуги. */
-      defaultId?: string;
-      /** true — пока клиент не выбрал вариант сам, вклад в расчёт нулевой. */
-      requireSelection?: boolean;
-      /** Группа раскрывается только когда услуга активна. */
-      revealedWithService?: boolean;
-    }
-  | {
-      id: string;
-      label: string;
-      hint?: string;
-      kind: "multi";
-      options: PricingOption[];
-      /** Сколько первых опций группы входят бесплатно (каналы агента). */
-      firstFree?: number;
-      /** Раскрывающийся список (аккордеон) — чипсы систем интеграций. */
-      toggleLabel?: string;
-      /** Чипсы синхронизируются с ползунком количества. */
-      syncsWithQty?: boolean;
-      /** Группа раскрывается только когда услуга активна. */
-      revealedWithService?: boolean;
-    };
-
-export type PricingTerm = {
-  id: string;
-  name: string;
-  months: number;
-  /** Скидка за период: 0.05 = −5%. */
-  discount: number;
-  /** Бонус, входящий в этот период. */
-  bonus?: string;
-};
-
-export type PricingService = {
-  id: string;
-  name: string;
-  /** Тип расчёта: проект (вилка бюджета и срок) или подписка (ставка в месяц). */
-  kind: "project" | "subscription";
-  /** Минимальная цена для карточки услуги («от …»). */
-  from: number;
-  unit: string;
-  note: string;
-  /** Что входит в стоимость — строка доверия. */
-  includes?: string;
-  /** Ремарка о внешних расходах (токены LLM, телефония). */
-  remark?: string;
-  /** Базовый срок, если он не задаётся радио-группой (недели мин–макс). */
-  baseWeeks?: PricingWeeks;
-  groups: PricingGroup[];
-  /** Периоды договора со скидками (только для подписки). */
-  terms?: PricingTerm[];
-  defaultTermId?: string;
 };
 
 export type ReaderBookItem = {
@@ -484,52 +355,6 @@ export type Dictionary = {
     note: string;
     cta: string;
   };
-  pricing: {
-    eyebrow: string;
-    title: string;
-    lead: string;
-    serviceLabel: string;
-    /** Заголовок панели параметров выбранной услуги. */
-    optionsLabel: string;
-    services: PricingService[];
-    commonLabel: string;
-    /** Общие параметры проекта (контур, срочность) — только для проектных услуг. */
-    commonGroups: PricingGroup[];
-    /** Услуги, для которых общие параметры скрываются. */
-    commonHiddenFor: string[];
-    resultLabel: string;
-    /** Подпись срока запуска. */
-    durationLabel: string;
-    weekNoun: PricingSliderNoun;
-    monthNoun: PricingSliderNoun;
-    /** Подписи расчёта (локализация). */
-    includedLabel: string;
-    includedPrefix: string;
-    perMonthSuffix: string;
-    savingsLabel: string;
-    termLabel: string;
-    /** Кнопка для тех, кто не знает параметров. */
-    fallbackCta: string;
-    /** Кнопка в состоянии «ничего не выбрано» (0 ₽). */
-    auditCta: string;
-    /** Ссылка сброса параметров услуги. */
-    resetLabel: string;
-    /** Кнопка для комплексных заявок (несколько услуг). */
-    multiServicesCta: string;
-    /** Состояние 0 ₽: подпись в панели и строка про включённое по умолчанию. */
-    emptyTotalLabel: string;
-    emptyDefaultsLabel: string;
-    /** Блок доверия «Уже включено в любой проект». */
-    includedBlock: { title: string; items: { title: string; text: string }[] };
-    /** Бесплатный SLA по нижней границе расчёта (для проектных услуг). */
-    freeSlaTiers: { min: number; months: number; text: string }[];
-    giftLabel: string;
-    giftTail: string;
-    /** Ремарка при выборе параметров: цены ориентировочные. */
-    approxNote: string;
-    disclaimer: string;
-    cta: string;
-  };
   beforeAfter: {
     eyebrow: string;
     title: string;
@@ -559,24 +384,6 @@ export type Dictionary = {
     ctaNote: string;
     prepareTitle: string;
     prepare: string[];
-    form: {
-      title: string;
-      trigger: string;
-      triggerNote: string;
-      who: string;
-      whoPlaceholder: string;
-      phone: string;
-      phonePlaceholder: string;
-      problem: string;
-      problemPlaceholder: string;
-      time: string;
-      timePlaceholder: string;
-      submit: string;
-      sending: string;
-      success: string;
-      again: string;
-      close: string;
-    };
   };
   faq: {
     eyebrow: string;

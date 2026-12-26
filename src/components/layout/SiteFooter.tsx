@@ -1,7 +1,6 @@
 import {
   ArrowUp,
   AudioLines,
-  MessageCircle,
   Play,
   Send,
   type LucideIcon,
@@ -21,7 +20,6 @@ type SiteFooterProps = {
 const SOCIAL_ICONS: Record<string, LucideIcon> = {
   telegram: Send,
   tiktok: AudioLines,
-  whatsapp: MessageCircle,
   youtube: Play,
 };
 

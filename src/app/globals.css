@@ -346,43 +346,6 @@ html.motion-ready [data-step]:not(.is-active) .step-node::after {
   visibility: hidden !important;
 }
 
-/* ---------- Contact form dialog ---------- */
-
-.dialog-backdrop {
-  background: rgb(13 20 38 / 0.6);
-  backdrop-filter: blur(6px);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .dialog-backdrop {
-    animation: dialog-fade 0.35s var(--ease-out-quart) both;
-  }
-
-  .dialog-panel {
-    animation: dialog-in 0.45s var(--ease-expo) both;
-  }
-}
-
-@keyframes dialog-fade {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes dialog-in {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 1.25rem, 0) scale(0.98);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
 /* ---------- Button label roll ---------- */
 
 .roll {
@@ -1034,17 +997,6 @@ html.motion-ready [data-step]:not(.is-active) .step-node::after {
   to {
     transform: rotate(360deg);
   }
-}
-
-/* ---------- Калькулятор стоимости (шаг 9) ---------- */
-
-.pricing-range {
-  cursor: pointer;
-  accent-color: var(--color-primary);
-}
-
-.pricing-range:disabled {
-  cursor: not-allowed;
 }
 
 /* ---------- Схема «Контур»: лёгкий светлый 3D (шаг 16) ---------- */
