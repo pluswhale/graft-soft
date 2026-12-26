@@ -489,18 +489,6 @@ html.motion-ready [data-step]:not(.is-active) .step-node::after {
 
 /* ---------- Floating CTA panel ---------- */
 
-.cta-float {
-  transition:
-    opacity 0.4s var(--ease-out-quart),
-    transform 0.55s var(--ease-expo);
-}
-
-.cta-float[data-hidden="true"] {
-  opacity: 0;
-  transform: translate3d(0, calc(100% + 1.5rem), 0);
-  pointer-events: none;
-}
-
 .cta-float .cta-btn {
   min-height: 2.75rem;
   padding-inline: 1rem;
@@ -603,7 +591,6 @@ html.motion-ready [data-step]:not(.is-active) .step-node::after {
   .nav-capsule,
   .nav-capsule-extra,
   .nav-capsule-links,
-  .cta-float,
   .nav-panel-item,
   .drawer,
   .roll > span {
@@ -657,7 +644,7 @@ html.motion-ready [data-step]:not(.is-active) .step-node::after {
 }
 
 @media (max-width: 63.99rem) {
-  body:has(.cta-float[data-hidden="false"]) .assistant-launcher[data-hidden="false"] {
+  body:has(.cta-float) .assistant-launcher[data-hidden="false"] {
     transform: translate3d(0, -4.5rem, 0);
   }
 }
