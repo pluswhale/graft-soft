@@ -577,7 +577,7 @@ export const en: Dictionary = {
       {
         question: "We don't have a formal spec or clean SOPs — where do we start?",
         answer:
-          "No spec is needed upfront. During the free audit (1–2 calls of 45 minutes), we walk through real tickets and documents, capture your rules, and write the technical spec ourselves. If your guidelines live across chats and spreadsheets, we help structure them.",
+          "No spec is needed upfront. During the audit, we walk through real tickets and documents, capture your rules, and write the technical spec ourselves. If your guidelines live across chats and spreadsheets, we help structure them.",
       },
       {
         question: "What if we run legacy ERP, custom software, or spreadsheets?",
@@ -607,7 +607,7 @@ export const en: Dictionary = {
       {
         question: "What happens after launch — who maintains the system?",
         answer:
-          "Every project includes an initial SLA period with 24/7 monitoring, bug fixes, and team guides. Business rules live in configuration so they can be adjusted without rewriting code. After the starter period, you can extend SLA for ongoing development or run it in-house.",
+          "Every project includes an initial SLA period with monitoring, bug fixes, and team guides. Business rules live in configuration so they can be adjusted without rewriting code. After the starter period, you can extend SLA for ongoing development or run it in-house.",
       },
     ],
   },
