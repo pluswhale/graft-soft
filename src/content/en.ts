@@ -292,7 +292,7 @@ export const en: Dictionary = {
   stages: {
     eyebrow: "04 — Stages",
     title: "Six stages. One operating system for growth.",
-    lead: "An interactive timeline of how an engagement runs. Click a stage to expand it — click again to collapse.",
+    lead: "An interactive timeline of how an engagement runs. The stage times are for a full project. A pilot with one process usually takes 2–4 weeks.",
     stageLabel: "Stage",
     statusOverview: "stages · overview",
     hint: "Click a stage to expand · click again to collapse",
