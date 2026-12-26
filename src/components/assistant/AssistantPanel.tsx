@@ -200,7 +200,7 @@ export function AssistantPanel({ open, locale, copy, newTabLabel, onClose }: Ass
           message.role === "user" ? (
             <p
               key={index}
-              className="max-w-[85%] self-end whitespace-pre-wrap rounded-[20px_20px_6px_20px] bg-night px-4 py-2.5 text-[0.9375rem] leading-relaxed text-white [overflow-wrap:anywhere]"
+              className="max-w-[85%] self-end whitespace-pre-wrap rounded-[20px_20px_6px_20px] pearl-fill px-4 py-2.5 text-[0.9375rem] leading-relaxed [overflow-wrap:anywhere]"
             >
               <span className="sr-only">{copy.you}: </span>
               {message.content}
@@ -262,7 +262,7 @@ export function AssistantPanel({ open, locale, copy, newTabLabel, onClose }: Ass
               type="button"
               onClick={() => abortRef.current?.abort()}
               aria-label={copy.stop}
-              className="flex size-11 shrink-0 items-center justify-center rounded-full bg-night text-white"
+              className="flex size-11 shrink-0 items-center justify-center rounded-full pearl-fill"
             >
               <Square aria-hidden className="size-3.5 fill-current" />
             </button>
@@ -271,7 +271,7 @@ export function AssistantPanel({ open, locale, copy, newTabLabel, onClose }: Ass
               type="submit"
               disabled={!draft.trim()}
               aria-label={copy.send}
-              className="flex size-11 shrink-0 items-center justify-center rounded-full bg-primary text-white transition-colors hover:bg-primary-hover disabled:bg-surface-muted disabled:text-ink-muted"
+              className="flex size-11 shrink-0 items-center justify-center rounded-full pearl-fill disabled:bg-surface-muted disabled:bg-none disabled:text-ink-muted disabled:shadow-none"
             >
               <ArrowUp aria-hidden className="size-5" />
             </button>

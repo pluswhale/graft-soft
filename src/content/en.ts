@@ -110,74 +110,33 @@ export const en: Dictionary = {
     secondaryCta: "See case studies",
     systemsLabel: "We work with what you already have",
     systems: ["CRM", "1C", "Telephony", "Messengers", "Email and PDF", "Spreadsheets"],
-    map: {
-      label:
-        "Capability map: AI automation connects AI agents, integrations, engineering, and data and reports into one loop",
-      eyebrow: "Capability map",
-      hint: "Click a direction to see what we do and what it gives you",
-      panel: {
-        hub: "Center",
-        pillar: "Direction",
-        leaf: "Capability",
-        metric: "What it gives you",
-        cta: "Discuss a project",
-        close: "Close",
+    directionsLabel: "What we do",
+    directions: [
+      {
+        title: "AI agents",
+        note: "customers, support, sales",
+        text: "They answer customers and staff, understand intent, and carry it through to an action: a booking, a deal or a task.",
+        section: "services",
       },
-      empty: {
-        title: "Pick a direction",
-        description: "Click a node on the map or choose a direction below.",
+      {
+        title: "Integrations",
+        note: "CRM, 1C, API",
+        text: "We connect the systems your team already uses, so data is neither lost nor re-keyed by hand.",
+        section: "integrations",
       },
-      nodes: {
-        root: {
-          title: "AI automation",
-          subtitle: "pick a direction",
-          description:
-            "One loop instead of scattered tools: agents take requests, integrations move the data, reports show what is happening.",
-          bullets: [
-            "Runs on top of your systems",
-            "Starts with one process",
-            "Your team keeps its usual tools",
-          ],
-          metric: "The first process is already in pilot",
-        },
-        agents: {
-          title: "AI agents",
-          subtitle: "customers · support · sales",
-          description:
-            "They answer customers and staff, understand intent, and carry it through to an action: a booking, a deal or a task.",
-          bullets: [
-            "Messengers and calls, every day",
-            "Qualification and booking",
-            "Hand-off when unsure",
-          ],
-          metric: "A reply in the first minute",
-        },
-        integrations: {
-          title: "Integrations",
-          subtitle: "CRM · 1C · API",
-          description:
-            "We connect the systems your team already uses, so data is neither lost nor re-keyed by hand.",
-          bullets: ["CRM, 1C and telephony", "Email, PDF and messengers", "APIs and webhooks"],
-          metric: "One request, one path",
-        },
-        engineering: {
-          title: "Engineering",
-          subtitle: "services · interfaces",
-          description:
-            "We build services and interfaces for the job when off-the-shelf tools fall short. The code and docs stay with you.",
-          bullets: ["Backend and APIs", "Web interfaces and portals", "Code and documentation handover"],
-          metric: "A solution shaped around the process",
-        },
-        data: {
-          title: "Data",
-          subtitle: "reports · dashboards",
-          description:
-            "We pull data from every system into one clear picture, so leadership sees sales and operations without building spreadsheets by hand.",
-          bullets: ["Sales and operations dashboards", "Automated reports", "Monitoring and alerts"],
-          metric: "Numbers at hand, not on Friday",
-        },
+      {
+        title: "Engineering",
+        note: "services, interfaces",
+        text: "We build services and interfaces for the job when off-the-shelf tools fall short. The code and docs stay with you.",
+        section: "services",
       },
-    },
+      {
+        title: "Data",
+        note: "reports, dashboards",
+        text: "We pull data from every system into one clear picture, so leadership sees sales and operations without building spreadsheets by hand.",
+        section: "services",
+      },
+    ],
   },
   studio: {
     eyebrow: "01 — Studio",
@@ -206,7 +165,6 @@ export const en: Dictionary = {
     eyebrow: "Agent at work",
     title: "From a prompt to a working pipeline",
     lead: "Describe the task in plain words; the agent assembles the process from ready-made blocks: app, integrations, reporting. Every step is governed and logged.",
-    promptApp: "Prompt",
     promptText:
       "Build a pipeline: leads from email and Telegram flow into the CRM, the agent qualifies them and books slots. End-of-day report lands in a spreadsheet.",
     governedLabel: "Governed",
@@ -224,6 +182,13 @@ export const en: Dictionary = {
       { value: "24/7", label: "the agent never takes a day off" },
       { value: "0", label: "manual data transfers" },
     ],
+    log: {
+      tags: { prompt: "Prompt", read: "Read", decide: "Decide", check: "Check", write: "Write", gate: "Control" },
+      decide: "rule applied, volume within limits",
+      check: "checked against the log",
+      gate: "A step outside the limits goes to a person",
+      totals: { read: "read", write: "written", check: "checked" },
+    },
     disclaimer: "Illustrative scenario. We measure the real effect on your process during the audit.",
   },
   services: {
@@ -293,9 +258,8 @@ export const en: Dictionary = {
     eyebrow: "04 — Stages",
     title: "Six stages. One operating system for growth.",
     lead: "An interactive timeline of how an engagement runs. The stage times are for a full project. A pilot with one process usually takes 2–4 weeks.",
-    stageLabel: "Stage",
-    statusOverview: "stages · overview",
-    hint: "Click a stage to expand · click again to collapse",
+    workLabel: "What we do",
+    outputLabel: "What you get",
     items: [
       {
         title: "Discover",
@@ -310,7 +274,6 @@ export const en: Dictionary = {
         ],
         deliverables: ["Insight report", "Project brief", "KPI tree"],
         duration: "1–2 weeks",
-        mediaAlt: "Team mapping research notes on a wall",
       },
       {
         title: "Strategy",
@@ -325,7 +288,6 @@ export const en: Dictionary = {
         ],
         deliverables: ["Sitemap & user flows", "Prioritised roadmap", "Content plan"],
         duration: "1–2 weeks",
-        mediaAlt: "Strategic roadmap illustration",
       },
       {
         title: "Design",
@@ -340,7 +302,6 @@ export const en: Dictionary = {
         ],
         deliverables: ["Design system", "Clickable prototype", "Developer handoff package"],
         duration: "2–3 weeks",
-        mediaAlt: "Designer refining a dark-mode interface",
       },
       {
         title: "Build",
@@ -355,7 +316,6 @@ export const en: Dictionary = {
         ],
         deliverables: ["Staging environment", "Source repository", "Weekly sprint demos"],
         duration: "3–6 weeks",
-        mediaAlt: "Code being written",
       },
       {
         title: "Launch",
@@ -370,7 +330,6 @@ export const en: Dictionary = {
         ],
         deliverables: ["Production release", "Analytics dashboard", "Operations runbook"],
         duration: "1 week",
-        mediaAlt: "Launch monitoring dashboard",
       },
       {
         title: "Evolve",
@@ -385,7 +344,6 @@ export const en: Dictionary = {
         ],
         deliverables: ["Growth report", "Experiment backlog", "Roadmap iteration"],
         duration: "Ongoing",
-        mediaAlt: "Upward trending metrics",
       },
     ],
   },
@@ -430,22 +388,18 @@ export const en: Dictionary = {
       {
         title: "NDA before kickoff",
         note: "Signed before any files are shared. We scope and prototype on anonymized samples, connecting live data only once approvals are in place.",
-        accent: "primary",
       },
       {
         title: "Role-based access (RBAC)",
         note: "Least-privilege access per workflow. Permissions are enforced before retrieval, and every action is logged.",
-        accent: "violet",
       },
       {
         title: "Local or direct-API LLMs",
         note: "Deploy on-premise on your servers or connect to cloud APIs directly — no data retained on the provider's side.",
-        accent: "mint",
       },
       {
         title: "No duplicate databases",
         note: "The agent queries your systems directly without copying personal data elsewhere. Compliant with GDPR and local data laws.",
-        accent: "sky",
       },
     ],
     diagram: {
@@ -458,38 +412,23 @@ export const en: Dictionary = {
       agent: "AI agent",
       agentNote: "roles, rules, and workflow boundaries",
       llm: "LLM",
-      llmNote: "on-premise or direct API",
+      llmNote: "the model runs on your own servers",
       journal: "Action log",
       journalNote: "audit trail for every step",
       outside: "External API",
       outsideNote: "Transit only: data is processed and never stored externally.",
-      outsideBanned: "intermediate DBs",
-      caseTag: "Case",
       modes: { api: "Direct API", local: "On-premise" },
-      localBadge: "on-premise",
       zeroCalls: "0 external calls",
-      transitNote: "transit · round trip",
-      rbacOk: "RBAC: OK",
-      stepContext: "only step context",
-      runLabel: "Run request",
-      logIdle: "awaiting request…",
     },
     cases: [
       { slug: "ai-knowledge-assistant", title: "Access checks before retrieval" },
       { slug: "cost-forge", title: "Model proposes, backend verifies" },
     ],
-    facts: [
-      { key: "Data storage", value: "your servers and clouds only" },
-      { key: "External storage", value: "none, direct transit" },
-      { key: "Auditability", value: "full log of every step" },
-    ],
-    archLink: "Request architecture overview",
   },
   cases: {
     eyebrow: "06 — Solution concepts",
     title: "How it could work for you",
     lead: "Common automation scenarios we are working through.",
-    integrityNote: "These are concepts, not project reports. The effect is a hypothesis we test on your data.",
     badge: "Automation concept",
     labels: {
       problem: "Problem",
@@ -560,7 +499,6 @@ export const en: Dictionary = {
       next: "Next page",
       page: "Page",
       of: "of",
-      swipeHint: "Flip the pages",
     },
     pages: [
       {
@@ -640,11 +578,17 @@ export const en: Dictionary = {
           { text: "Ask about your spending in plain messages", tone: "dot" },
         ],
       },
+      {
+        tag: "What stays the same",
+        title: "Your systems of record",
+        text: "We do not replace them. We complete the pipeline around them.",
+        items: [
+          { text: "ERP", tone: "dot" },
+          { text: "CRM", tone: "dot" },
+          { text: "Your other systems", tone: "dot" },
+        ],
+      },
     ],
-    base: {
-      title: "Corporate systems of record",
-      text: "ERP, CRM and the rest — we don't replace them, we complete the pipeline around them.",
-    },
   },
   contact: {
     eyebrow: "08 — Contact",
@@ -704,13 +648,12 @@ export const en: Dictionary = {
   },
   brandTouch: {
     eyebrow: "Company slogan",
-    accentWord: "No more",
     lines: [
-      { text: "No more repetitive tasks — agents handle them.", strong: true },
-      { text: "No more data gaps — systems connect directly.", strong: true },
-      { text: "No more blind decisions — metrics update themselves.", strong: true },
-      { text: "Automation creates time, time creates opportunity.", strong: false },
+      { accent: "No more", text: "repetitive tasks", answer: "Agents handle them" },
+      { accent: "No more", text: "data gaps", answer: "Systems connect directly" },
+      { accent: "No more", text: "blind decisions", answer: "Metrics update themselves" },
     ],
+    finale: "Automation creates time, time creates opportunity.",
     stickersTitle: "Quick navigation around the studio",
     stickers: [
       { label: "Telegram", href: "https://t.me/pluswhale", external: true },

@@ -2,7 +2,8 @@ import type { Dictionary } from "@/content/types";
 import { PointerGlow } from "@/components/motion/PointerGlow";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { HeroMap } from "@/components/visuals/HeroMap";
+import { MarkerLine } from "@/components/ui/MarkerLine";
+import { HeroDirections } from "@/components/visuals/HeroDirections";
 
 type HeroSectionProps = {
   hero: Dictionary["hero"];
@@ -19,16 +20,12 @@ export function HeroSection({ hero }: HeroSectionProps) {
     >
       <div aria-hidden className="hero-aurora" />
       <PointerGlow />
-      <div
-        aria-hidden
-        className="hairline-grid absolute inset-0 -z-10 opacity-70 [mask-image:radial-gradient(70%_60%_at_70%_35%,#000_10%,transparent_75%)]"
-      />
 
       <Container>
         <h1 id="hero-title" className="hero-fade text-center text-display font-semibold" style={{ "--delay": "0ms" }}>
           {hero.title.map((line, index) => (
             <span key={line} className="hero-line" style={{ "--i": index }}>
-              <span className={index === 1 ? "text-primary" : undefined}>
+              <span className={index === 1 ? "text-iridescent" : undefined}>
                 {index === 2 ? <HighlightLast text={line} /> : line}
               </span>
             </span>
@@ -46,9 +43,7 @@ export function HeroSection({ hero }: HeroSectionProps) {
             </div>
           </div>
           <div className="hero-fade xl:col-span-7" style={{ "--delay": "680ms" }}>
-            <div className="md:ml-auto md:max-w-[46rem] xl:max-w-none">
-              <HeroMap map={hero.map} />
-            </div>
+            <HeroDirections label={hero.directionsLabel} directions={hero.directions} />
           </div>
         </div>
 
@@ -57,8 +52,7 @@ export function HeroSection({ hero }: HeroSectionProps) {
             <p className="shrink-0 font-mono text-[0.75rem] uppercase tracking-[0.12em] text-ink-muted">{hero.systemsLabel}</p>
             <ul className="flex flex-wrap gap-x-6 gap-y-2">
               {hero.systems.map((system) => (
-                <li key={system} className="flex items-center gap-2 text-[0.9375rem] font-medium text-ink">
-                  <span aria-hidden className="size-1 rounded-full bg-primary" />
+                <li key={system} className="text-[0.9375rem] font-medium text-ink">
                   {system}
                 </li>
               ))}
@@ -78,10 +72,7 @@ function HighlightLast({ text }: { text: string }) {
     <>
       {head}
       <span className="relative isolate inline-block">
-        <span
-          aria-hidden
-          className="absolute inset-x-[-0.04em] bottom-[0.1em] -z-10 h-[0.26em] rounded-sm bg-lime/80"
-        />
+        <MarkerLine id="hero" className="brush-draw -z-10" />
         {tail}
       </span>
     </>

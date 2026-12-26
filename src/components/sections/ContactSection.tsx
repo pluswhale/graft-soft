@@ -21,10 +21,6 @@ export function ContactSection({ contact, newTabLabel }: ContactSectionProps) {
           className="relative isolate overflow-hidden surface-pearl rounded-[36px] px-6 py-14 sm:px-12 sm:py-20 lg:px-16 lg:py-24"
         >
           <PointerGlow variant="strong" />
-          <div
-            aria-hidden
-            className="hairline-grid absolute inset-0 -z-10 opacity-60 [mask-image:radial-gradient(80%_80%_at_80%_20%,#000_10%,transparent_70%)]"
-          />
 
           <div {...reveal()}>
             <OverlayLabel id="contact">{contact.eyebrow}</OverlayLabel>

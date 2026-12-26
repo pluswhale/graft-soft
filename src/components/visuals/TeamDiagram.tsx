@@ -29,7 +29,7 @@ export function TeamDiagram({ team }: { team: Dictionary["team"] }) {
               onClick={() => setSelected(index)}
               className={cn(
                 "min-h-11 rounded-full px-5 text-left text-[0.9375rem] font-semibold transition-colors duration-300",
-                index === selected ? "bg-ink text-white" : "surface-matte text-ink hover:text-primary",
+                index === selected ? "pearl-fill" : "surface-matte text-ink hover:text-primary",
               )}
             >
               {item.label}

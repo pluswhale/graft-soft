@@ -22,7 +22,7 @@ export function TeamSection({ team, newTabLabel }: TeamSectionProps) {
           <TeamDiagram team={team} />
         </div>
 
-        <div className="mt-14 grid gap-8 border-t border-ink pt-7 lg:mt-20 lg:grid-cols-12 lg:items-start lg:gap-10" {...reveal()}>
+        <div className="mt-14 grid gap-8 border-t border-border-strong pt-7 lg:mt-20 lg:grid-cols-12 lg:items-start lg:gap-10" {...reveal()}>
           <h3 className="text-[1.375rem] font-semibold tracking-[-0.03em] lg:col-span-3">{team.constants.title}</h3>
           <ul className="grid gap-6 sm:grid-cols-3 lg:col-span-6">
             {team.constants.items.map((item) => (

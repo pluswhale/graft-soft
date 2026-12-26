@@ -24,7 +24,7 @@ export function ProcessSection({ process }: { process: Dictionary["process"] }) 
             className="relative space-y-4 lg:col-span-7 lg:space-y-0"
           >
             <span aria-hidden className="absolute bottom-6 left-[0.6875rem] top-6 hidden w-px bg-border-strong lg:block" />
-            <span aria-hidden className="process-fill absolute bottom-6 left-[0.6875rem] top-6 hidden w-px bg-primary lg:block" />
+            <span aria-hidden className="process-fill absolute bottom-6 left-[0.6875rem] top-6 hidden w-px bg-[linear-gradient(#b9b4ff,var(--color-pearl))] lg:block" />
             {process.steps.map((step, index) => (
               <li
                 key={step.title}
@@ -35,7 +35,7 @@ export function ProcessSection({ process }: { process: Dictionary["process"] }) 
               >
                 <span
                   aria-hidden
-                  className="step-node relative z-10 mt-[0.4rem] hidden size-[1.375rem] items-center justify-center rounded-full border border-primary bg-primary shadow-[0_0_0_6px_var(--color-canvas)] after:size-1.5 after:rounded-full after:bg-white after:content-[''] lg:flex"
+                  className="step-node relative z-10 mt-[0.4rem] hidden size-[1.375rem] items-center justify-center rounded-full border border-violet/50 bg-[#e4dbff] shadow-[0_0_0_6px_var(--color-canvas)] after:size-1.5 after:rounded-full after:bg-primary after:content-[''] lg:flex"
                 />
                 <div>
                   <div className="flex items-center justify-between">

@@ -1,23 +1,18 @@
 "use client";
 
 import { useMemo } from "react";
-import {
-  buildMarkerPath,
-  resolveTune,
-  type MarkerTune,
-} from "@/lib/markerTune";
+import { cn } from "@/lib/cn";
+import { buildMarkerPath, resolveTune } from "@/lib/markerTune";
 
 /**
- * Red hand-drawn marker stroke behind an angled overlay label (step 11).
+ * Hand-painted brush stroke behind a label or a heading word.
  *
- * It sits on the background layer (z-index below the text) and rides up onto
- * the bottom of the letters. The wave shape is unique per label id; parameters
- * are frozen in `BAKED_MARKER_TUNES` (see `lib/markerTune.ts`).
+ * It sits on the background layer and rides up onto the bottom of the letters.
+ * The shape is unique per id; parameters live in `BAKED_MARKER_TUNES`.
  */
-export function MarkerLine({ id }: { id: string }) {
-  const tune = resolveTune(id);
-  const tuneKey = JSON.stringify(tune);
-  const shape = useMemo(() => buildMarkerPath(JSON.parse(tuneKey) as MarkerTune), [tuneKey]);
+export function MarkerLine({ id, className }: { id: string; className?: string }) {
+  const tune = useMemo(() => resolveTune(id), [id]);
+  const shape = useMemo(() => buildMarkerPath(tune), [tune]);
 
   if (!tune.enabled) return null;
 
@@ -26,7 +21,7 @@ export function MarkerLine({ id }: { id: string }) {
       aria-hidden
       viewBox="0 0 200 40"
       preserveAspectRatio="none"
-      className="pointer-events-none absolute z-0 overflow-visible"
+      className={cn("pointer-events-none absolute z-0 overflow-visible fill-[#ee7fae]", className)}
       style={{
         left: `${(100 - tune.lengthPct) / 2}%`,
         width: `${tune.lengthPct}%`,
@@ -35,27 +30,9 @@ export function MarkerLine({ id }: { id: string }) {
         rotate: `${shape.rotate}deg`,
       }}
     >
-      <path
-        d={shape.d}
-        fill="none"
-        stroke={tune.color}
-        strokeWidth={tune.thickness}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        opacity={tune.opacity}
-        vectorEffect="non-scaling-stroke"
-      />
-      {/* Secondary re-trace — imitates the marker passing over the line again. */}
-      <path
-        d={shape.d2}
-        fill="none"
-        stroke={tune.color}
-        strokeWidth={tune.thickness * 0.65}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        opacity={tune.opacity * 0.35}
-        vectorEffect="non-scaling-stroke"
-      />
+      {shape.bristles.map((d, index) => (
+        <path key={index} d={d} opacity={index % 2 ? 0.85 : 1} />
+      ))}
     </svg>
   );
 }

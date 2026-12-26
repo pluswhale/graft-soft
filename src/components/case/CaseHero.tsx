@@ -26,7 +26,6 @@ export function CaseHero({ locale, fm, copy, newTabLabel }: CaseHeroProps) {
 
   return (
     <section id="top" aria-labelledby="case-title" className="relative">
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[70vh] hairline-grid [mask-image:linear-gradient(to_bottom,black,transparent)]" />
       <Container className="relative pt-24 lg:pt-16">
         <Link
           href={`/${locale}#cases`}
@@ -39,7 +38,6 @@ export function CaseHero({ locale, fm, copy, newTabLabel }: CaseHeroProps) {
         <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 font-mono text-[0.75rem] uppercase tracking-[0.12em] text-ink-muted" {...reveal()}>
           <span>[ {copy.caseLabel} {String(fm.order).padStart(2, "0")} ]</span>
           <span className="inline-flex items-center gap-2 rounded-full border border-violet/30 bg-violet/[0.07] px-3 py-1 font-sans text-[0.75rem] font-semibold normal-case tracking-normal text-violet-ink">
-            <span aria-hidden className="size-1.5 rounded-full bg-violet" />
             {badge}
           </span>
           <span>{fm.category}</span>
@@ -92,8 +90,8 @@ export function CaseHero({ locale, fm, copy, newTabLabel }: CaseHeroProps) {
               sizes="100vw"
               className="scene-rise scale-[1.12] object-cover object-top [--rise:-60px]"
             />
-            <div className="scene-fade-in absolute inset-x-0 bottom-0 bg-gradient-to-t from-night/85 via-night/40 to-transparent px-6 pb-8 pt-32 sm:px-12 sm:pb-12">
-              <p className="max-w-[44rem] text-[clamp(1.25rem,1rem+1vw,2rem)] font-semibold leading-snug tracking-[-0.02em] text-white">
+            <div className="scene-fade-in absolute inset-x-0 bottom-0 bg-gradient-to-t from-canvas via-canvas/85 to-transparent px-6 pb-8 pt-32 sm:px-12 sm:pb-12 lg:pl-28">
+              <p className="max-w-[44rem] text-[clamp(1.25rem,1rem+1vw,2rem)] font-semibold leading-snug tracking-[-0.02em] text-ink">
                 {heroImage.alt}
               </p>
             </div>

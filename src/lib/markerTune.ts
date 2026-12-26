@@ -8,10 +8,6 @@
 
 export type MarkerTune = {
   enabled: boolean;
-  color: string;
-  /** Stroke width in screen pixels (non-scaling stroke). */
-  thickness: number;
-  opacity: number;
   /** Vertical shift in em; larger values ride the line up onto the letters. */
   offsetY: number;
   /** Stroke length relative to the label width, %. */
@@ -30,9 +26,6 @@ export type MarkerTune = {
 
 export const DEFAULT_MARKER_TUNE: MarkerTune = {
   enabled: true,
-  color: "#e8323c",
-  thickness: 3,
-  opacity: 0.9,
   offsetY: 0.06,
   lengthPct: 105,
   amplitude: 6.5,
@@ -47,11 +40,16 @@ export const DEFAULT_MARKER_TUNE: MarkerTune = {
  * owner approved). They ship as defaults for every visitor.
  */
 export const BAKED_MARKER_TUNES: Record<string, Partial<MarkerTune>> = {
+  hero: {
+    offsetY: 0.0,
+    lengthPct: 106,
+    amplitude: 3.5,
+    cycles: 0.9,
+    roughness: 1.5,
+    tilt: 0.6,
+  },
   studio: {
     enabled: true,
-    color: "#315efb",
-    thickness: 3,
-    opacity: 0.7,
     offsetY: 0.02,
     lengthPct: 108,
     amplitude: 10.5,
@@ -61,9 +59,6 @@ export const BAKED_MARKER_TUNES: Record<string, Partial<MarkerTune>> = {
   },
   services: {
     enabled: true,
-    color: "#315efb",
-    thickness: 4.5,
-    opacity: 0.7,
     offsetY: 0,
     lengthPct: 98,
     amplitude: 6.5,
@@ -73,9 +68,6 @@ export const BAKED_MARKER_TUNES: Record<string, Partial<MarkerTune>> = {
   },
   process: {
     enabled: true,
-    color: "#315efb",
-    thickness: 2.5,
-    opacity: 1,
     offsetY: -0.05,
     lengthPct: 110,
     amplitude: 8.5,
@@ -85,9 +77,6 @@ export const BAKED_MARKER_TUNES: Record<string, Partial<MarkerTune>> = {
   },
   stages: {
     enabled: true,
-    color: "#315efb",
-    thickness: 3.5,
-    opacity: 0.9,
     offsetY: -0.02,
     lengthPct: 105,
     amplitude: 10.5,
@@ -97,9 +86,6 @@ export const BAKED_MARKER_TUNES: Record<string, Partial<MarkerTune>> = {
   },
   cases: {
     enabled: true,
-    color: "#315efb",
-    thickness: 4.5,
-    opacity: 0.75,
     offsetY: -0.12,
     lengthPct: 92,
     amplitude: 14,
@@ -109,9 +95,6 @@ export const BAKED_MARKER_TUNES: Record<string, Partial<MarkerTune>> = {
   },
   pricing: {
     enabled: true,
-    color: "#315efb",
-    thickness: 3,
-    opacity: 0.55,
     offsetY: -0.03,
     lengthPct: 105,
     amplitude: 6.5,
@@ -121,9 +104,6 @@ export const BAKED_MARKER_TUNES: Record<string, Partial<MarkerTune>> = {
   },
   team: {
     enabled: true,
-    color: "#315efb",
-    thickness: 3,
-    opacity: 0.55,
     offsetY: -0.03,
     lengthPct: 105,
     amplitude: 6.5,
@@ -133,9 +113,6 @@ export const BAKED_MARKER_TUNES: Record<string, Partial<MarkerTune>> = {
   },
   contact: {
     enabled: true,
-    color: "#315efb",
-    thickness: 6,
-    opacity: 0.9,
     offsetY: -0.03,
     lengthPct: 90,
     amplitude: 13,
@@ -145,9 +122,6 @@ export const BAKED_MARKER_TUNES: Record<string, Partial<MarkerTune>> = {
   },
   faq: {
     enabled: true,
-    color: "#315efb",
-    thickness: 3,
-    opacity: 0.75,
     offsetY: 0.02,
     lengthPct: 105,
     amplitude: 8.5,
@@ -184,26 +158,28 @@ const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
 const VIEW_W = 200;
 const BASE_Y = 26;
 const POINTS = 72;
+const BRISTLES = 5;
+const BRUSH_WIDTH = 9;
 
-/** Quadratic smoothing through segment midpoints — no polygonal corners. */
-function toSmoothPath(points: Array<[number, number]>): string {
-  if (points.length < 3) return "";
-  let d = `M${points[0][0].toFixed(2)} ${points[0][1].toFixed(2)}`;
-  for (let i = 1; i < points.length - 1; i++) {
-    const [x0, y0] = points[i];
-    const [x1, y1] = points[i + 1];
-    d += `Q${x0.toFixed(2)} ${y0.toFixed(2)} ${((x0 + x1) / 2).toFixed(2)} ${((y0 + y1) / 2).toFixed(2)}`;
+/** Closed ribbon with a soft outline: one group of brush bristles. */
+function toRibbon(top: Array<[number, number]>, bottom: Array<[number, number]>): string {
+  const outline = [...top, ...bottom.reverse()];
+  const at = ([x, y]: [number, number]) => `${x.toFixed(1)} ${y.toFixed(1)}`;
+  let d = `M${at(outline[0])}`;
+  for (let i = 1; i < outline.length - 1; i++) {
+    const [x0, y0] = outline[i];
+    const [x1, y1] = outline[i + 1];
+    d += `Q${at([x0, y0])} ${at([(x0 + x1) / 2, (y0 + y1) / 2])}`;
   }
-  const [lx, ly] = points[points.length - 1];
-  return `${d}L${lx.toFixed(2)} ${ly.toFixed(2)}`;
+  return `${d}Z`;
 }
 
-export type MarkerShape = { d: string; d2: string; rotate: number };
+export type MarkerShape = { bristles: string[]; rotate: number };
 
 /**
- * Builds the marker stroke for a tune + seed inside a `0 0 ${VIEW_W} ${VIEW_H}`
- * viewBox: one main pass and a shorter offset re-trace that imitates a marker
- * going over the same line twice.
+ * Builds a paint-brush stroke for a tune + seed inside a `0 0 200 40` viewBox.
+ * Bristle groups overlap in the middle and split towards the ends, which
+ * leaves the dry gaps of a real brush.
  */
 export function buildMarkerPath(tune: MarkerTune): MarkerShape {
   const rnd = mulberry32(tune.seed >>> 0);
@@ -235,15 +211,27 @@ export function buildMarkerPath(tune: MarkerTune): MarkerShape {
     points.push([t * VIEW_W, y]);
   }
 
-  // Secondary re-trace: a shorter pass, shifted down like a real double stroke.
-  const from = Math.floor((0.1 + rnd() * 0.15) * POINTS);
-  const to = Math.floor((0.68 + rnd() * 0.24) * POINTS);
-  const off = 0.8 + rnd() * 1.8;
-  const retraced = points
-    .slice(from, to + 1)
-    .map(([x, y]) => [x + 0.6, y + off] as [number, number]);
+  const bristles = Array.from({ length: BRISTLES }, (_, strand) => {
+    const lane = (strand / (BRISTLES - 1) - 0.5) * BRUSH_WIDTH;
+    const edge = Math.abs(strand / (BRISTLES - 1) - 0.5) * 2;
+    const from = Math.floor(rnd() * (0.02 + edge * 0.05) * POINTS);
+    const to = Math.ceil((1 - rnd() * (0.05 + edge * 0.16)) * POINTS);
+    const top: Array<[number, number]> = [];
+    const bottom: Array<[number, number]> = [];
+    for (let i = from; i <= to; i += 3) {
+      const [x, y] = points[Math.min(i, POINTS)];
+      const t = i / POINTS;
+      const load = clamp01((i - from) / 5 + 0.35) * (1 - 0.72 * clamp01((t - 0.55) / 0.45));
+      const spread = 1 - 0.18 * clamp01((t - 0.5) / 0.5);
+      const half = (BRUSH_WIDTH / BRISTLES) * 0.95 * load * (0.8 + rnd() * 0.4);
+      const center = y + lane * spread + (rnd() * 2 - 1) * 0.35;
+      top.push([x, center - half]);
+      bottom.push([x, center + half]);
+    }
+    return toRibbon(top, bottom);
+  });
 
-  return { d: toSmoothPath(points), d2: toSmoothPath(retraced), rotate };
+  return { bristles, rotate };
 }
 
 /** Merges defaults + baked session values; resolves the seed. */

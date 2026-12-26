@@ -149,7 +149,7 @@ export function MobileNavigation({ locale, nav, common }: MobileNavigationProps)
                             aria-current={isActive ? "location" : undefined}
                             className={cn(
                               "flex min-h-11 items-center rounded-full border px-4 text-[0.9375rem] font-medium",
-                              isActive ? "border-primary bg-primary text-white" : "border-white bg-white/65 text-ink",
+                              isActive ? "border-transparent pearl-fill" : "border-white bg-white/65 text-ink",
                             )}
                           >
                             {link.label}
