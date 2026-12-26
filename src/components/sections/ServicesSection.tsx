@@ -42,7 +42,7 @@ export function ServicesSection({ services, swipeHint }: ServicesSectionProps) {
           <article
             data-pointer-field=""
             data-cursor-theme="dark"
-            className="relative isolate flex flex-col overflow-hidden rounded-[32px] bg-night p-7 text-white sm:p-10 lg:sticky lg:top-8 lg:col-span-5 lg:self-start"
+            className="relative isolate flex flex-col overflow-hidden rounded-[32px] surface-night p-7 text-white sm:p-10 lg:sticky lg:top-8 lg:col-span-5 lg:self-start"
             {...reveal()}
           >
             <PointerGlow variant="night" />

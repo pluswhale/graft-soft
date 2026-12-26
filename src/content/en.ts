@@ -22,16 +22,59 @@ export const en: Dictionary = {
     hideDetails: "Hide details",
   },
   nav: {
-    descriptor: "An AI automation and software engineering studio.",
     items: [
-      { id: "studio", label: "Studio", hint: "Our approach" },
-      { id: "services", label: "Services", hint: "What we build" },
-      { id: "process", label: "How we work", hint: "Five steps" },
-      { id: "stages", label: "Stages", hint: "Project journey" },
-      { id: "cases", label: "Solution concepts", hint: "Automation scenarios" },
-      { id: "engagement", label: "Ways to work", hint: "Project or subscription" },
-      { id: "contact", label: "Contact", hint: "Discuss your task" },
-      { id: "faq", label: "Questions", hint: "Common questions" },
+      { id: "studio", label: "Studio" },
+      { id: "services", label: "Services" },
+      { id: "process", label: "How we work" },
+      { id: "stages", label: "Stages" },
+      { id: "cases", label: "Solution concepts" },
+      { id: "engagement", label: "Ways to work" },
+      { id: "contact", label: "Contact" },
+      { id: "faq", label: "Questions" },
+    ],
+    groups: [
+      {
+        id: "studio",
+        label: "Studio",
+        links: [
+          { id: "studio", label: "Our approach" },
+          { id: "agent", label: "Agent at work" },
+        ],
+      },
+      {
+        id: "services",
+        label: "Services",
+        links: [
+          { id: "services", label: "What we build" },
+          { id: "integrations", label: "Integrations" },
+        ],
+      },
+      {
+        id: "process",
+        label: "Process",
+        links: [
+          { id: "process", label: "How we work" },
+          { id: "stages", label: "Stages" },
+          { id: "security", label: "Security" },
+        ],
+      },
+      {
+        id: "solutions",
+        label: "Solutions",
+        links: [
+          { id: "cases", label: "Solution concepts" },
+          { id: "beforeafter", label: "Before and after" },
+        ],
+      },
+      {
+        id: "cooperation",
+        label: "Work with us",
+        links: [
+          { id: "engagement", label: "Ways to work" },
+          { id: "contact", label: "Contact" },
+          { id: "faq", label: "Questions" },
+        ],
+      },
     ],
     cta: "Discuss a project",
   },

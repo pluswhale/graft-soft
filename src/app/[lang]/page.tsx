@@ -30,9 +30,9 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
   return (
     <>
       <FloatingCtaPanel
+        label={dict.nav.cta}
         primaryCta={dict.hero.primaryCta}
         secondaryCta={dict.hero.secondaryCta}
-        primaryHref="#contact-footer"
       />
       <HeroSection hero={dict.hero} />
       <StudioSection studio={dict.studio} />

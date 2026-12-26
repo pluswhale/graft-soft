@@ -69,7 +69,7 @@ function HeroMapCompact({ map, root, directions, selected, onSelect }: HeroMapCo
     <div
       role="group"
       aria-label={map.label}
-      className="relative overflow-hidden rounded-3xl border border-border bg-surface p-4 shadow-soft md:hidden"
+      className="relative overflow-hidden surface-glass rounded-3xl p-4 md:hidden"
     >
       <p className="flex items-center gap-2 font-mono text-[0.625rem] uppercase tracking-[0.16em] text-ink-muted">
         <LiveDot />

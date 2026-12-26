@@ -83,6 +83,8 @@ Inspect the existing implementation before selecting a localization strategy.
 
 The website should feel premium, contemporary, editorial, creative, and technically sophisticated.
 
+The approved direction is **Premium Liquid Glass + Creative Editorial Design + Pearlescent Gradients**. Sections that still use the older flat style are migrated step by step.
+
 ### Reference Websites
 
 - https://www.hatchworks.com/
@@ -97,7 +99,7 @@ Use CSS custom properties and maintain a consistent design system.
 
 | Token | Value | Purpose |
 |---|---|---|
-| `--color-canvas` | `#F7F9FC` | Main background |
+| `--color-canvas` | `#F7F8FC` | Main background |
 | `--color-surface` | `#FFFFFF` | Primary surfaces |
 | `--color-surface-muted` | `#EEF2F8` | Secondary surfaces |
 | `--color-ink` | `#131B2E` | Primary text |
@@ -109,10 +111,28 @@ Use CSS custom properties and maintain a consistent design system.
 | `--color-mint` | `#7CE8BF` | Positive highlights |
 | `--color-lime` | `#D5F36A` | Occasional accent |
 | `--color-border` | `#E1E7F0` | Borders and dividers |
+| `--color-night` | `#10152B` | Dark sections and surfaces |
+| `--color-electric` | `#668CFF` | Decorative glow and gradients |
+| `--color-lavender` | `#A78BFA` | Decorative glow and gradients |
+| `--color-cyan` | `#6DE5F5` | Decorative glow and gradients |
+| `--color-pearl` | `#F0A9DC` | Decorative glow and gradients |
 
-Use a light theme, dark navy typography, electric blue as the main accent, violet as a supporting accent, and mint/lime sparingly.
+Use a light theme and dark navy typography. Use `--color-primary` for text, links and buttons. The electric, lavender, cyan and pearl colors are for glow, gradients and edges only: white text on them does not have enough contrast. Use mint and lime sparingly.
 
-Avoid generic purple AI templates, excessive gradients, and unnecessary glassmorphism.
+### Surfaces
+
+Four surface utilities live in `src/app/globals.css`. Combine them; do not turn every section into the same glass card.
+
+| Utility | Use |
+|---|---|
+| `surface-glass` | Floating elements and panels with something behind them |
+| `surface-pearl` | A few large accent blocks |
+| `surface-matte` | Calm content cards |
+| `surface-night` | Dark accent cards |
+
+- `surface-glass` uses `backdrop-filter`. Keep the number of glass layers on one screen small.
+- An element with `surface-glass` must be positioned (`relative` or `fixed`), because its edge highlight is absolute.
+- Keep the long lines near headings, marker underlines, separators and unusual block shapes.
 
 ### Typography
 
@@ -126,21 +146,21 @@ Use `next/font` where appropriate.
 
 ## Signature Navigation
 
-Desktop navigation must be a fixed vertical rail on the **left side of the viewport**.
+Desktop navigation is a floating glass capsule on the **left side of the viewport**, centered vertically, with space from the edge.
 
-The rail expands into a navigation panel when hovered.
+The capsule expands when hovered: groups on the left, links of the selected group on the right.
 
 Requirements:
-- Compact collapsed state.
+- Compact collapsed state with icons for the groups.
 - Smooth expanded state.
 - No page-content reflow.
-- Brand identity and navigation links.
+- Links come from `nav.groups` in the dictionaries. The footer uses `nav.items`.
 - RU/EN language switcher.
 - Contact CTA.
 - Keyboard accessibility.
-- Click and touch support.
+- Click and touch support: the first tap opens a group.
 - Accessible open/close state.
-- Mobile navigation drawer.
+- Mobile: a floating glass bar and a full-screen menu with the same groups.
 - Reduced-motion support.
 
 Do not rely exclusively on hover.
