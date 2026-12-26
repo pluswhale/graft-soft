@@ -593,6 +593,65 @@ html.motion-ready [data-step]:not(.is-active) .step-node::after {
   }
 }
 
+/* ---------- Team diagram ---------- */
+
+.team-aurora {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(40% 46% at 88% 34%, rgb(167 139 250 / 0.24), transparent 70%),
+    radial-gradient(36% 40% at 62% 74%, rgb(109 229 245 / 0.26), transparent 70%),
+    radial-gradient(34% 40% at 8% 60%, rgb(240 169 220 / 0.24), transparent 70%);
+}
+
+.team-line {
+  background: linear-gradient(90deg, #2f55f5, #7b66f5 42%, #d884cc 74%, #39bfe6);
+  box-shadow:
+    inset 0 2px 3px rgb(255 255 255 / 0.5),
+    0 14px 28px -14px rgb(49 94 251 / 0.7);
+}
+
+.team-line--vertical {
+  background: linear-gradient(180deg, #2f55f5, #7b66f5 42%, #d884cc 74%, #39bfe6);
+}
+
+.team-branch {
+  border: 3px solid var(--color-violet);
+  border-top: 0;
+  border-radius: 0 0 28px 28px;
+  transition:
+    border-color 0.4s var(--ease-out-quart),
+    opacity 0.4s var(--ease-out-quart);
+}
+
+.team-branch[data-on="false"] {
+  border-color: var(--color-border-strong);
+  border-style: dashed;
+  border-width: 0 1.5px 1.5px;
+}
+
+.team-branch-label {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: max-content;
+  max-width: calc(100% + 3rem);
+  translate: -50% 50%;
+  border-radius: 20px;
+  background: var(--color-surface);
+  padding: 0.625rem 1.125rem;
+  text-align: center;
+  box-shadow: var(--shadow-soft);
+}
+
+.team-branch[data-on="false"] .team-branch-label {
+  background: var(--color-canvas);
+  color: var(--color-ink-muted);
+  box-shadow: none;
+}
+
 /* ---------- Scenario board ---------- */
 
 .scenario-row {

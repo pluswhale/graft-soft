@@ -27,8 +27,9 @@ export const en: Dictionary = {
       { id: "services", label: "Services" },
       { id: "process", label: "How we work" },
       { id: "stages", label: "Stages" },
+      { id: "team", label: "Team" },
       { id: "cases", label: "Solution concepts" },
-      { id: "engagement", label: "Ways to work" },
+      { id: "pricing", label: "Pricing" },
       { id: "contact", label: "Contact" },
       { id: "faq", label: "Questions" },
     ],
@@ -39,6 +40,7 @@ export const en: Dictionary = {
         links: [
           { id: "studio", label: "Our approach" },
           { id: "agent", label: "Agent at work" },
+          { id: "team", label: "Team" },
         ],
       },
       {
@@ -70,7 +72,7 @@ export const en: Dictionary = {
         id: "cooperation",
         label: "Work with us",
         links: [
-          { id: "engagement", label: "Ways to work" },
+          { id: "pricing", label: "Pricing" },
           { id: "contact", label: "Contact" },
           { id: "faq", label: "Questions" },
         ],
@@ -290,7 +292,7 @@ export const en: Dictionary = {
   stages: {
     eyebrow: "04 — Stages",
     title: "Six stages. One operating system for growth.",
-    lead: "An interactive timeline of how an engagement runs. Click a stage to expand it — click again to collapse.",
+    lead: "An interactive timeline of how an engagement runs. The stage times are for a full project. A pilot with one process usually takes 2–4 weeks.",
     stageLabel: "Stage",
     statusOverview: "stages · overview",
     hint: "Click a stage to expand · click again to collapse",
@@ -379,13 +381,45 @@ export const en: Dictionary = {
           "Continuous A/B experiments",
           "Content and SEO iterations",
           "Monthly performance reviews",
-          "Ongoing support with an SLA",
+          "Ongoing support and monitoring",
         ],
         deliverables: ["Growth report", "Experiment backlog", "Roadmap iteration"],
         duration: "Ongoing",
         mediaAlt: "Upward trending metrics",
       },
     ],
+  },
+  team: {
+    eyebrow: "05 — Team",
+    title: "One lead engineer. A team that fits the task.",
+    lead: "You don't have to hire a department for one project. Specialists join when the work needs them.",
+    pickLabel: "Pick a task:",
+    stages: ["First talk", "Process review", "Development", "Launch", "Support"],
+    leadRole: {
+      title: "Forward deployed engineer",
+      text: "Your main technical partner: learns how your business works, builds the solution and answers for it.",
+    },
+    roles: {
+      analyst: { title: "Analyst", text: "Rules and requirements" },
+      designer: { title: "Designer", text: "User flows and interface" },
+      developer: { title: "AI-first developers", text: "Services, integrations, agents" },
+    },
+    notNeeded: "Not needed for this task",
+    tasks: [
+      { label: "Connect a CRM and an ERP", roles: ["developer"] },
+      { label: "AI agent for requests", roles: ["analyst", "developer"] },
+      { label: "Internal tool", roles: ["analyst", "designer", "developer"] },
+    ],
+    example: "These are examples, not fixed packages. We define the exact team after the audit.",
+    constants: {
+      title: "What stays the same",
+      items: [
+        "The lead engineer knows your process and the solution.",
+        "The code and docs are yours.",
+        "We agree on the team and scope before work starts.",
+      ],
+    },
+    cta: "Discuss your task",
   },
   security: {
     eyebrow: "Security",
@@ -452,7 +486,7 @@ export const en: Dictionary = {
     archLink: "Request architecture overview",
   },
   cases: {
-    eyebrow: "05 — Solution concepts",
+    eyebrow: "06 — Solution concepts",
     title: "How it could work for you",
     lead: "Common automation scenarios we are working through.",
     integrityNote: "These are concepts, not project reports. The effect is a hypothesis we test on your data.",
@@ -472,29 +506,43 @@ export const en: Dictionary = {
     items: [
     ],
   },
-  engagement: {
-    eyebrow: "06 — Ways to work",
-    title: "Two ways to work",
-    lead: "We choose the format to fit the task.",
-    pilot: "We often start with a pilot: one process, a short timeline, a clear metric.",
-    models: [
+  pricing: {
+    eyebrow: "07 — Pricing",
+    title: "Start with one process",
+    lead: "Scope first. Then a fixed price. You pay for one stage at a time and decide whether to continue.",
+    call: { title: "A call comes first", text: "It is free. We find out if the task is a fit and where to start." },
+    steps: [
       {
-        kicker: "Project",
-        title: "Project",
-        text: "We solve a specific task from start to finish.",
-        items: ["Audit and scope", "Development and integration", "Testing and launch", "Handover of code and docs"],
-        fit: "When the task is clear up front.",
+        title: "Audit",
+        text: "We study the process and show what is worth automating.",
+        items: ["Process map and priorities", "Scope and estimate", "The documents are yours to keep"],
+        payment: "Fixed price, credited toward the project",
       },
       {
-        kicker: "Subscription",
-        title: "Subscription",
-        text: "A steady team that grows your automation with you.",
-        items: ["Regular improvements", "Support and monitoring", "New scenarios, one by one", "Reports on what the system did"],
-        fit: "When there are many processes and things grow step by step.",
+        title: "Launch",
+        text: "We bring one process into daily use.",
+        items: ["Development and integrations", "Testing on your data", "Team training", "Handover of code and docs"],
+        payment: "Fixed price after the audit",
+      },
+      {
+        title: "Growth",
+        text: "We support the system or add new processes when they pay off.",
+        items: ["Monitoring and bug fixes", "Small changes", "New processes, one by one", "Reports on what the system did"],
+        payment: "Monthly payment",
+        optional: "Optional",
       },
     ],
-    note: "Cost depends on the scope and is agreed individually.",
-    cta: "Discuss the format",
+    excluded: {
+      title: "What the price does not include",
+      items: [
+        "Model tokens, hosting and licenses: you pay the providers directly.",
+        "New scenarios outside the agreed scope: we estimate them separately.",
+        "Large cleanup or migration of old data.",
+        "Large new systems during Growth: these are separate projects.",
+      ],
+    },
+    promise: "We agree on scope changes before any work starts. The code and docs are yours.",
+    cta: "Discuss your task",
   },
   beforeAfter: {
     eyebrow: "Before and after",
@@ -599,7 +647,7 @@ export const en: Dictionary = {
     },
   },
   contact: {
-    eyebrow: "07 — Contact",
+    eyebrow: "08 — Contact",
     title: "Show us how your business works. We'll find what to improve.",
     lead: "Tell us about your company and processes. If automation will help, we'll suggest a next step. If not, we'll say so.",
     primaryCta: "Book a call",
@@ -609,7 +657,7 @@ export const en: Dictionary = {
     prepare: ["Your customer's path from request to payment", "The systems you use", "Where the most routine work is"],
   },
   faq: {
-    eyebrow: "08 — Questions",
+    eyebrow: "09 — Questions",
     title: "What you might be wondering",
     items: [
       {
@@ -620,7 +668,7 @@ export const en: Dictionary = {
       {
         question: "We don't have a formal spec or clean SOPs — where do we start?",
         answer:
-          "No spec is needed upfront. During the audit, we walk through real tickets and documents, capture your rules, and write the technical spec ourselves. If your guidelines live across chats and spreadsheets, we help structure them.",
+          "No spec is needed upfront. During the audit, we walk through real tickets and documents, capture your rules, and write the technical spec ourselves. The audit is paid, and its price is credited toward the project. If your guidelines live across chats and spreadsheets, we help structure them.",
       },
       {
         question: "What if we run legacy ERP, custom software, or spreadsheets?",
@@ -670,6 +718,8 @@ export const en: Dictionary = {
       { label: "Integrations", href: "#integrations", external: false },
       { label: "Before / after", href: "#beforeafter", external: false },
       { label: "Cases", href: "#cases", external: false },
+      { label: "Team", href: "#team", external: false },
+      { label: "Pricing", href: "#pricing", external: false },
       { label: "Manifesto", href: "#manifesto", external: false },
       { label: "Security", href: "#security", external: false },
     ],

@@ -5,10 +5,11 @@ export type SectionId =
   | "integrations"
   | "process"
   | "stages"
+  | "team"
   | "security"
   | "cases"
   | "beforeafter"
-  | "engagement"
+  | "pricing"
   | "contact"
   | "faq";
 
@@ -123,13 +124,13 @@ export type CaseConcept = {
   };
 };
 
-export type EngagementModel = {
-  kicker: string;
-  title: string;
-  text: string;
+export type PricingStep = TitledText & {
   items: string[];
-  fit: string;
+  payment: string;
+  optional?: string;
 };
+
+export type TeamRoleId = "analyst" | "designer" | "developer";
 
 export type ReaderBookItem = {
   text: string;
@@ -357,13 +358,28 @@ export type Dictionary = {
     };
     items: CaseConcept[];
   };
-  engagement: {
+  pricing: {
     eyebrow: string;
     title: string;
     lead: string;
-    pilot: string;
-    models: EngagementModel[];
-    note: string;
+    call: TitledText;
+    steps: PricingStep[];
+    excluded: { title: string; items: string[] };
+    promise: string;
+    cta: string;
+  };
+  team: {
+    eyebrow: string;
+    title: string;
+    lead: string;
+    pickLabel: string;
+    stages: string[];
+    leadRole: TitledText;
+    roles: Record<TeamRoleId, TitledText>;
+    notNeeded: string;
+    tasks: { label: string; roles: TeamRoleId[] }[];
+    example: string;
+    constants: { title: string; items: string[] };
     cta: string;
   };
   beforeAfter: {

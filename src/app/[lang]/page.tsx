@@ -6,7 +6,8 @@ import { homeSchema } from "@/lib/schema";
 import { IntegrationsSection } from "@/components/sections/IntegrationsSection";
 import { CasesSection } from "@/components/sections/CasesSection";
 import { ContactSection } from "@/components/sections/ContactSection";
-import { EngagementSection } from "@/components/sections/EngagementSection";
+import { PricingSection } from "@/components/sections/PricingSection";
+import { TeamSection } from "@/components/sections/TeamSection";
 import { BeforeAfterSection } from "@/components/sections/BeforeAfterSection";
 import { BrandTouchSection } from "@/components/sections/BrandTouchSection";
 import { FaqSection } from "@/components/sections/FaqSection";
@@ -41,10 +42,11 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       <IntegrationsSection integrations={dict.integrations} />
       <ProcessSection process={dict.process} />
       <WorkStagesSection stages={dict.stages} />
+      <TeamSection team={dict.team} newTabLabel={newTab} />
       <SecuritySection security={dict.security} locale={lang} />
       <CasesSection locale={lang} cases={dict.cases} common={dict.common} caseStudy={dict.caseStudy} featured={featured} />
       <BrandTouchSection brandTouch={dict.brandTouch} newTabLabel={newTab} />
-      <EngagementSection engagement={dict.engagement} newTabLabel={newTab} swipeHint={dict.common.swipe} />
+      <PricingSection pricing={dict.pricing} newTabLabel={newTab} />
       <BeforeAfterSection beforeAfter={dict.beforeAfter} />
       <ContactSection contact={dict.contact} newTabLabel={newTab} />
       <FaqSection faq={dict.faq} />
