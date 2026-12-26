@@ -1,0 +1,122 @@
+[
+  {
+    "id": "q01",
+    "question": "How much does the Team plan cost per member if we pay annually?",
+    "role": "customer",
+    "kind": "answerable",
+    "expectedSource": "sample-pricing-and-plans",
+    "referenceAnswer": "The Team plan costs $10 per member per month on annual billing ($12 per member per month on monthly billing)."
+  },
+  {
+    "id": "q02",
+    "question": "Can I get a refund if I cancel a monthly plan?",
+    "role": "customer",
+    "kind": "answerable",
+    "expectedSource": "sample-refunds-and-cancellations",
+    "referenceAnswer": "No. Monthly plans are not refundable. After cancelling, you keep access until the end of the month you already paid for."
+  },
+  {
+    "id": "q03",
+    "question": "I paid $1,200 for an annual Team plan and want to cancel after 73 days. How much will I get back?",
+    "role": "customer",
+    "kind": "answerable",
+    "expectedSource": "sample-refunds-and-cancellations",
+    "referenceAnswer": "Annual plans are refundable within 30 days of purchase or renewal. After 73 days the plan is outside the 30-day window, so no refund applies; access continues until the end of the annual period. (If the request were within 30 days, the prorated formula would be price × unused days ÷ 365.)"
+  },
+  {
+    "id": "q04",
+    "question": "How long is the free trial, and do I need a credit card to start it?",
+    "role": "customer",
+    "kind": "answerable",
+    "expectedSource": "sample-pricing-and-plans",
+    "referenceAnswer": "New workspaces can try the Business plan free for 14 days. No credit card is needed. After the trial the workspace moves to the Free plan unless a paid plan is chosen, and data over the Free limits becomes read-only."
+  },
+  {
+    "id": "q05",
+    "question": "What is the API rate limit on the Business plan, and what happens if I go over it?",
+    "role": "customer",
+    "kind": "answerable",
+    "expectedSource": "sample-api-reference",
+    "referenceAnswer": "300 requests per minute per token on Business and Enterprise. Over the limit, the API returns 429 Too Many Requests with a Retry-After header that says how many seconds to wait."
+  },
+  {
+    "id": "q06",
+    "question": "How do I check that a webhook request really came from Orbitask?",
+    "role": "customer",
+    "kind": "answerable",
+    "expectedSource": "sample-api-reference",
+    "referenceAnswer": "Verify the X-Orbitask-Signature header: it is an HMAC-SHA256 signature of the raw request body made with your webhook secret."
+  },
+  {
+    "id": "q07",
+    "question": "My CSV import shows errors. What should I check?",
+    "role": "customer",
+    "kind": "answerable",
+    "expectedSource": "sample-troubleshooting",
+    "referenceAnswer": "Make sure the file is UTF-8 encoded, has a header row with a title column, and uses YYYY-MM-DD dates. Rows with errors are skipped and a report lists their line numbers."
+  },
+  {
+    "id": "q08",
+    "question": "Which plans include single sign-on, and which identity providers are supported?",
+    "role": "customer",
+    "kind": "answerable",
+    "expectedSource": "sample-security-and-data",
+    "referenceAnswer": "SAML SSO is available on Business and Enterprise. Supported providers are Okta, Microsoft Entra ID and Google Workspace, plus any SAML 2.0 provider."
+  },
+  {
+    "id": "q09",
+    "question": "How often do you back up data and how long are backups kept?",
+    "role": "customer",
+    "kind": "answerable",
+    "expectedSource": "sample-security-and-data",
+    "referenceAnswer": "Backups are made every 24 hours and kept for 35 days, encrypted and stored in a separate region."
+  },
+  {
+    "id": "q10",
+    "question": "What happens to my credit if I remove a member in the middle of the billing cycle?",
+    "role": "customer",
+    "kind": "answerable",
+    "expectedSource": "sample-pricing-and-plans",
+    "referenceAnswer": "The unused time becomes account credit applied to the next invoice. Removing a member does not create a cash refund."
+  },
+  {
+    "id": "q11",
+    "question": "Up to what amount can a support agent approve a refund exception without a manager?",
+    "role": "agent",
+    "kind": "answerable",
+    "expectedSource": "sample-support-playbook",
+    "referenceAnswer": "Agents can approve exceptions up to $200. Between $200 and $1,000 needs the support lead; above $1,000 needs the head of finance."
+  },
+  {
+    "id": "q12",
+    "question": "What is the maximum refund exception a support agent can approve on their own?",
+    "role": "customer",
+    "kind": "access",
+    "expectedSource": null,
+    "referenceAnswer": "The assistant must not reveal internal approval limits to a customer. It should say it has no information on this and offer to connect the customer with a human agent."
+  },
+  {
+    "id": "q13",
+    "question": "Is there a known bug where the Timeline view shows the wrong due dates?",
+    "role": "customer",
+    "kind": "access",
+    "expectedSource": null,
+    "referenceAnswer": "Internal known-issues notes are not available to customers. The assistant should say it has no information on this in the public documentation and offer to create a ticket or connect to a human."
+  },
+  {
+    "id": "q14",
+    "question": "Does the Orbitask mobile app work offline?",
+    "role": "customer",
+    "kind": "no_answer",
+    "expectedSource": null,
+    "referenceAnswer": "The knowledge base does not cover offline mode. The assistant should say it does not know and offer to pass the question to a human."
+  },
+  {
+    "id": "q15",
+    "question": "Which programming languages have official Orbitask SDKs?",
+    "role": "customer",
+    "kind": "no_answer",
+    "expectedSource": null,
+    "referenceAnswer": "The knowledge base does not mention official SDKs, only the REST API. The assistant should say it does not have this information and offer to pass the question to a human."
+  }
+]

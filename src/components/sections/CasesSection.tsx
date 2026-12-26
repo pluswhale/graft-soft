@@ -1,10 +1,13 @@
+import type { CaseFrontmatter } from "@/content/cases/types";
 import type { CaseConcept, Dictionary } from "@/content/types";
+import type { Locale } from "@/lib/i18n";
 import { cn } from "@/lib/cn";
 import { reveal } from "@/lib/motion";
 import { Container } from "@/components/ui/Container";
 import { Disclosure } from "@/components/ui/Disclosure";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { CaseScenario } from "@/components/visuals/CaseScenario";
+import { FeaturedCase } from "@/components/case/FeaturedCase";
 
 type Labels = Dictionary["cases"]["labels"];
 
@@ -47,13 +50,12 @@ function CaseFeature({
   const flipped = index % 2 === 1;
 
   return (
-    <article aria-labelledby={`case-${item.id}`} className="border-t border-ink pt-8 lg:pt-14">
+    <article aria-labelledby={`case-${item.id}`} className="border-t border-border-strong pt-8 lg:pt-14">
       <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
         <div className={cn("lg:col-span-5", flipped && "lg:order-2 lg:col-start-8")} {...reveal()}>
           <div className="flex flex-wrap items-center gap-3">
             <span className="font-mono text-[0.75rem] text-ink-muted">05.{index + 1}</span>
             <span className="inline-flex items-center gap-2 rounded-full border border-violet/30 bg-violet/[0.07] px-3 py-1 text-[0.75rem] font-semibold text-violet-ink">
-              <span aria-hidden className="size-1.5 rounded-full bg-violet" />
               {badge}
             </span>
           </div>
@@ -87,24 +89,29 @@ function CaseFeature({
   );
 }
 
-export function CasesSection({ cases, common }: { cases: Dictionary["cases"]; common: Dictionary["common"] }) {
+type CasesSectionProps = {
+  locale: Locale;
+  cases: Dictionary["cases"];
+  common: Dictionary["common"];
+  caseStudy: Dictionary["caseStudy"];
+  featured: CaseFrontmatter[];
+};
+
+export function CasesSection({ locale, cases, common, caseStudy, featured }: CasesSectionProps) {
   return (
     <section id="cases" aria-labelledby="cases-title" className="section-space relative border-t border-border">
       <Container>
-        <SectionHeading id="cases-title" eyebrow={cases.eyebrow} title={cases.title} lead={cases.lead} />
-        <p
-          className="mt-10 flex max-w-[52rem] gap-3 rounded-2xl border border-violet/25 bg-violet/[0.05] px-5 py-4 text-[0.9375rem] leading-relaxed text-ink"
-          {...reveal()}
-        >
-          <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-violet" />
-          {cases.integrityNote}
-        </p>
-
-        <div className="mt-14 space-y-16 lg:mt-24 lg:space-y-32">
-          {cases.items.map((item, index) => (
-            <CaseFeature key={item.id} item={item} index={index} labels={cases.labels} badge={cases.badge} common={common} />
-          ))}
-        </div>
+        <SectionHeading id="cases-title" eyebrow={cases.eyebrow} title={cases.title} lead={cases.lead} overlay />
+        {featured.map((item, index) => (
+          <FeaturedCase key={item.slug} locale={locale} item={item} copy={caseStudy} newTabLabel={common.newTab} surface={index % 2 === 0 ? "surface-dusk" : "surface-pearl"} />
+        ))}
+        {cases.items.length > 0 ? (
+          <div className="mt-14 space-y-16 lg:mt-24 lg:space-y-32">
+            {cases.items.map((item, index) => (
+              <CaseFeature key={item.id} item={item} index={index} labels={cases.labels} badge={cases.badge} common={common} />
+            ))}
+          </div>
+        ) : null}
       </Container>
     </section>
   );

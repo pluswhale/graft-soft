@@ -1,6 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="16" fill="#131B2E"/>
-  <path d="M41.55 22.45A13.75 13.75 0 1 0 45.75 32" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/>
-  <path d="M45.75 32H33.5" fill="none" stroke="#315EFB" stroke-width="4.5" stroke-linecap="round"/>
-  <circle cx="32" cy="32" r="3.6" fill="#7CE8BF" stroke="#315EFB" stroke-width="2"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><linearGradient id="ic" x1="0" y1="64" x2="64" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#2F55F5"/><stop offset=".55" stop-color="#7B66F5"/><stop offset="1" stop-color="#D884CC"/></linearGradient><rect width="64" height="64" rx="15" fill="url(#ic)"/><g transform="translate(10.5 10) scale(.69)"><mask id="d4m" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><path d="M12.17 33.2C17.03 40.27 17.03 41.01 17 47.93A14.5 14.5 0 1 0 45.07 42.88C42.62 36.41 42.37 35.71 44.46 27.38A18 18 0 1 0 12.17 33.2ZM44.4 27.61C46.35 20.25 47.93 19.36 51.5 18.94A8.5 8.5 0 1 0 44.06 4.95C41.72 7.67 40.1 8.49 32.91 6A18 18 0 1 0 44.4 27.61Z" fill="#fff"/><path d="M27 15.4a7.6 7.6 0 1 0 0 15.2a7.6 7.6 0 1 0 0 -15.2ZM31.5 42.4a5.6 5.6 0 1 0 0 11.2a5.6 5.6 0 1 0 0 -11.2Z" fill="#000"/></mask><rect width="64" height="64" fill="#fff" mask="url(#d4m)"/></g></svg>

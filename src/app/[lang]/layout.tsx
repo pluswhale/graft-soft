@@ -2,13 +2,16 @@ import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, Manrope } from "next/font/google";
 import { notFound } from "next/navigation";
 import { getDictionary } from "@/content";
-import { isLocale, localeMeta, locales } from "@/lib/i18n";
+import { isLocale, locales } from "@/lib/i18n";
+import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
+import { AssistantWidget } from "@/components/assistant/AssistantWidget";
 import { MobileNavigation } from "@/components/layout/MobileNavigation";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { VerticalNavigation } from "@/components/layout/VerticalNavigation";
 import { CustomCursor } from "@/components/motion/CustomCursor";
 import { MotionRuntime } from "@/components/motion/MotionRuntime";
+import { assistantEnabled } from "@/server/assistant/config";
 import "../globals.css";
 
 const manrope = Manrope({
@@ -29,7 +32,7 @@ export function generateStaticParams() {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#f7f9fc",
+  themeColor: "#faf9fd",
   colorScheme: "light",
 };
 
@@ -37,33 +40,11 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   const { lang } = await params;
   if (!isLocale(lang)) return {};
   const { meta } = getDictionary(lang);
-  const alternateLocales = locales.filter((locale) => locale !== lang).map((locale) => localeMeta[locale].openGraph);
 
   return {
+    ...pageMetadata({ locale: lang, path: "", ...meta }),
     metadataBase: new URL(site.url),
-    title: meta.title,
-    description: meta.description,
     applicationName: site.name,
-    alternates: {
-      canonical: `/${lang}`,
-      languages: { ru: "/ru", en: "/en", "x-default": "/ru" },
-    },
-    openGraph: {
-      type: "website",
-      url: `/${lang}`,
-      siteName: site.name,
-      title: meta.title,
-      description: meta.description,
-      locale: localeMeta[lang].openGraph,
-      alternateLocale: alternateLocales,
-      images: [{ url: "/og.png", width: 1200, height: 630, alt: meta.title }],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: meta.title,
-      description: meta.description,
-      images: ["/og.png"],
-    },
     icons: {
       icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
       apple: "/apple-icon.png",
@@ -88,12 +69,13 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
         </a>
         <VerticalNavigation locale={lang} nav={dict.nav} common={dict.common} />
         <MobileNavigation locale={lang} nav={dict.nav} common={dict.common} />
-        <div className="lg:pl-[var(--rail-w)]">
+        <div>
           <main id="main" tabIndex={-1} className="outline-none">
             {children}
           </main>
           <SiteFooter locale={lang} dict={dict} />
         </div>
+        {assistantEnabled ? <AssistantWidget locale={lang} copy={dict.assistant} newTabLabel={dict.common.newTab} /> : null}
         <MotionRuntime />
         <CustomCursor />
       </body>

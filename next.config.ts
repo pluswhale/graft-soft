@@ -1,8 +1,13 @@
+import createMDX from "@next/mdx";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  outputFileTracingIncludes: {
+    "/api/assistant": ["./src/content/cases/*.mdx"],
+  },
+  pageExtensions: ["ts", "tsx"],
   turbopack: {
     rules: {
       "*.css": {
@@ -12,8 +17,14 @@ const nextConfig: NextConfig = {
     },
   },
   async redirects() {
-    return [{ source: "/", destination: "/ru", permanent: false }];
+    return [{ source: "/", destination: "/ru", permanent: true }];
   },
 };
 
-export default nextConfig;
+const withMDX = createMDX({
+  options: {
+    remarkPlugins: ["remark-frontmatter", ["remark-mdx-frontmatter", { name: "frontmatter" }]],
+  },
+});
+
+export default withMDX(nextConfig);
