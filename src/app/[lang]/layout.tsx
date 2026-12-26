@@ -5,11 +5,13 @@ import { getDictionary } from "@/content";
 import { isLocale, locales } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
+import { AssistantWidget } from "@/components/assistant/AssistantWidget";
 import { MobileNavigation } from "@/components/layout/MobileNavigation";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { VerticalNavigation } from "@/components/layout/VerticalNavigation";
 import { CustomCursor } from "@/components/motion/CustomCursor";
 import { MotionRuntime } from "@/components/motion/MotionRuntime";
+import { assistantEnabled } from "@/server/assistant/config";
 import "../globals.css";
 
 const manrope = Manrope({
@@ -73,6 +75,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
           </main>
           <SiteFooter locale={lang} dict={dict} />
         </div>
+        {assistantEnabled ? <AssistantWidget locale={lang} copy={dict.assistant} newTabLabel={dict.common.newTab} /> : null}
         <MotionRuntime />
         <CustomCursor />
       </body>

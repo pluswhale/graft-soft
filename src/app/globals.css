@@ -593,6 +593,109 @@ html.motion-ready [data-step]:not(.is-active) .step-node::after {
   }
 }
 
+/* ---------- AI assistant ---------- */
+
+.assistant-launcher {
+  right: 0.75rem;
+  bottom: calc(0.75rem + env(safe-area-inset-bottom));
+  transition:
+    opacity 0.3s var(--ease-out-quart),
+    transform 0.5s var(--ease-expo);
+}
+
+.assistant-launcher[data-hidden="true"] {
+  opacity: 0;
+  transform: scale(0.8);
+  pointer-events: none;
+}
+
+.assistant-panel {
+  --view-top: 0px;
+  --view-height: 100dvh;
+  inset-inline: 0.5rem;
+  top: calc(var(--view-top) + 0.5rem);
+  height: calc(var(--view-height) - 1rem);
+  border-radius: 28px;
+  background: linear-gradient(160deg, rgb(255 255 255 / 0.97), rgb(247 248 252 / 0.95) 55%, rgb(236 238 255 / 0.96));
+  visibility: hidden;
+  opacity: 0;
+  transform: translate3d(0, 1.5rem, 0) scale(0.97);
+  transform-origin: 100% 100%;
+  transition:
+    opacity 0.25s var(--ease-out-quart),
+    transform 0.5s var(--ease-expo),
+    visibility 0s linear 0.25s;
+}
+
+.assistant-panel[data-open="true"] {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.25s var(--ease-out-quart),
+    transform 0.5s var(--ease-expo),
+    visibility 0s;
+}
+
+@media (max-width: 63.99rem) {
+  body:has(.cta-float[data-hidden="false"]) .assistant-launcher[data-hidden="false"] {
+    transform: translate3d(0, -4.5rem, 0);
+  }
+}
+
+@media (min-width: 64rem) {
+  .assistant-launcher {
+    right: 1.25rem;
+    bottom: 1.25rem;
+  }
+
+  .assistant-panel {
+    inset-inline: auto 1.25rem;
+    top: auto;
+    bottom: 1.25rem;
+    width: 26rem;
+    height: min(42rem, 100dvh - 2.5rem);
+    border-radius: 32px 32px 10px 32px;
+  }
+}
+
+.assistant-line {
+  background: linear-gradient(to right, var(--color-primary), var(--color-violet) 35%, var(--color-pearl) 65%, transparent);
+}
+
+.assistant-answer {
+  position: relative;
+  padding-left: 1rem;
+}
+
+.assistant-answer::before {
+  content: "";
+  position: absolute;
+  inset: 0.375rem auto 0.375rem 0;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(to bottom, var(--color-primary), var(--color-violet) 50%, var(--color-pearl));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .assistant-answer[data-streaming]::before {
+    animation: assistant-pulse 1.2s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes assistant-pulse {
+  from {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .assistant-launcher,
+  .assistant-panel {
+    transition-duration: 0.01ms !important;
+  }
+}
+
 /* ---------- Team diagram ---------- */
 
 .team-aurora {
