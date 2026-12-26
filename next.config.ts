@@ -4,6 +4,9 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  outputFileTracingIncludes: {
+    "/api/assistant": ["./src/content/cases/*.mdx"],
+  },
   pageExtensions: ["ts", "tsx"],
   turbopack: {
     rules: {

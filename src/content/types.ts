@@ -1,3 +1,5 @@
+import type { AssistantErrorCode } from "@/lib/assistant-protocol";
+
 export type SectionId =
   | "studio"
   | "agent"
@@ -431,5 +433,37 @@ export type Dictionary = {
     social: string;
     language: string;
     rights: string;
+    privacy: string;
+  };
+  assistant: {
+    open: string;
+    title: string;
+    subtitle: string;
+    greeting: string;
+    suggestions: string[];
+    placeholder: string;
+    inputLabel: string;
+    send: string;
+    stop: string;
+    restart: string;
+    close: string;
+    you: string;
+    thinking: string;
+    answerReady: string;
+    retry: string;
+    notice: string;
+    noticeLink: string;
+    human: string;
+    errors: Record<AssistantErrorCode, string>;
+  };
+  privacy: {
+    metaTitle: string;
+    metaDescription: string;
+    eyebrow: string;
+    title: string;
+    lead: string;
+    updated: string;
+    sections: { title: string; paragraphs: string[]; link?: { label: string; href: string } }[];
+    contactCta: string;
   };
 };

@@ -731,5 +731,83 @@ export const en: Dictionary = {
     social: "Socials",
     language: "Language",
     rights: "© Graftsoft",
+    privacy: "Privacy",
+  },
+  assistant: {
+    open: "Ask AI",
+    title: "Graftsoft assistant",
+    subtitle: "AI that answers from this site",
+    greeting: "Ask about the studio or describe your task",
+    suggestions: [
+      "How much does it cost to work with you?",
+      "Where do we start without a spec?",
+      "What can be automated in a sales team?",
+      "Where will our data be stored?",
+    ],
+    placeholder: "Your question",
+    inputLabel: "Question for the assistant",
+    send: "Send",
+    stop: "Stop the answer",
+    restart: "Start again",
+    close: "Close the chat",
+    you: "You",
+    thinking: "Looking for the answer",
+    answerReady: "The answer is ready",
+    retry: "Try again",
+    notice: "AI can make mistakes. Do not send personal data or secrets.",
+    noticeLink: "Where the text goes",
+    human: "Ask a person",
+    errors: {
+      bad_request: "We could not read the question. Please make it shorter.",
+      too_many_requests: "You have sent many questions in a row. Wait a little or message us in Telegram.",
+      capacity: "There are many questions right now. Try again in a minute or message us in Telegram.",
+      upstream: "The answer did not arrive. Try again or message us in Telegram.",
+    },
+  },
+  privacy: {
+    metaTitle: "Privacy | Graftsoft",
+    metaDescription: "What data the Graftsoft website processes, where the text from the AI chat goes, and how to contact us.",
+    eyebrow: "Privacy",
+    title: "What this site knows about you",
+    lead: "Almost nothing. The site has no analytics, ads, accounts or forms. Below is what is still processed, and why.",
+    updated: "Updated on 26 December 2026",
+    sections: [
+      {
+        title: "Cookies and analytics",
+        paragraphs: [
+          "The site does not set cookies, does not write to your browser storage and does not load trackers. That is why there is no consent banner. If we add analytics, we will ask you first.",
+        ],
+      },
+      {
+        title: "AI chat",
+        paragraphs: [
+          "When you send a question, it goes with the latest messages of this conversation through our server to the Adaption service. A model there prepares the answer.",
+          "We do not save the conversation. We send each request to Adaption with the setting “do not store the response”. In all other respects the service follows its own policy. The conversation stays only on the open page and disappears when you close or reload it.",
+          "Do not send names, phone numbers, documents, passwords or trade secrets to the chat. It does not need them to answer.",
+        ],
+        link: { label: "Adaption privacy policy", href: "https://adaptionlabs.ai/privacy-policy" },
+      },
+      {
+        title: "Technical data",
+        paragraphs: [
+          "The site runs on Vercel. Like any hosting, it receives your IP address, the page address and browser details to show the site and protect it from attacks.",
+          "The chat uses the IP address to limit the number of questions. It is kept in server memory and does not go to a database: the site does not have one.",
+        ],
+        link: { label: "Vercel privacy policy", href: "https://vercel.com/legal/privacy-policy" },
+      },
+      {
+        title: "Telegram and external links",
+        paragraphs: [
+          "When you message us in Telegram, we see your profile and messages and use them to reply and discuss the project. Telegram itself, social networks and the demo apps from our cases follow their own rules.",
+        ],
+      },
+      {
+        title: "Your requests",
+        paragraphs: [
+          "You can ask what data we have about you, and ask us to correct or delete it. Message us in Telegram.",
+        ],
+      },
+    ],
+    contactCta: "Message us in Telegram",
   },
 };

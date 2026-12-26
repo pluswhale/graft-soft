@@ -5,6 +5,7 @@ import {
   Send,
   type LucideIcon,
 } from "lucide-react";
+import Link from "next/link";
 import type { Dictionary } from "@/content/types";
 import type { Locale } from "@/lib/i18n";
 import { site } from "@/lib/site";
@@ -109,6 +110,9 @@ export function SiteFooter({ locale, dict }: SiteFooterProps) {
           <div className="flex items-center gap-8">
             <span>{footer.rights}</span>
             <LanguageSwitcher current={locale} label={common.language} />
+            <Link href={`/${locale}/privacy`} className="transition-colors hover:text-ink">
+              {footer.privacy}
+            </Link>
           </div>
           <a href="#top" className="inline-flex items-center gap-2 transition-colors hover:text-ink">
             {common.backToTop}
