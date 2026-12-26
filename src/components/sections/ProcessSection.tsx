@@ -1,7 +1,7 @@
 import type { Dictionary } from "@/content/types";
 import { reveal } from "@/lib/motion";
 import { Container } from "@/components/ui/Container";
-import { Eyebrow } from "@/components/ui/Eyebrow";
+import { OverlayLabel } from "@/components/ui/OverlayLabel";
 
 export function ProcessSection({ process }: { process: Dictionary["process"] }) {
   return (
@@ -10,8 +10,8 @@ export function ProcessSection({ process }: { process: Dictionary["process"] }) 
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-24" {...reveal()}>
-              <Eyebrow>{process.eyebrow}</Eyebrow>
-              <h2 id="process-title" className="mt-6 text-heading font-semibold">
+              <OverlayLabel id="process">{process.eyebrow}</OverlayLabel>
+              <h2 id="process-title" className="mt-2 text-heading font-semibold">
                 {process.title}
               </h2>
               <p className="mt-6 max-w-md text-lead text-ink-secondary lg:mt-8">{process.lead}</p>

@@ -36,7 +36,7 @@ export function ServicesSection({ services, swipeHint }: ServicesSectionProps) {
   return (
     <section id="services" aria-labelledby="services-title" className="section-space relative border-t border-border">
       <Container>
-        <SectionHeading id="services-title" eyebrow={services.eyebrow} title={services.title} lead={services.lead} />
+        <SectionHeading id="services-title" eyebrow={services.eyebrow} title={services.title} lead={services.lead} overlay />
 
         <div className="mt-16 grid grid-cols-[minmax(0,1fr)] gap-6 lg:mt-20 lg:grid-cols-12 lg:gap-8">
           <article

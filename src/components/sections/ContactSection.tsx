@@ -4,7 +4,8 @@ import { site } from "@/lib/site";
 import { PointerGlow } from "@/components/motion/PointerGlow";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { Eyebrow } from "@/components/ui/Eyebrow";
+import { OverlayLabel } from "@/components/ui/OverlayLabel";
+import { ContactFormDialog } from "@/components/sections/ContactFormDialog";
 
 type ContactSectionProps = {
   contact: Dictionary["contact"];
@@ -27,10 +28,10 @@ export function ContactSection({ contact, newTabLabel }: ContactSectionProps) {
           />
 
           <div {...reveal()}>
-            <Eyebrow>{contact.eyebrow}</Eyebrow>
+            <OverlayLabel id="contact">{contact.eyebrow}</OverlayLabel>
             <h2
               id="contact-title"
-              className="mt-8 max-w-[62rem] text-[clamp(2.25rem,1.1rem+4.2vw,5.25rem)] font-semibold leading-[1.02] tracking-[-0.045em]"
+              className="mt-2 max-w-[62rem] text-[clamp(2.25rem,1.1rem+4.2vw,5.25rem)] font-semibold leading-[1.02] tracking-[-0.045em]"
             >
               {contact.title}
             </h2>
@@ -39,7 +40,10 @@ export function ContactSection({ contact, newTabLabel }: ContactSectionProps) {
           <div className="mt-14 grid gap-14 lg:grid-cols-12 lg:gap-10">
             <div className="lg:col-span-6" {...reveal(120)}>
               <p className="max-w-[34rem] text-lead text-ink-secondary">{contact.lead}</p>
-              <div className="mt-10 flex flex-wrap gap-3">
+              <div className="mt-10" {...reveal(160)}>
+                <ContactFormDialog form={contact.form} />
+              </div>
+              <div className="mt-4 flex flex-wrap gap-3">
                 <Button href={site.telegram} external newTabLabel={newTabLabel}>
                   {contact.primaryCta}
                 </Button>
@@ -51,20 +55,11 @@ export function ContactSection({ contact, newTabLabel }: ContactSectionProps) {
             </div>
 
             <div className="lg:col-span-5 lg:col-start-8" {...reveal(200)}>
-              <h3 className="font-mono text-[0.75rem] uppercase tracking-[0.12em] text-ink-muted">{contact.prepareTitle}</h3>
-              <ol className="mt-5">
-                {contact.prepare.map((item, index) => (
-                  <li key={item} className="grid grid-cols-[2.5rem_1fr] items-baseline border-t border-border py-4 last:border-b">
-                    <span className="font-mono text-[0.75rem] text-primary">{String(index + 1).padStart(2, "0")}</span>
-                    <span className="text-[1.0625rem] font-medium leading-snug text-ink">{item}</span>
-                  </li>
-                ))}
-              </ol>
               <a
                 href={site.telegram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group mt-10 inline-flex items-baseline gap-3 text-[clamp(1.375rem,1.1rem+0.9vw,1.875rem)] font-semibold tracking-[-0.03em] text-ink"
+                className="group inline-flex items-baseline gap-3 text-[clamp(1.375rem,1.1rem+0.9vw,1.875rem)] font-semibold tracking-[-0.03em] text-ink"
               >
                 <span className="bg-[linear-gradient(var(--color-primary),var(--color-primary))] bg-[length:0%_2px] bg-left-bottom bg-no-repeat pb-1 transition-[background-size,color] duration-500 group-hover:bg-[length:100%_2px] group-hover:text-primary">
                   {site.telegramHandle}

@@ -1,7 +1,7 @@
 import type { Dictionary } from "@/content/types";
 import { reveal } from "@/lib/motion";
 import { Container } from "@/components/ui/Container";
-import { Eyebrow } from "@/components/ui/Eyebrow";
+import { OverlayLabel } from "@/components/ui/OverlayLabel";
 import { LayerDiagram } from "@/components/visuals/LayerDiagram";
 
 export function StudioSection({ studio }: { studio: Dictionary["studio"] }) {
@@ -11,8 +11,8 @@ export function StudioSection({ studio }: { studio: Dictionary["studio"] }) {
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-7">
             <div {...reveal()}>
-              <Eyebrow>{studio.eyebrow}</Eyebrow>
-              <h2 id="studio-title" className="mt-6 text-heading font-semibold">
+              <OverlayLabel id="studio">{studio.eyebrow}</OverlayLabel>
+              <h2 id="studio-title" className="mt-2 text-heading font-semibold">
                 {studio.title}
               </h2>
             </div>

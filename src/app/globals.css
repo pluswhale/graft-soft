@@ -346,6 +346,43 @@ html.motion-ready [data-step]:not(.is-active) .step-node::after {
   visibility: hidden !important;
 }
 
+/* ---------- Contact form dialog ---------- */
+
+.dialog-backdrop {
+  background: rgb(13 20 38 / 0.6);
+  backdrop-filter: blur(6px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dialog-backdrop {
+    animation: dialog-fade 0.35s var(--ease-out-quart) both;
+  }
+
+  .dialog-panel {
+    animation: dialog-in 0.45s var(--ease-expo) both;
+  }
+}
+
+@keyframes dialog-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 1.25rem, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 /* ---------- Button label roll ---------- */
 
 .roll {
@@ -370,6 +407,71 @@ html.motion-ready [data-step]:not(.is-active) .step-node::after {
 .group:hover .roll > span + span,
 .group:focus-visible .roll > span + span {
   transform: translateY(0);
+}
+
+/* ---------- Floating CTA panel ---------- */
+
+.cta-float {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 0.5s var(--ease-out-quart),
+    transform 0.55s var(--ease-expo);
+}
+
+.cta-float[data-hidden="true"] {
+  opacity: 0;
+  transform: translate3d(0, calc(100% + 1.5rem), 0);
+  pointer-events: none;
+}
+
+/* Dimmed at rest per the brief: not as loud as in the original spot,
+   back to full strength on hover/focus. */
+.cta-float .cta-btn {
+  min-height: 2.75rem;
+  padding-inline: 1.1rem;
+  font-size: 0.85rem;
+  opacity: 0.55;
+  filter: saturate(0.5);
+  transition:
+    opacity 0.4s var(--ease-out-quart),
+    filter 0.4s var(--ease-out-quart),
+    transform 0.5s var(--ease-expo),
+    background-color 0.3s,
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+
+.cta-float .cta-btn:hover,
+.cta-float .cta-btn:focus-visible {
+  opacity: 1;
+  filter: none;
+  transform: translate3d(0, -2px, 0);
+}
+
+@media (min-width: 40rem) {
+  .cta-float .cta-btn {
+    min-height: 3.25rem;
+    padding-inline: 1.5rem;
+    font-size: 0.95rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cta-float-enter {
+    animation: cta-float-in 1s var(--ease-expo) 0.9s both;
+  }
+}
+
+@keyframes cta-float-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 1.5rem, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
 }
 
 /* ---------- Navigation panel ---------- */
@@ -634,6 +736,66 @@ html.motion-ready [data-step]:not(.is-active) .step-node::after {
   transform: scale(1.03);
 }
 
+/* ---------- Before/After: книга-ридер ---------- */
+
+.ba-scene {
+  perspective: 1600px;
+}
+
+.ba-page {
+  transform-origin: 50% 80%;
+}
+
+.ba-page[data-dir="next"] {
+  animation: ba-turn-next 0.55s var(--ease-expo);
+}
+
+.ba-page[data-dir="prev"] {
+  animation: ba-turn-prev 0.55s var(--ease-expo);
+}
+
+@keyframes ba-turn-next {
+  from {
+    transform: rotateY(-10deg) translateZ(-24px);
+    opacity: 0.3;
+  }
+  to {
+    transform: rotateY(0deg) translateZ(0);
+    opacity: 1;
+  }
+}
+
+@keyframes ba-turn-prev {
+  from {
+    transform: rotateY(10deg) translateZ(-24px);
+    opacity: 0.3;
+  }
+  to {
+    transform: rotateY(0deg) translateZ(0);
+    opacity: 1;
+  }
+}
+
+.before-after-marker-dark {
+  background: linear-gradient(180deg, transparent 12%, rgb(124 232 191 / 0.25) 12%, rgb(124 232 191 / 0.25) 92%, transparent 92%);
+  border-radius: 6px;
+  padding-inline: 0.2em;
+  box-decoration-break: clone;
+}
+
+.before-after-resolve-dark {
+  background: linear-gradient(180deg, transparent 18%, rgb(124 232 191 / 0.35) 18%, rgb(124 232 191 / 0.35) 88%, transparent 88%);
+  border-radius: 4px;
+  padding-inline: 0.15em;
+  box-decoration-break: clone;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ba-page[data-dir] {
+    animation: none;
+  }
+}
+
 .case-rail a[aria-current="true"] {
   color: var(--color-ink);
 }
@@ -641,4 +803,309 @@ html.motion-ready [data-step]:not(.is-active) .step-node::after {
 .case-rail a[aria-current="true"] .rail-bar {
   width: 1.25rem;
   background: var(--color-primary);
+}
+
+/* ---------- Агент за работой: терминал ---------- */
+
+.agent-stream-body {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(255 255 255 / 0.2) transparent;
+}
+
+.agent-line {
+  animation: agent-line-in 0.4s var(--ease-out-quart) both;
+}
+
+@keyframes agent-line-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.35rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agent-line {
+    animation: none;
+  }
+}
+
+.agent-live-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: var(--color-mint);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .agent-live-dot {
+    animation: agent-pulse 2.2s ease-in-out infinite;
+  }
+}
+
+@keyframes agent-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 6px rgb(124 232 191 / 0.08);
+  }
+  50% {
+    box-shadow: 0 0 0 12px rgb(124 232 191 / 0.14);
+  }
+}
+
+.agent-stat {
+  transition: padding-left 0.4s var(--ease-expo), border-color 0.4s var(--ease-out-quart);
+}
+
+.agent-stat:hover {
+  padding-left: 0.75rem;
+  border-color: rgb(124 232 191 / 0.5);
+}
+
+/* ---------- Интеграции: бегущие строки с логотипами ---------- */
+
+.integrations-mask {
+  overflow: hidden;
+  --fade: 12%;
+  mask-image: linear-gradient(to right, transparent, black var(--fade), black calc(100% - var(--fade)), transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black var(--fade), black calc(100% - var(--fade)), transparent);
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 0.75rem;
+  padding-block: 0.25rem;
+  animation: marquee-run 44s linear infinite;
+}
+
+.marquee-track--reverse {
+  animation-direction: reverse;
+}
+
+.logo-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  padding: 0.9rem 1.6rem;
+  white-space: nowrap;
+}
+
+.logo-chip-icon {
+  width: 1.75rem;
+  height: 1.75rem;
+  flex-shrink: 0;
+}
+
+/* ---------- FAQ: плавное раскрытие ответа по клику (step 18) ---------- */
+
+.faq-answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.5s var(--ease-expo);
+}
+
+.faq-answer[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-answer {
+    transition: none;
+  }
+}
+
+/* ---------- FAQ: плашка «09 — ВОПРОСЫ» над первым словом заголовка ---------- */
+
+/*
+ * Плашка привязана к span-обёртке первого слова заголовка (position: relative,
+ * vertical-align: top — чтобы верх span-бокса совпадал с верхом строки
+ * заголовка) и повторяет геометрию OverlayLabel из секций 07/08:
+ *   - кегль 1.5rem и наклон -10deg — как у OverlayLabel;
+ *   - сдвиг влево -1.1875rem — как marginLeft у OverlayLabel;
+ *   - верх плашки совпадает с верхом первой строки заголовка (top: 0) с
+ *     калибровочной поправкой -0.4em (≈10px при кегле плашки 1.5rem), чтобы
+ *     заезд низа плашки на строку заголовка был таким же, как у 07/08,
+ *     при любом кегле заголовка (clamp) и на любой ширине экрана.
+ */
+.faq-label {
+  position: absolute;
+  top: -0.4em;
+  left: 0;
+  white-space: nowrap;
+  font-size: 1.5rem;
+  transform: translateX(-1.1875rem) rotate(-10deg);
+}
+
+
+.logo-chip-name {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  letter-spacing: -0.01em;
+  color: var(--color-ink-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
+@keyframes marquee-run {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track--slow {
+  animation-duration: 48s;
+}
+
+/* ---------- Фирменный штрих: блок-манифест (шаг 17) ---------- */
+
+.brand-line {
+  color: var(--color-ink-muted);
+}
+
+.brand-line[data-active="true"] {
+  color: var(--color-ink);
+}
+
+.brand-lines::after {
+  content: "";
+  display: inline-block;
+  width: 0.55em;
+  height: 0.14em;
+  margin-top: 0.35rem;
+  border-radius: 2px;
+  background: #e0442a;
+}
+
+.sticker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  border: 2.5px solid var(--color-ink);
+  border-radius: 999px;
+  background: var(--color-surface);
+  padding: 0.7rem 1.35rem;
+  font-weight: 800;
+  font-size: 0.9375rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  box-shadow: 0 3px 0 var(--color-ink);
+  transition: transform 0.35s var(--ease-expo), box-shadow 0.35s var(--ease-expo), background-color 0.35s var(--ease-expo);
+}
+
+.sticker:hover {
+  transform: translateY(-2px);
+  background: var(--color-lime);
+}
+#manifesto {
+  margin-top: -197px;
+}
+
+/* Иллюзия «зависшего сайта»: наведение на стикер навигации замирает и бегущую строку, и звезду-печать */
+#manifesto:has(.sticker:hover) .brand-stamp {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .brand-stamp {
+    animation: stamp-spin 24s linear infinite;
+  }
+}
+
+@keyframes stamp-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- Калькулятор стоимости (шаг 9) ---------- */
+
+.pricing-range {
+  cursor: pointer;
+  accent-color: var(--color-primary);
+}
+
+.pricing-range:disabled {
+  cursor: not-allowed;
+}
+
+/* ---------- Схема «Контур»: лёгкий светлый 3D (шаг 16) ---------- */
+
+/* Едва заметная инженерная сетка из точек на панели схемы. */
+.security-dots {
+  background-image: radial-gradient(rgb(19 27 46 / 0.07) 1px, transparent 1.4px);
+  background-size: 18px 18px;
+  background-position: 9px 9px;
+}
+
+.security-perspective {
+  perspective: 1400px;
+}
+
+.security-p3d {
+  transform-style: preserve-3d;
+}
+
+/* Слои схемы: приглушение и плавный «подъём» по Z при связке с колонками. */
+.security-layer {
+  transition:
+    opacity 0.4s var(--ease-out-quart),
+    filter 0.4s var(--ease-out-quart),
+    transform 0.5s var(--ease-out-quart);
+}
+
+.security-layer[data-dim="true"] {
+  opacity: 0.5;
+  filter: saturate(0.55);
+}
+
+/* Физическая толщина карточек: мягкие светлые тени + нижняя кромка 2px. */
+.security-card-3d {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    0 2px 0 rgb(255 255 255 / 0.85),
+    0 10px 24px -12px rgb(19 27 46 / 0.16),
+    0 24px 48px -24px rgb(49 94 251 / 0.28);
+}
+
+/* Транзитный канал к внешнему API: пакет ходит туда-обратно. */
+@media (prefers-reduced-motion: no-preference) {
+  .contour-packet-x {
+    animation: contour-transit 1.6s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes contour-transit {
+  0% {
+    left: 0;
+    opacity: 0.25;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    left: calc(100% - 6px);
+    opacity: 0.25;
+  }
 }
