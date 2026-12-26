@@ -22,16 +22,59 @@ export const ru: Dictionary = {
     hideDetails: "Свернуть",
   },
   nav: {
-    descriptor: "Студия ИИ-автоматизации и разработки.",
     items: [
-      { id: "studio", label: "Студия", hint: "Наш подход" },
-      { id: "services", label: "Услуги", hint: "Что мы строим" },
-      { id: "process", label: "Как мы работаем", hint: "Пять этапов" },
-      { id: "stages", label: "Этапы", hint: "Путь проекта" },
-      { id: "cases", label: "Концепции решений", hint: "Сценарии автоматизации" },
-      { id: "engagement", label: "Форматы работы", hint: "Проект или подписка" },
-      { id: "contact", label: "Контакт", hint: "Обсудить задачу" },
-      { id: "faq", label: "Вопросы", hint: "Частые вопросы" },
+      { id: "studio", label: "Студия" },
+      { id: "services", label: "Услуги" },
+      { id: "process", label: "Как мы работаем" },
+      { id: "stages", label: "Этапы" },
+      { id: "cases", label: "Концепции решений" },
+      { id: "engagement", label: "Форматы работы" },
+      { id: "contact", label: "Контакт" },
+      { id: "faq", label: "Вопросы" },
+    ],
+    groups: [
+      {
+        id: "studio",
+        label: "Студия",
+        links: [
+          { id: "studio", label: "Наш подход" },
+          { id: "agent", label: "Агент за работой" },
+        ],
+      },
+      {
+        id: "services",
+        label: "Услуги",
+        links: [
+          { id: "services", label: "Что мы строим" },
+          { id: "integrations", label: "Интеграции" },
+        ],
+      },
+      {
+        id: "process",
+        label: "Процесс",
+        links: [
+          { id: "process", label: "Как мы работаем" },
+          { id: "stages", label: "Этапы" },
+          { id: "security", label: "Безопасность" },
+        ],
+      },
+      {
+        id: "solutions",
+        label: "Решения",
+        links: [
+          { id: "cases", label: "Концепции решений" },
+          { id: "beforeafter", label: "Было и стало" },
+        ],
+      },
+      {
+        id: "cooperation",
+        label: "Сотрудничество",
+        links: [
+          { id: "engagement", label: "Форматы работы" },
+          { id: "contact", label: "Контакт" },
+          { id: "faq", label: "Вопросы" },
+        ],
+      },
     ],
     cta: "Обсудить проект",
   },

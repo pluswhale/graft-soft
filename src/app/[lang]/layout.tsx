@@ -30,7 +30,7 @@ export function generateStaticParams() {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#f7f9fc",
+  themeColor: "#f7f8fc",
   colorScheme: "light",
 };
 
@@ -67,7 +67,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
         </a>
         <VerticalNavigation locale={lang} nav={dict.nav} common={dict.common} />
         <MobileNavigation locale={lang} nav={dict.nav} common={dict.common} />
-        <div className="lg:pl-[var(--rail-w)]">
+        <div>
           <main id="main" tabIndex={-1} className="outline-none">
             {children}
           </main>

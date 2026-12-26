@@ -548,7 +548,7 @@ function MindmapCanvasInner({ nodes, edges, map, directions, label, className }:
   return (
     <div
       className={cn(
-        "relative overflow-hidden rounded-[28px] border border-border bg-surface/90 shadow-float",
+        "relative overflow-hidden surface-glass rounded-[28px]",
         className,
       )}
       onMouseEnter={handleCardMouseEnter}

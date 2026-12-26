@@ -4,53 +4,48 @@ import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/Button";
 
 type FloatingCtaPanelProps = {
+  label: string;
   primaryCta: string;
   secondaryCta: string;
-  primaryHref: string;
 };
 
-/**
- * Sticky bottom CTA panel (step 2). The hero buttons live here instead of the
- * hero flow: the panel is pinned to the bottom-centre of the viewport, floats
- * above the page in a dimmed state, brightens on hover and tucks itself away
- * once the contact section / footer (which carry their own CTAs) scrolls
- * into view.
- */
-export function FloatingCtaPanel({ primaryCta, secondaryCta, primaryHref }: FloatingCtaPanelProps) {
-  const [hidden, setHidden] = useState(false);
+export function FloatingCtaPanel({ label, primaryCta, secondaryCta }: FloatingCtaPanelProps) {
+  const [hidden, setHidden] = useState(true);
 
   useEffect(() => {
     const targets = [
+      document.getElementById("top"),
       document.getElementById("contact"),
       document.querySelector("footer"),
     ].filter((node): node is HTMLElement => node !== null);
-    if (targets.length === 0) return;
+    const visible = new Set<Element>();
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        setHidden(entries.some((entry) => entry.isIntersecting));
-      },
-      { threshold: 0.2 },
-    );
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) visible.add(entry.target);
+        else visible.delete(entry.target);
+      }
+      setHidden(visible.size > 0);
+    });
     targets.forEach((target) => observer.observe(target));
     return () => observer.disconnect();
   }, []);
 
   return (
-    <div
-      aria-hidden={hidden}
-      className="pointer-events-none fixed inset-x-0 bottom-0 z-30 flex justify-center pb-[calc(1rem+env(safe-area-inset-bottom))] lg:inset-x-[var(--rail-w)]"
-    >
-      <div className="cta-float-enter pointer-events-auto max-w-full">
-        <nav data-hidden={hidden} inert={hidden} aria-label={primaryCta} className="cta-float flex flex-wrap items-center justify-center gap-3 px-5">
-          <Button href={primaryHref} className="cta-btn">
-            {primaryCta}
-          </Button>
-          <Button href="#cases" variant="secondary" icon="arrow" className="cta-btn">
-            {secondaryCta}
-          </Button>
-        </nav>
-      </div>
+    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-30 flex justify-center px-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
+      <nav
+        data-hidden={hidden}
+        inert={hidden}
+        aria-label={label}
+        className="cta-float surface-glass pointer-events-auto relative flex items-center gap-1.5 rounded-full p-1.5"
+      >
+        <Button href="#contact" className="cta-btn">
+          {primaryCta}
+        </Button>
+        <Button href="#cases" variant="ghost" className="cta-btn max-[359px]:hidden">
+          {secondaryCta}
+        </Button>
+      </nav>
     </div>
   );
 }

@@ -2,7 +2,7 @@ import { ArrowDown, ArrowUpRight, Send } from "lucide-react";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
-type ButtonVariant = "primary" | "secondary" | "inverse" | "outline-dark";
+type ButtonVariant = "primary" | "secondary" | "ghost" | "inverse" | "outline-dark";
 type ButtonIcon = "arrow" | "down" | "telegram";
 
 type ButtonProps = {
@@ -19,6 +19,7 @@ type ButtonProps = {
 const variants: Record<ButtonVariant, string> = {
   primary: "bg-primary text-white shadow-[0_12px_28px_-14px_rgb(49_94_251/0.8)] hover:bg-primary-hover",
   secondary: "border border-border-strong bg-surface text-ink hover:border-ink",
+  ghost: "text-ink hover:bg-white/70",
   inverse: "bg-white text-ink hover:bg-mint",
   "outline-dark": "border border-white/25 text-white hover:border-white/70",
 };

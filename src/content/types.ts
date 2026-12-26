@@ -1,9 +1,13 @@
 export type SectionId =
   | "studio"
+  | "agent"
   | "services"
+  | "integrations"
   | "process"
   | "stages"
+  | "security"
   | "cases"
+  | "beforeafter"
   | "engagement"
   | "contact"
   | "faq";
@@ -11,7 +15,14 @@ export type SectionId =
 export type NavItem = {
   id: SectionId;
   label: string;
-  hint: string;
+};
+
+export type NavGroupId = "studio" | "services" | "process" | "solutions" | "cooperation";
+
+export type NavGroup = {
+  id: NavGroupId;
+  label: string;
+  links: NavItem[];
 };
 
 export type FaqEntry = {
@@ -208,8 +219,8 @@ export type Dictionary = {
     hideDetails: string;
   };
   nav: {
-    descriptor: string;
     items: NavItem[];
+    groups: NavGroup[];
     cta: string;
   };
   caseStudy: CaseStudyCopy;

@@ -1,5 +1,6 @@
 import type { Dictionary } from "@/content/types";
 import { PointerGlow } from "@/components/motion/PointerGlow";
+import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { HeroMap } from "@/components/visuals/HeroMap";
 
@@ -16,6 +17,7 @@ export function HeroSection({ hero }: HeroSectionProps) {
       suppressHydrationWarning
       className="relative isolate overflow-hidden pb-16 pt-[calc(var(--mobile-bar-h)+3rem)] lg:pb-20 lg:pt-16"
     >
+      <div aria-hidden className="hero-aurora" />
       <PointerGlow />
       <div
         aria-hidden
@@ -36,6 +38,12 @@ export function HeroSection({ hero }: HeroSectionProps) {
         <div className="mt-12 grid gap-14 lg:mt-16 xl:grid-cols-12 xl:items-end xl:gap-10">
           <div className="hero-fade xl:col-span-5 xl:pb-6" style={{ "--delay": "520ms" }}>
             <p className="max-w-[34rem] text-lead text-ink-secondary">{hero.lead}</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button href="#contact">{hero.primaryCta}</Button>
+              <Button href="#cases" variant="secondary">
+                {hero.secondaryCta}
+              </Button>
+            </div>
           </div>
           <div className="hero-fade xl:col-span-7" style={{ "--delay": "680ms" }}>
             <div className="md:ml-auto md:max-w-[46rem] xl:max-w-none">
