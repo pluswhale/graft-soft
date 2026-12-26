@@ -119,18 +119,6 @@ export const BAKED_MARKER_TUNES: Record<string, Partial<MarkerTune>> = {
     roughness: 2.75,
     tilt: 6,
   },
-  pricing: {
-    enabled: true,
-    color: "#315efb",
-    thickness: 3,
-    opacity: 0.75,
-    offsetY: 0.02,
-    lengthPct: 105,
-    amplitude: 9.5,
-    cycles: 2.2,
-    roughness: 2.5,
-    tilt: 0,
-  },
   contact: {
     enabled: true,
     color: "#315efb",
