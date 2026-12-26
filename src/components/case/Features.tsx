@@ -15,7 +15,7 @@ export function Feature({ title, children }: FeatureProps) {
 
 export function Features({ children }: { children: ReactNode }) {
   const items = Children.toArray(children).filter(
-    (child): child is ReactElement<FeatureProps> => isValidElement(child) && child.type === Feature,
+    (child): child is ReactElement<FeatureProps> => isValidElement<Partial<FeatureProps>>(child) && Boolean(child.props.image),
   );
 
   return (
