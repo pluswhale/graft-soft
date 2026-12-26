@@ -92,8 +92,8 @@ export function CaseHero({ locale, fm, copy, newTabLabel }: CaseHeroProps) {
               sizes="100vw"
               className="scene-rise scale-[1.12] object-cover object-top [--rise:-60px]"
             />
-            <div className="scene-fade-in absolute inset-x-0 bottom-0 bg-gradient-to-t from-night/85 via-night/40 to-transparent px-6 pb-8 pt-32 sm:px-12 sm:pb-12">
-              <p className="max-w-[44rem] text-[clamp(1.25rem,1rem+1vw,2rem)] font-semibold leading-snug tracking-[-0.02em] text-white">
+            <div className="scene-fade-in absolute inset-x-0 bottom-0 bg-gradient-to-t from-canvas via-canvas/85 to-transparent px-6 pb-8 pt-32 sm:px-12 sm:pb-12 lg:pl-28">
+              <p className="max-w-[44rem] text-[clamp(1.25rem,1rem+1vw,2rem)] font-semibold leading-snug tracking-[-0.02em] text-ink">
                 {heroImage.alt}
               </p>
             </div>

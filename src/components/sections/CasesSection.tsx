@@ -50,7 +50,7 @@ function CaseFeature({
   const flipped = index % 2 === 1;
 
   return (
-    <article aria-labelledby={`case-${item.id}`} className="border-t border-ink pt-8 lg:pt-14">
+    <article aria-labelledby={`case-${item.id}`} className="border-t border-border-strong pt-8 lg:pt-14">
       <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
         <div className={cn("lg:col-span-5", flipped && "lg:order-2 lg:col-start-8")} {...reveal()}>
           <div className="flex flex-wrap items-center gap-3">
@@ -103,8 +103,8 @@ export function CasesSection({ locale, cases, common, caseStudy, featured }: Cas
     <section id="cases" aria-labelledby="cases-title" className="section-space relative border-t border-border">
       <Container>
         <SectionHeading id="cases-title" eyebrow={cases.eyebrow} title={cases.title} lead={cases.lead} overlay />
-        {featured.map((item) => (
-          <FeaturedCase key={item.slug} locale={locale} item={item} copy={caseStudy} newTabLabel={common.newTab} />
+        {featured.map((item, index) => (
+          <FeaturedCase key={item.slug} locale={locale} item={item} copy={caseStudy} newTabLabel={common.newTab} surface={index % 2 === 0 ? "surface-dusk" : "surface-pearl"} />
         ))}
         <p
           className="mt-10 flex max-w-[52rem] gap-3 rounded-2xl border border-violet/25 bg-violet/[0.05] px-5 py-4 text-[0.9375rem] leading-relaxed text-ink"

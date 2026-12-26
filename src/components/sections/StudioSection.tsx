@@ -35,7 +35,7 @@ export function StudioSection({ studio }: { studio: Dictionary["studio"] }) {
 
         <ol className="mt-16 grid grid-cols-2 gap-x-5 gap-y-10 sm:gap-x-10 lg:mt-28 lg:grid-cols-4">
           {studio.principles.map((principle, index) => (
-            <li key={principle.title} className="border-t border-ink pt-6" {...reveal(index * 90)}>
+            <li key={principle.title} className="border-t border-border-strong pt-6" {...reveal(index * 90)}>
               <span className="font-mono text-[0.75rem] text-primary">{String(index + 1).padStart(2, "0")}</span>
               <h3 className="mt-4 text-[1.0625rem] font-semibold tracking-[-0.025em] sm:text-[1.25rem]">{principle.title}</h3>
               <p className="mt-3 text-[0.9375rem] leading-relaxed text-ink-secondary">{principle.text}</p>

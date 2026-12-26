@@ -188,7 +188,7 @@ export function VerticalNavigation({ locale, nav, common }: VerticalNavigationPr
         target="_blank"
         rel="noopener noreferrer"
         data-cursor="button"
-        className="mx-2.5 flex h-11 items-center overflow-hidden rounded-full bg-ink text-white transition-colors hover:bg-primary"
+        className="mx-2.5 flex h-11 items-center overflow-hidden rounded-full pearl-fill"
       >
         <span className="flex size-11 shrink-0 items-center justify-center">
           <Send aria-hidden className="size-4" />
@@ -245,7 +245,7 @@ function GroupRow({
           <span
             className={cn(
               "flex size-10 items-center justify-center rounded-full transition-colors duration-300",
-              isActive ? "bg-primary text-white" : highlighted ? "bg-white/80 text-primary" : "text-ink group-hover:bg-white/80",
+              isActive ? "pearl-fill" : highlighted ? "bg-white/80 text-primary" : "text-ink group-hover:bg-white/80",
             )}
           >
             <NavGroupIcon id={group.id} className="size-[1.15rem]" />

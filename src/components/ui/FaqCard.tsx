@@ -51,7 +51,7 @@ export function FaqCard({ question, answer, index, style }: FaqCardProps) {
             aria-hidden
             className={cn(
               "grid size-7 place-items-center rounded-full border transition-all duration-300",
-              open ? "rotate-45 border-primary bg-primary text-white" : "border-border-strong text-ink-secondary",
+              open ? "rotate-45 border-transparent pearl-fill" : "border-border-strong text-ink-secondary",
             )}
           >
             <Plus className="size-4" strokeWidth={2} />

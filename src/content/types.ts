@@ -44,58 +44,7 @@ export type Service = TitledText & {
 
 export type StatusTone = "ok" | "warn" | "info" | "muted";
 
-export type AccentToken = "primary" | "violet" | "mint" | "amber" | "sky" | "rose";
-
-export type MindmapVariant = "root" | "pillar" | "leaf";
-
-export type MindmapSide = "top" | "right" | "bottom" | "left";
-
-export type MindmapNodeCopy = {
-  title: string;
-  subtitle?: string;
-  description: string;
-  bullets: string[];
-  metric?: string;
-};
-
-export type MindmapNodeBase = {
-  id: string;
-  position: { x: number; y: number };
-  variant: MindmapVariant;
-  accent: AccentToken;
-  icon: string;
-};
-
-export type MindmapNode = MindmapNodeBase & {
-  content: MindmapNodeCopy;
-};
-
-export type MindmapEdge = {
-  id: string;
-  source: string;
-  target: string;
-  sourceHandle: MindmapSide;
-  targetHandle: MindmapSide;
-};
-
-export type MindmapCopy = {
-  label: string;
-  eyebrow: string;
-  hint: string;
-  panel: {
-    hub: string;
-    pillar: string;
-    leaf: string;
-    metric: string;
-    cta: string;
-    close: string;
-  };
-  empty: {
-    title: string;
-    description: string;
-  };
-  nodes: Record<string, MindmapNodeCopy>;
-};
+export type AgentLogTag = "prompt" | "read" | "decide" | "check" | "write" | "gate";
 
 export type ScenarioRow = {
   time: string;
@@ -151,20 +100,6 @@ export type ProcessStep = TitledText & {
   output: string;
 };
 
-export type StageMedia = {
-  url?: string;
-  gradientFrom: string;
-  gradientTo: string;
-};
-
-export type StageStructure = {
-  id: string;
-  index: number;
-  accent: AccentToken;
-  icon: string;
-  media: StageMedia | null;
-};
-
 export type StageCopy = {
   title: string;
   tagline: string;
@@ -172,10 +107,7 @@ export type StageCopy = {
   duration: string;
   bullets: string[];
   deliverables: string[];
-  mediaAlt: string;
 };
-
-export type Stage = StageStructure & Omit<StageCopy, "mediaAlt"> & { media: (StageMedia & { alt: string }) | null };
 
 export type CaseStudyCopy = {
   back: string;
@@ -234,7 +166,8 @@ export type Dictionary = {
     secondaryCta: string;
     systemsLabel: string;
     systems: string[];
-    map: MindmapCopy;
+    directionsLabel: string;
+    directions: (TitledText & { note: string; section: SectionId })[];
   };
   studio: {
     eyebrow: string;
@@ -257,7 +190,6 @@ export type Dictionary = {
     eyebrow: string;
     title: string;
     lead: string;
-    promptApp: string;
     promptText: string;
     governedLabel: string;
     rows: { kind: string; name: string; status: string }[];
@@ -265,6 +197,13 @@ export type Dictionary = {
     pauseLabel: string;
     playLabel: string;
     stats: { value: string; label: string }[];
+    log: {
+      tags: Record<AgentLogTag, string>;
+      decide: string;
+      check: string;
+      gate: string;
+      totals: Record<"read" | "write" | "check", string>;
+    };
     disclaimer: string;
   };
   services: {
@@ -299,9 +238,8 @@ export type Dictionary = {
     eyebrow: string;
     title: string;
     lead: string;
-    stageLabel: string;
-    statusOverview: string;
-    hint: string;
+    workLabel: string;
+    outputLabel: string;
     items: StageCopy[];
   };
   security: {
@@ -309,7 +247,7 @@ export type Dictionary = {
     title: string;
     lead: string;
     trustLink: string;
-    items: { title: string; note: string; accent: AccentToken }[];
+    items: { title: string; note: string }[];
     diagram: {
       label: string;
       meta: string;
@@ -325,20 +263,10 @@ export type Dictionary = {
       journalNote: string;
       outside: string;
       outsideNote: string;
-      outsideBanned: string;
-      caseTag: string;
       modes: { api: string; local: string };
-      localBadge: string;
       zeroCalls: string;
-      transitNote: string;
-      rbacOk: string;
-      stepContext: string;
-      runLabel: string;
-      logIdle: string;
     };
     cases: { slug: "ai-knowledge-assistant" | "cost-forge"; title: string }[];
-    facts: { key: string; value: string }[];
-    archLink: string;
   };
   cases: {
     eyebrow: string;
@@ -396,13 +324,8 @@ export type Dictionary = {
       next: string;
       page: string;
       of: string;
-      swipeHint: string;
     };
     pages: ReaderBookPage[];
-    base: {
-      title: string;
-      text: string;
-    };
   };
   contact: {
     eyebrow: string;
@@ -421,8 +344,8 @@ export type Dictionary = {
   };
   brandTouch: {
     eyebrow: string;
-    accentWord: string;
-    lines: { text: string; strong: boolean }[];
+    lines: { text: string; answer: string }[];
+    finale: string;
     stickersTitle: string;
     stickers: { label: string; href: string; external: boolean }[];
   };

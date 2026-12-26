@@ -57,7 +57,7 @@ async function buildKnowledge(locale: Locale): Promise<string> {
       link("services"),
       services.lead,
       list([services.featured, ...services.items].map((item) => `${titled(item)} (${item.tags.join(", ")})`)),
-      list(Object.values(hero.map.nodes).map((node) => `${node.title}: ${node.description} ${node.bullets.join("; ")}`)),
+      list(hero.directions.map(titled)),
     ),
     section(integrations.title, link("integrations"), integrations.lead, [...integrations.stacks, ...integrations.brands].join(", ")),
     section(work.title, link("process"), work.lead, list(work.steps.map((step) => `${titled(step)} ${work.outputLabel}: ${step.output}`))),
@@ -85,7 +85,6 @@ async function buildKnowledge(locale: Locale): Promise<string> {
       link("security"),
       security.lead,
       list(security.items.map((item) => `${item.title}: ${item.note}`)),
-      list(security.facts.map((fact) => `${fact.key}: ${fact.value}`)),
     ),
     section(
       pricing.title,

@@ -2,7 +2,7 @@ import type { Dictionary } from "@/content/types";
 import { PointerGlow } from "@/components/motion/PointerGlow";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { HeroMap } from "@/components/visuals/HeroMap";
+import { HeroDirections } from "@/components/visuals/HeroDirections";
 
 type HeroSectionProps = {
   hero: Dictionary["hero"];
@@ -28,7 +28,7 @@ export function HeroSection({ hero }: HeroSectionProps) {
         <h1 id="hero-title" className="hero-fade text-center text-display font-semibold" style={{ "--delay": "0ms" }}>
           {hero.title.map((line, index) => (
             <span key={line} className="hero-line" style={{ "--i": index }}>
-              <span className={index === 1 ? "text-primary" : undefined}>
+              <span className={index === 1 ? "text-iridescent" : undefined}>
                 {index === 2 ? <HighlightLast text={line} /> : line}
               </span>
             </span>
@@ -46,9 +46,7 @@ export function HeroSection({ hero }: HeroSectionProps) {
             </div>
           </div>
           <div className="hero-fade xl:col-span-7" style={{ "--delay": "680ms" }}>
-            <div className="md:ml-auto md:max-w-[46rem] xl:max-w-none">
-              <HeroMap map={hero.map} />
-            </div>
+            <HeroDirections label={hero.directionsLabel} directions={hero.directions} />
           </div>
         </div>
 
@@ -80,7 +78,7 @@ function HighlightLast({ text }: { text: string }) {
       <span className="relative isolate inline-block">
         <span
           aria-hidden
-          className="absolute inset-x-[-0.04em] bottom-[0.1em] -z-10 h-[0.26em] rounded-sm bg-lime/80"
+          className="absolute inset-x-[-0.04em] bottom-[0.1em] -z-10 h-[0.26em] rounded-sm bg-[linear-gradient(90deg,#ddd3ff,#efd9f5)]"
         />
         {tail}
       </span>

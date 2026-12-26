@@ -5,6 +5,7 @@ import { casePath } from "@/content/cases";
 import type { CaseFrontmatter } from "@/content/cases/types";
 import type { CaseStudyCopy } from "@/content/types";
 import type { Locale } from "@/lib/i18n";
+import { cn } from "@/lib/cn";
 import { reveal } from "@/lib/motion";
 import { Button } from "@/components/ui/Button";
 
@@ -13,23 +14,23 @@ type FeaturedCaseProps = {
   item: CaseFrontmatter;
   copy: CaseStudyCopy;
   newTabLabel: string;
+  surface: string;
 };
 
-export function FeaturedCase({ locale, item, copy, newTabLabel }: FeaturedCaseProps) {
+export function FeaturedCase({ locale, item, copy, newTabLabel, surface }: FeaturedCaseProps) {
   const href = casePath(locale, item.slug);
   return (
     <article
       aria-labelledby={`featured-${item.slug}`}
-      className="relative mt-14 overflow-hidden rounded-[2rem] bg-night text-white lg:mt-20"
+      className={cn("relative mt-14 overflow-hidden rounded-[2rem] lg:mt-20", surface)}
       {...reveal()}
     >
-      <div aria-hidden className="pointer-events-none absolute -top-40 -left-40 size-[36rem] rounded-full bg-primary/30 blur-[120px]" />
       <div className="relative grid lg:grid-cols-12">
         <div className="flex flex-col p-7 sm:p-10 lg:col-span-5 lg:p-14">
-          <div className="flex flex-wrap items-center gap-3 font-mono text-[0.75rem] uppercase tracking-[0.12em] text-white/60">
+          <div className="flex flex-wrap items-center gap-3 font-mono text-[0.75rem] uppercase tracking-[0.12em] text-ink-secondary">
             <span>[ {copy.featured.eyebrow} ]</span>
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.06] px-3 py-1 font-sans text-[0.75rem] font-semibold normal-case tracking-normal text-white">
-              <span aria-hidden className="size-1.5 rounded-full bg-mint" />
+            <span className="inline-flex items-center gap-2 rounded-full bg-white/70 px-3 py-1 font-sans text-[0.75rem] font-semibold normal-case tracking-normal text-ink">
+              <span aria-hidden className="size-1.5 rounded-full bg-violet" />
               {item.status === "concept" ? copy.conceptBadge : copy.clientBadge}
             </span>
           </div>
@@ -38,20 +39,20 @@ export function FeaturedCase({ locale, item, copy, newTabLabel }: FeaturedCasePr
               {item.title}
             </Link>
           </h3>
-          <p className="mt-5 text-lead text-white/70">{item.excerpt}</p>
+          <p className="mt-5 text-lead text-ink-secondary">{item.excerpt}</p>
           <ul className="mt-6 flex flex-wrap gap-2">
             {item.tags.map((tag) => (
-              <li key={tag} className="rounded-full border border-white/15 px-3 py-1 font-mono text-[0.75rem] text-white/70">
+              <li key={tag} className="rounded-full border border-violet/25 px-3 py-1 font-mono text-[0.75rem] text-ink-secondary">
                 {tag}
               </li>
             ))}
           </ul>
           <div className="relative z-10 mt-10 flex flex-wrap gap-3 lg:mt-auto lg:pt-10">
-            <Button href={href} variant="inverse">
+            <Button href={href}>
               {copy.featured.cta}
             </Button>
             {item.demoUrl ? (
-              <Button href={item.demoUrl} external newTabLabel={newTabLabel} variant="outline-dark">
+              <Button href={item.demoUrl} external newTabLabel={newTabLabel} variant="secondary">
                 {copy.openDemo}
               </Button>
             ) : null}
@@ -64,9 +65,8 @@ export function FeaturedCase({ locale, item, copy, newTabLabel }: FeaturedCasePr
           data-cursor="button"
           className="group relative block min-h-[18rem] overflow-hidden lg:col-span-7 lg:min-h-[34rem]"
         >
-          <div aria-hidden className="absolute inset-0 bg-[radial-gradient(70%_80%_at_80%_20%,rgb(49_94_251/0.35),transparent_70%)]" />
           <div data-parallax="0.06" className="depth-layer absolute top-10 left-8 w-[135%] sm:top-14 sm:left-12 lg:top-16 lg:left-14">
-            <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-white/15 shadow-[0_40px_100px_-30px_rgb(0_0_0/0.6)] transition-transform duration-[1.4s] ease-[var(--ease-expo)] group-hover:-translate-y-2">
+            <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-white shadow-[0_40px_80px_-36px_rgb(74_56_120/0.5)] transition-transform duration-[1.4s] ease-[var(--ease-expo)] group-hover:-translate-y-2">
               <Image
                 src={(item.hero ?? item.cover).src}
                 alt=""

@@ -64,7 +64,7 @@ export function LanguageSwitcher({
               onClick={(event) => handleClick(event, locale)}
               className={cn(
                 "inline-flex size-9 items-center justify-center rounded-full transition-colors duration-300",
-                isCurrent ? "bg-ink text-white" : "text-ink-secondary hover:bg-surface-muted hover:text-ink",
+                isCurrent ? "pearl-fill" : "text-ink-secondary hover:bg-surface-muted hover:text-ink",
               )}
             >
               <span aria-hidden>{localeMeta[locale].short}</span>

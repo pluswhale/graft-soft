@@ -4,40 +4,36 @@ import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { AgentStream } from "./AgentStream";
 
-/**
- * «Агент за работой» — тёмная секция-сплит: слева текст и вертикальная
- * статистика, справа живой «терминал запуска агента».
- */
 export function AgentAtWorkSection({ agentAtWork }: { agentAtWork: Dictionary["agentAtWork"] }) {
   return (
-    <section id="agent" aria-labelledby="agent-at-work-title" className="agent-v4 relative overflow-hidden bg-night py-20 text-white lg:py-28">
-      <div className="pointer-glow pointer-glow--night" aria-hidden />
+    <section id="agent" aria-labelledby="agent-at-work-title" className="section-space relative isolate overflow-hidden">
+      <div aria-hidden className="team-aurora" />
       <Container>
-        <div className="relative grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-12 lg:gap-10">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-5" {...reveal()}>
-            <Eyebrow tone="dark">{agentAtWork.eyebrow}</Eyebrow>
-            <h2 id="agent-at-work-title" className="mt-6 text-heading font-semibold text-white">
+            <Eyebrow>{agentAtWork.eyebrow}</Eyebrow>
+            <h2 id="agent-at-work-title" className="mt-6 text-heading font-semibold">
               {agentAtWork.title}
             </h2>
-            <p className="mt-5 max-w-md text-lead text-white/70">{agentAtWork.lead}</p>
-
-            <dl className="mt-10 grid">
-              {agentAtWork.stats.map((stat) => (
-                <div key={stat.label} className="agent-stat border-t border-white/10 py-4">
-                  <dt className="text-[clamp(1.5rem,1.1rem+1.6vw,2.25rem)] font-bold leading-none tracking-[-0.03em] text-mint">
-                    {stat.value}
-                  </dt>
-                  <dd className="mt-1.5 text-[0.875rem] text-white/60">{stat.label}</dd>
-                </div>
-              ))}
-            </dl>
+            <p className="mt-5 max-w-md text-lead text-ink-secondary">{agentAtWork.lead}</p>
           </div>
 
           <div className="lg:col-span-7" {...reveal(140)}>
             <AgentStream agentAtWork={agentAtWork} />
-            <p className="mt-4 text-[0.75rem] text-white/40">{agentAtWork.disclaimer}</p>
+            <p className="mt-4 text-[0.8125rem] text-ink-secondary">{agentAtWork.disclaimer}</p>
           </div>
         </div>
+
+        <dl className="mt-14 grid gap-x-10 sm:grid-cols-3 lg:mt-20">
+          {agentAtWork.stats.map((stat, index) => (
+            <div key={stat.label} className="border-t border-border-strong py-5" {...reveal(index * 80)}>
+              <dt className="w-fit text-[clamp(2rem,1.4rem+1.8vw,3rem)] font-semibold leading-none tracking-[-0.045em]">
+                <span className="text-iridescent pr-1">{stat.value}</span>
+              </dt>
+              <dd className="mt-2.5 text-[0.9375rem] text-ink-secondary">{stat.label}</dd>
+            </div>
+          ))}
+        </dl>
       </Container>
     </section>
   );

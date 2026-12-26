@@ -30,7 +30,7 @@ export type MarkerTune = {
 
 export const DEFAULT_MARKER_TUNE: MarkerTune = {
   enabled: true,
-  color: "#e8323c",
+  color: "#b79cf0",
   thickness: 3,
   opacity: 0.9,
   offsetY: 0.06,
@@ -49,7 +49,7 @@ export const DEFAULT_MARKER_TUNE: MarkerTune = {
 export const BAKED_MARKER_TUNES: Record<string, Partial<MarkerTune>> = {
   studio: {
     enabled: true,
-    color: "#315efb",
+    color: "#b79cf0",
     thickness: 3,
     opacity: 0.7,
     offsetY: 0.02,
@@ -61,7 +61,7 @@ export const BAKED_MARKER_TUNES: Record<string, Partial<MarkerTune>> = {
   },
   services: {
     enabled: true,
-    color: "#315efb",
+    color: "#b79cf0",
     thickness: 4.5,
     opacity: 0.7,
     offsetY: 0,
@@ -73,7 +73,7 @@ export const BAKED_MARKER_TUNES: Record<string, Partial<MarkerTune>> = {
   },
   process: {
     enabled: true,
-    color: "#315efb",
+    color: "#b79cf0",
     thickness: 2.5,
     opacity: 1,
     offsetY: -0.05,
@@ -85,7 +85,7 @@ export const BAKED_MARKER_TUNES: Record<string, Partial<MarkerTune>> = {
   },
   stages: {
     enabled: true,
-    color: "#315efb",
+    color: "#b79cf0",
     thickness: 3.5,
     opacity: 0.9,
     offsetY: -0.02,
@@ -97,7 +97,7 @@ export const BAKED_MARKER_TUNES: Record<string, Partial<MarkerTune>> = {
   },
   cases: {
     enabled: true,
-    color: "#315efb",
+    color: "#b79cf0",
     thickness: 4.5,
     opacity: 0.75,
     offsetY: -0.12,
@@ -109,7 +109,7 @@ export const BAKED_MARKER_TUNES: Record<string, Partial<MarkerTune>> = {
   },
   pricing: {
     enabled: true,
-    color: "#315efb",
+    color: "#b79cf0",
     thickness: 3,
     opacity: 0.55,
     offsetY: -0.03,
@@ -121,7 +121,7 @@ export const BAKED_MARKER_TUNES: Record<string, Partial<MarkerTune>> = {
   },
   team: {
     enabled: true,
-    color: "#315efb",
+    color: "#b79cf0",
     thickness: 3,
     opacity: 0.55,
     offsetY: -0.03,
@@ -133,7 +133,7 @@ export const BAKED_MARKER_TUNES: Record<string, Partial<MarkerTune>> = {
   },
   contact: {
     enabled: true,
-    color: "#315efb",
+    color: "#b79cf0",
     thickness: 6,
     opacity: 0.9,
     offsetY: -0.03,
@@ -145,7 +145,7 @@ export const BAKED_MARKER_TUNES: Record<string, Partial<MarkerTune>> = {
   },
   faq: {
     enabled: true,
-    color: "#315efb",
+    color: "#b79cf0",
     thickness: 3,
     opacity: 0.75,
     offsetY: 0.02,

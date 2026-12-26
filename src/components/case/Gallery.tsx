@@ -28,7 +28,7 @@ export function Gallery({ images, openLabel, closeLabel }: { images: CaseImage[]
                 type="button"
                 onClick={() => setOpen(i)}
                 data-cursor="button"
-                className="group relative block aspect-[16/10] w-full overflow-hidden rounded-2xl border border-white/10 bg-white"
+                className="group relative block aspect-[16/10] w-full overflow-hidden rounded-2xl border border-border bg-white"
               >
                 <Image
                   src={img.src}
@@ -40,8 +40,8 @@ export function Gallery({ images, openLabel, closeLabel }: { images: CaseImage[]
                 <span className="sr-only">{openLabel}</span>
               </button>
               {img.caption ? (
-                <figcaption className="mt-4 flex gap-3 text-[0.9375rem] leading-snug text-white/70">
-                  <span className="font-mono text-[0.75rem] text-mint">{String(i + 1).padStart(2, "0")}</span>
+                <figcaption className="mt-4 flex gap-3 text-[0.9375rem] leading-snug text-ink-secondary">
+                  <span className="font-mono text-[0.75rem] text-primary">{String(i + 1).padStart(2, "0")}</span>
                   {img.caption}
                 </figcaption>
               ) : null}

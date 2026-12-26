@@ -33,7 +33,7 @@ export function FaqSection({ faq }: { faq: Dictionary["faq"] }) {
               <span aria-hidden className="faq-label select-none font-mono font-semibold uppercase leading-[1.05] tracking-[-0.02em]">
                 <MarkerLine id="faq" />
                 {/* The gradient lives on the inner span so the marker line stays behind the glyphs. */}
-                <span className="relative z-[1] bg-[linear-gradient(100deg,var(--color-primary)_0%,var(--color-mint)_100%)] bg-clip-text text-transparent">
+                <span className="relative z-[1] text-iridescent">
                   {faq.eyebrow}
                 </span>
               </span>
