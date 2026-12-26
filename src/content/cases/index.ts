@@ -11,6 +11,9 @@ const sources: Record<string, Record<Locale, () => Promise<CaseModule>>> = {
     en: () => import("./ai-knowledge-assistant.en.mdx"),
     ru: () => import("./ai-knowledge-assistant.ru.mdx"),
   },
+  "ai-floor-planner": {
+    en: () => import("./ai-floor-planner.en.mdx"),
+    ru: () => import("./ai-floor-planner.ru.mdx"),
   "cost-forge": {
     en: () => import("./cost-forge.en.mdx"),
     ru: () => import("./cost-forge.ru.mdx"),

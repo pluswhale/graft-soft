@@ -1,0 +1,167 @@
+---
+title: "AI Floor Planner"
+slug: "ai-floor-planner"
+locale: "en"
+excerpt: "Edit an apartment plan by text. The model never draws: it calls typed operations, code computes the geometry and a validator checks every change."
+status: "concept"
+category: "AI Automation"
+industry: "PropTech / Design tools"
+year: 2026
+
+cover:
+  src: "/images/cases/ai-floor-planner/cover.webp"
+  alt: "AI Floor Planner: a furnished floor plan next to the copilot chat with applied steps"
+
+hero:
+  src: "/images/cases/ai-floor-planner/furnished.webp"
+  alt: "A floor plan with a furnished kitchen-living room and the chat with six applied placement steps"
+
+demoUrl: "https://planner.graftsoft.com"
+video:
+  src: "/videos/cases/ai-floor-planner/demo.mp4"
+  poster: "/images/cases/ai-floor-planner/video-poster.webp"
+  duration: "1:26"
+
+gallery:
+  - src: "/images/cases/ai-floor-planner/chat-steps.webp"
+    alt: "The kitchen and the living room merged into one room after a single merge_rooms call, with the area table in the chat"
+    caption: "One request, one typed operation, areas recalculated"
+  - src: "/images/cases/ai-floor-planner/before-after.webp"
+    alt: "Before and after view: the old wall position dashed in orange, the bedroom +4.8 m² and the hallway −4.9 m²"
+    caption: "Before / after shows the old walls and the area change of every room"
+  - src: "/images/cases/ai-floor-planner/refusal.webp"
+    alt: "The validator rejects removing the load-bearing wall between the bathroom and the hallway; the copilot offers to widen the door instead"
+    caption: "A load-bearing wall cannot go. The copilot explains why and offers an alternative"
+  - src: "/images/cases/ai-floor-planner/furnished.webp"
+    alt: "Kitchen-living room furnished for four: sofa, TV unit, coffee table, two armchairs and a dining table"
+    caption: "Code finds valid spots for every item; the model only picks what to place"
+  - src: "/images/cases/ai-floor-planner/view-3d.webp"
+    alt: "3D view of the same plan with walls, windows and furniture"
+    caption: "The 3D view is built from the same model and animates with it"
+  - src: "/images/cases/ai-floor-planner/trace.webp"
+    alt: "Trace panel with LLM calls, tool calls, validator decisions, tokens and cost"
+    caption: "Every request has a trace: model calls, tool calls, validator decisions, cost"
+  - src: "/images/cases/ai-floor-planner/manual-drag.webp"
+    alt: "A partition wall dragged by hand with a +/− centimeter label"
+    caption: "Manual edits go through the same validator"
+  - src: "/images/cases/ai-floor-planner/evals.webp"
+    alt: "Evals page: 15 of 15 commands, 15 of 15 valid plans, 6 of 6 correct refusals"
+    caption: "Quality is measured on a golden set of commands"
+
+architecture:
+  src: "/images/cases/ai-floor-planner/architecture.webp"
+  alt: "Architecture: the typed plan model, the agent loop with operations, geometry and the validator, and the evals pipeline"
+
+metrics:
+  - value: "15/15"
+    label: "Golden-set commands passed"
+  - value: "6/6"
+    label: "Invalid requests correctly refused"
+  - value: "1.5"
+    label: "Tool calls per request"
+  - value: "2.3 s"
+    label: "Average time per request"
+metricsNote: "Measured on one run of a 15-command golden set written for the sample apartment (glm-5.2, judge deepseek-v4-flash, December 2026). The first run on the same set passed 12/15; the fixes are described below. It shows that the pipeline works end to end, not how it would perform on real users' requests."
+
+services: [AI Automation, LLM Integration, Custom Software]
+technologies: [TypeScript, Next.js, React Three Fiber, SVG, Tailwind CSS, shadcn/ui, IndexedDB (Dexie), Adaption Labs API, Vercel]
+tags: [AI, Tool Calling, Validation, 3D, Evals]
+
+featured: true
+order: 2
+
+seo:
+  title: "AI Floor Planner: a text-to-plan copilot with validation | Graftsoft"
+  description: "Concept case: an AI copilot that edits floor plans through typed operations, with a rule validator, animated 2D and 3D views, evals and a trace of every request. Live demo included."
+  ogImage: "/images/cases/ai-floor-planner/og.png"
+---
+
+<Chapter id="problem" index="A" layout="statement" label="Problem" title="Visual products need an AI copilot that cannot break the model">
+
+Planning tools, configurators and CAD-like editors all have the same wish: let the user say what they want in plain words. "Merge the kitchen with the living room." "Make the bedroom a meter wider." "Furnish this room for a family of four."
+
+If a language model draws the result itself, it makes up coordinates. Walls end up in the wrong place, rooms overlap, and a load-bearing wall quietly disappears. Nobody can trust a plan like that, so the feature stays a toy.
+
+</Chapter>
+
+<Chapter id="solution" index="B" layout="wide" label="Solution" title="The model calls operations. Code draws and checks">
+
+<Features>
+
+<Feature title="Edits by text" image="/images/cases/ai-floor-planner/chat-steps.webp" alt="Kitchen and living room merged after one tool call">
+The copilot turns a request into typed operations: move a wall, merge or split rooms, add a door, place furniture. The plan animates to the new state.
+</Feature>
+
+<Feature title="Refuses with a reason" image="/images/cases/ai-floor-planner/refusal.webp" alt="The validator rejects removing a load-bearing wall">
+A validator checks every change: load-bearing walls, minimum room sizes, doors, access to every room, furniture clearance. When a request breaks a rule, the copilot says why and offers an alternative.
+</Feature>
+
+<Feature title="Shows the difference" image="/images/cases/ai-floor-planner/before-after.webp" alt="Before and after with area changes per room">
+Before / after highlights the old walls and the area change of every room. Undo and redo keep the full history.
+</Feature>
+
+<Feature title="2D and 3D from one model" image="/images/cases/ai-floor-planner/view-3d.webp" alt="3D view of the furnished plan">
+The 2D plan and the 3D view render the same data. Walls slide, furniture settles, and you can orbit the 3D model or edit by hand.
+</Feature>
+
+<Feature title="Shows its work" image="/images/cases/ai-floor-planner/trace.webp" alt="Trace panel with tool calls and validator decisions">
+A trace panel shows every model call, every tool call with its arguments, the validator's decision, the time and the cost.
+</Feature>
+
+</Features>
+
+<Callout tone="concept">
+This is a concept we built to show how we work. There is no client behind it: the apartment in the demo is fictional. Everything in the demo is real and running.
+</Callout>
+
+</Chapter>
+
+<Chapter id="how-it-works" index="C" label="How it works" title="Four decisions that make the copilot safe to use">
+
+<Diagram src="/images/cases/ai-floor-planner/architecture.webp" alt="Architecture: the typed plan model, the agent loop with operations, geometry and the validator, and the evals pipeline" />
+
+<Decision n="0.1" title="A typed model, not pixels">
+The plan is data: rooms as polygons on a 10 cm grid, walls as edges shared by the rooms on both sides, load-bearing lines, doors and windows on walls, furniture from a catalog. The model only sees a short text summary with ids, so it can say "move w-bedroom-hallway 100 cm into the hallway", but it never writes a coordinate.
+</Decision>
+
+<Decision n="0.2" title="Operations compute the geometry">
+Each tool is a small, exact operation in code. Moving a wall moves a strip of grid cells from one room to the other, and the room outlines are traced back from the cells, so rooms cannot overlap or leave gaps. Doors move with their wall. Furniture placement is a search over valid spots: the TV faces the sofa, the coffee table goes in front of it, the dining table near the kitchen.
+</Decision>
+
+<Decision n="0.3" title="One validator, and the turn ends on a rejection">
+The agent and manual drags use the same validator. Early runs showed a real problem: after a rejection, the model sometimes applied its own "smaller" version of the request or deleted a wardrobe to make room. Now a rejection ends the turn. The model must explain the reason and propose an alternative, and the code computes that alternative: for example, the largest distance a wall can move without breaking a rule.
+</Decision>
+
+<Decision n="0.4" title="Quality is measured, not guessed">
+A golden set of 15 commands runs through the same agent loop: 9 that should change the plan and 6 that should be refused. Each one is checked with deterministic assertions on the resulting plan, such as "the bedroom is 460 cm wide ± 10", "no load-bearing wall changed" or "the validator rejected it as load-bearing". A second model judges only the refusals: does the answer explain the reason and offer a real alternative.
+</Decision>
+
+<Metrics />
+
+</Chapter>
+
+<Chapter id="demo" index="D" layout="wide" tone="dark" label="Demo" title="See it in 90 seconds, or try it yourself">
+
+<Video />
+
+<Gallery />
+
+</Chapter>
+
+<Chapter id="stack" index="E" label="Stack" title="What it is built with">
+
+<TechStack />
+
+- **Front end:** Next.js, TypeScript, Tailwind CSS, shadcn/ui. The 2D plan is SVG with pan, zoom and tweened transitions; the 3D view is React Three Fiber with soft shadows.
+- **Plan engine:** a typed model, exact operations on a 10 cm grid and a rule validator, all in TypeScript, running in the browser.
+- **LLM:** Adaption Labs API: glm-5.2 with function calling for the copilot, deepseek-v4-flash as the judge.
+- **Server:** one thin layer that keeps the API key, owns the prompt and the tool schemas, queues requests and retries on rate limits, so visitors never see an error.
+
+</Chapter>
+
+<CaseCta
+  title="Want a copilot in your product?"
+  text="We start with one workflow in your editor or configurator: the operations, the rules and a golden set. You see the quality numbers before you decide anything."
+  primary="Book a call"
+  secondary="Open live demo"
+/>
