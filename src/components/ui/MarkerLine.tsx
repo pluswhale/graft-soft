@@ -7,8 +7,18 @@ import {
   type MarkerTune,
 } from "@/lib/markerTune";
 
+const SILVER: [string, string][] = [
+  ["0", "#8b91a2"],
+  ["0.16", "#e9ecf2"],
+  ["0.32", "#9aa1b2"],
+  ["0.48", "#fdfdff"],
+  ["0.64", "#a9a4c0"],
+  ["0.8", "#eef1f6"],
+  ["1", "#8b91a2"],
+];
+
 /**
- * Red hand-drawn marker stroke behind an angled overlay label (step 11).
+ * Silver hand-drawn marker stroke behind an angled overlay label (step 11).
  *
  * It sits on the background layer (z-index below the text) and rides up onto
  * the bottom of the letters. The wave shape is unique per label id; parameters
@@ -20,6 +30,15 @@ export function MarkerLine({ id }: { id: string }) {
   const shape = useMemo(() => buildMarkerPath(JSON.parse(tuneKey) as MarkerTune), [tuneKey]);
 
   if (!tune.enabled) return null;
+
+  const metal = `marker-metal-${id}`;
+  const thickness = Math.max(tune.thickness, 3.5);
+  const stroke = {
+    fill: "none",
+    strokeLinecap: "round",
+    strokeLinejoin: "round",
+    vectorEffect: "non-scaling-stroke",
+  } as const;
 
   return (
     <svg
@@ -35,27 +54,15 @@ export function MarkerLine({ id }: { id: string }) {
         rotate: `${shape.rotate}deg`,
       }}
     >
-      <path
-        d={shape.d}
-        fill="none"
-        stroke={tune.color}
-        strokeWidth={tune.thickness}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        opacity={tune.opacity}
-        vectorEffect="non-scaling-stroke"
-      />
-      {/* Secondary re-trace — imitates the marker passing over the line again. */}
-      <path
-        d={shape.d2}
-        fill="none"
-        stroke={tune.color}
-        strokeWidth={tune.thickness * 0.65}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        opacity={tune.opacity * 0.35}
-        vectorEffect="non-scaling-stroke"
-      />
+      <defs>
+        <linearGradient id={metal} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="200" y2="0">
+          {SILVER.map(([offset, color]) => (
+            <stop key={offset} offset={offset} stopColor={color} />
+          ))}
+        </linearGradient>
+      </defs>
+      <path d={shape.d} {...stroke} stroke="#6f7589" strokeWidth={thickness + 1.25} opacity={0.55} transform="translate(0 1.6)" />
+      <path d={shape.d} {...stroke} stroke={`url(#${metal})`} strokeWidth={thickness} />
     </svg>
   );
 }

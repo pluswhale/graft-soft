@@ -14,7 +14,7 @@ type SecuritySectionProps = {
 };
 
 const textLink =
-  "inline-flex min-h-11 items-center gap-1.5 font-semibold underline decoration-violet/40 underline-offset-[6px] transition-colors hover:decoration-violet";
+  "silver-chip inline-flex min-h-11 items-center gap-1.5 rounded-full px-5 font-semibold transition-colors hover:text-primary";
 
 export function SecuritySection({ security, locale }: SecuritySectionProps) {
   return (
@@ -28,14 +28,14 @@ export function SecuritySection({ security, locale }: SecuritySectionProps) {
 
         <ul className="mt-14 grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4">
           {security.items.map((item, index) => (
-            <li key={item.title} className="border-t border-border-strong pt-5" {...reveal(index * 80)}>
+            <li key={item.title} {...reveal(index * 80)}>
               <h3 className="text-[1.125rem] font-semibold tracking-[-0.025em]">{item.title}</h3>
               <p className="mt-2.5 text-[0.9375rem] leading-relaxed text-ink-secondary">{item.note}</p>
             </li>
           ))}
         </ul>
 
-        <div className="mt-10 flex flex-wrap gap-x-8 gap-y-1 text-[0.9375rem]">
+        <div className="mt-10 flex flex-wrap gap-3 text-[0.9375rem]">
           <a href="#contact" className={textLink}>
             {security.trustLink}
           </a>

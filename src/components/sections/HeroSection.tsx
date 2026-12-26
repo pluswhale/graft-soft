@@ -78,7 +78,7 @@ function HighlightLast({ text }: { text: string }) {
       <span className="relative isolate inline-block">
         <span
           aria-hidden
-          className="absolute inset-x-[-0.04em] bottom-[0.1em] -z-10 h-[0.26em] rounded-sm bg-[linear-gradient(90deg,#ddd3ff,#efd9f5)]"
+          className="metal-underline absolute inset-x-[-0.02em] bottom-[-0.03em] -z-10 h-[0.1em] rounded-full"
         />
         {tail}
       </span>

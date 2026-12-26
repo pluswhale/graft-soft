@@ -68,8 +68,8 @@ export function AgentStream({ agentAtWork }: AgentStreamProps) {
     script.slice(0, shown % script.length).filter((entry) => entry.tag === tag).length;
 
   return (
-    <div ref={rootRef} className="surface-glass relative overflow-hidden rounded-[32px_32px_12px_32px]">
-      <header className="flex items-center justify-between gap-3 py-3 pl-6 pr-3">
+    <div ref={rootRef} className="surface-silver relative rounded-[32px_32px_12px_32px] p-2.5">
+      <header className="flex items-center justify-between gap-3 pb-2.5 pl-4 pr-1 pt-0.5">
         <p className="flex items-center gap-3 text-[1rem] font-semibold tracking-[-0.02em]">
           <span aria-hidden className="agent-live-dot" />
           {agentAtWork.streamTitle}
@@ -83,25 +83,26 @@ export function AgentStream({ agentAtWork }: AgentStreamProps) {
           {paused ? <Play aria-hidden className="size-4" /> : <Pause aria-hidden className="size-4" />}
         </button>
       </header>
-      <div aria-hidden className="assistant-line h-px" />
-
-      <ol className="flex h-[22.5rem] flex-col justify-end overflow-hidden px-6 py-3">
-        {steps.map((step) => {
+      <ol className="console-screen flex h-[23.6rem] flex-col justify-end overflow-hidden rounded-[22px] px-4 py-4 font-mono sm:px-6">
+        {steps.map((step, index) => {
           const entry = script[step % script.length];
           return (
             <li
               key={step}
-              className="agent-line grid h-[2.4rem] shrink-0 grid-cols-[3rem_5.5rem_minmax(0,1fr)] items-center border-b border-border text-[0.9375rem] last:border-0 max-sm:grid-cols-[5rem_minmax(0,1fr)]"
+              className="agent-line grid h-[2.4rem] shrink-0 grid-cols-[3.5rem_6.5rem_minmax(0,1fr)] items-center text-[0.875rem] max-sm:grid-cols-[5.5rem_minmax(0,1fr)]"
             >
-              <span className="font-mono text-[0.75rem] tabular-nums text-ink-muted max-sm:hidden">{clock(step)}</span>
+              <span className="text-[0.75rem] tabular-nums text-ink-secondary max-sm:hidden">{clock(step)}</span>
               <span className={cn("font-semibold", tagTone[entry.tag])}>{log.tags[entry.tag]}</span>
-              <span className="truncate">{entry.text}</span>
+              <span className="flex min-w-0 items-center gap-2">
+                <span className="truncate">{entry.text}</span>
+                {index === steps.length - 1 ? <span aria-hidden className="console-caret shrink-0" /> : null}
+              </span>
             </li>
           );
         })}
       </ol>
 
-      <footer className="flex flex-wrap gap-x-6 gap-y-1 border-t border-border px-6 py-4 text-[0.875rem] text-ink-secondary">
+      <footer className="flex flex-wrap gap-x-6 gap-y-1 px-4 pb-1.5 pt-3.5 text-[0.875rem] text-ink-secondary">
         {(["read", "check", "write"] as const).map((tag) => (
           <span key={tag}>
             {log.totals[tag]} <span className="font-semibold tabular-nums text-ink">{total(tag)}</span>
