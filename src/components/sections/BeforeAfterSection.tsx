@@ -59,7 +59,7 @@ export function BeforeAfterSection({ beforeAfter }: { beforeAfter: Dictionary["b
   const reader = beforeAfter.reader;
 
   return (
-    <section id="beforeafter" aria-labelledby="before-after-title" className="section-space bg-night text-white">
+    <section id="beforeafter" aria-labelledby="before-after-title" className="section-space overflow-x-clip bg-night text-white">
       <Container>
         <div className="mx-auto max-w-3xl text-center" {...reveal()}>
           <p className="font-mono text-[0.75rem] uppercase tracking-[0.12em] text-mint">
