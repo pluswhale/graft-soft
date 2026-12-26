@@ -70,7 +70,8 @@ export function FeaturedCase({ locale, item, copy, newTabLabel, surface }: Featu
                 src={(item.hero ?? item.cover).src}
                 alt=""
                 fill
-                sizes="(min-width: 1024px) 70vw, 130vw"
+                quality={90}
+                sizes="(min-width: 1024px) 74vw, 135vw"
                 className="object-cover object-left-top"
               />
             </div>
