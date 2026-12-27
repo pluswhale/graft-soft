@@ -40,8 +40,11 @@ export function Chapter({ id, index, label, title, layout = "split", tone = "lig
   if (layout === "statement") {
     return (
       <section id={id} data-chapter={index} data-label={label} aria-labelledby={`${id}-title`} className="relative surface-dusk">
-        <div data-scene="pin" className="relative h-[220vh]">
-          <div className="sticky top-0 flex h-svh flex-col justify-center overflow-hidden">
+        {/* На мобильных пин выключен: липкий экран h-svh оставлял ~2 экрана пустого
+            градиента в узком viewport. Задача «pin» ниже вьюпорта MotionRuntime
+            считает scroll-сценой «pass», поэтому word-reveal продолжает работать. */}
+        <div data-scene="pin" className="relative py-[clamp(5rem,3rem+7vw,10rem)] lg:h-[220vh] lg:py-0">
+          <div className="relative flex flex-col justify-center overflow-hidden lg:sticky lg:top-0 lg:h-svh">
             <Container className="relative">
               <ChapterLabel index={index} label={label} />
               <h2

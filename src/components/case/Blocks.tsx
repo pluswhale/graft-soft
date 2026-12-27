@@ -28,7 +28,7 @@ export function Diagram({ src, alt }: { src: string; alt: string }) {
     <figure data-scene="pass" className="!mt-2 mb-6">
       <a href={src} target="_blank" rel="noopener noreferrer" className="block" data-cursor="button">
         <div className="scene-zoom relative aspect-[20/11] overflow-hidden rounded-2xl border border-border bg-surface shadow-float">
-          <Image src={src} alt={alt} fill sizes="(min-width: 1024px) 60vw, 100vw" className="object-contain" />
+          <Image src={src} alt={alt} fill quality={90} sizes="(min-width: 1024px) 68vw, 100vw" className="object-contain" />
         </div>
       </a>
     </figure>

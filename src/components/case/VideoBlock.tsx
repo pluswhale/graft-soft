@@ -41,7 +41,7 @@ export function VideoBlock({ src, poster, duration, label }: VideoBlockProps) {
             data-cursor="button"
             className="group absolute inset-0 block h-full w-full"
           >
-            <Image src={poster} alt="" fill sizes="(min-width: 1024px) 66vw, 100vw" className="object-cover transition-transform duration-[1.2s] ease-[var(--ease-expo)] group-hover:scale-[1.02]" />
+            <Image src={poster} alt="" fill quality={90} sizes="(min-width: 1504px) 1376px, 96vw" className="object-cover transition-transform duration-[1.2s] ease-[var(--ease-expo)] group-hover:scale-[1.02]" />
             <span className="absolute inset-0 bg-night/10 transition-colors group-hover:bg-night/0" />
             <span className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-3 rounded-full bg-white/90 py-3 pl-3 pr-6 text-ink shadow-float backdrop-blur transition-transform duration-500 ease-[var(--ease-expo)] group-hover:scale-105">
               <span className="flex size-12 items-center justify-center rounded-full pearl-fill">

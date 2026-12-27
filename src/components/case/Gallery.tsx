@@ -34,7 +34,9 @@ export function Gallery({ images, openLabel, closeLabel }: { images: CaseImage[]
                   src={img.src}
                   alt={img.alt}
                   fill
-                  sizes="(min-width: 1024px) 32vw, 85vw"
+                  quality={90}
+                  /* карточка = 40% ленты (лента шире контейнера): 42vw покрывает 1024–1503px, дальше фикс 595px */
+                  sizes="(min-width: 1504px) 595px, (min-width: 1024px) 42vw, (min-width: 640px) 62vw, 85vw"
                   className="object-cover object-left-top transition-transform duration-[1.2s] ease-[var(--ease-expo)] group-hover:scale-[1.03]"
                 />
                 <span className="sr-only">{openLabel}</span>
@@ -58,7 +60,7 @@ export function Gallery({ images, openLabel, closeLabel }: { images: CaseImage[]
       >
         {current ? (
           <figure className="relative">
-            <Image src={current.src} alt={current.alt} width={2400} height={1500} sizes="92vw" className="h-auto max-h-[82vh] w-full rounded-2xl object-contain" />
+            <Image src={current.src} alt={current.alt} width={2400} height={1500} quality={90} sizes="(min-width: 1522px) 1400px, 92vw" className="h-auto max-h-[82vh] w-full rounded-2xl object-contain" />
             {current.caption ? <figcaption className="mt-4 text-center text-[0.9375rem] text-white/80">{current.caption}</figcaption> : null}
             <button
               type="button"

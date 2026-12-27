@@ -86,8 +86,10 @@ export function CaseHero({ locale, fm, copy, newTabLabel }: CaseHeroProps) {
               src={heroImage.src}
               alt={heroImage.alt}
               fill
-              priority
-              sizes="100vw"
+              preload
+              quality={90}
+              /* scale-[1.12] растягивает растр на 12%, поэтому sizes = 112vw, иначе браузер качает кадр «впритык» и мылит */
+              sizes="112vw"
               className="scene-rise scale-[1.12] object-cover object-top [--rise:-60px]"
             />
             <div className="scene-fade-in absolute inset-x-0 bottom-0 bg-gradient-to-t from-canvas via-canvas/85 to-transparent px-6 pb-8 pt-32 sm:px-12 sm:pb-12 lg:pl-28">
