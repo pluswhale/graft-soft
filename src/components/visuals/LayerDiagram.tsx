@@ -22,17 +22,10 @@ export function LayerDiagram({ approach }: { approach: Approach }) {
         <span className="text-right font-mono text-[0.6875rem] text-ink-muted">{approach.teamNote}</span>
       </div>
       <Connector />
-      <div className="relative isolate overflow-hidden rounded-2xl bg-primary px-4 py-4 text-white shadow-[0_18px_40px_-20px_rgb(49_94_251/0.9)]">
-        <span className="layer-sheen absolute inset-y-0 -left-1/3 -z-10 w-1/3 bg-[linear-gradient(90deg,transparent,rgb(255_255_255/0.22),transparent)]" />
-        <div className="flex items-center justify-between gap-4">
-          <span className="text-[0.9375rem] font-semibold">{approach.layer}</span>
-          <span className="flex gap-1">
-            <span className="size-1.5 rounded-full bg-mint" />
-            <span className="size-1.5 rounded-full bg-white/60" />
-            <span className="size-1.5 rounded-full bg-white/30" />
-          </span>
-        </div>
-        <p className="mt-1 font-mono text-[0.6875rem] text-white/70">{approach.layerNote}</p>
+      <div className="relative isolate overflow-hidden rounded-2xl pearl-fill px-4 py-4">
+        <span className="layer-sheen absolute inset-y-0 -left-1/3 -z-10 w-1/3 bg-[linear-gradient(90deg,transparent,rgb(255_255_255/0.7),transparent)]" />
+        <p className="text-[0.9375rem] font-semibold">{approach.layer}</p>
+        <p className="mt-1 font-mono text-[0.6875rem] text-ink-secondary">{approach.layerNote}</p>
       </div>
       <Connector />
       <div className="rounded-2xl border border-border bg-surface-muted p-3">

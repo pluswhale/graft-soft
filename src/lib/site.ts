@@ -4,6 +4,12 @@ export const site = {
   domain: "www.graftsoft.com",
   telegram: "https://t.me/pluswhale",
   telegramHandle: "t.me/pluswhale",
+  socials: [
+    { label: "Telegram", url: "https://t.me/graftsoft", icon: "telegram" },
+    { label: "TikTok", url: "https://www.tiktok.com/@graftsoft", icon: "tiktok" },
+    { label: "X", url: "https://x.com/graftsoft", icon: "x" },
+    { label: "YouTube", url: "https://www.youtube.com/@graftsoft", icon: "youtube" },
+  ],
 } as const;
 
 export function absoluteUrl(path = "/") {

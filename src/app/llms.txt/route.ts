@@ -13,7 +13,7 @@ const statusNote: Record<CaseStatus, string> = {
 
 export async function GET() {
   const cases = await listCases("en");
-  const { meta, services, process, engagement } = getDictionary("en");
+  const { meta, services, process, pricing, team } = getDictionary("en");
 
   const body = `# ${site.name}
 
@@ -37,8 +37,17 @@ ${cases.map((item) => link(item.title, casePath("en", item.slug), `${statusNote[
 
 ${process.steps.map((step, index) => `${index + 1}. ${step.title}: ${step.text}`).join("\n")}
 
-Formats: ${engagement.models.map((model) => `${model.title} (${model.text})`).join(" ")}
-${engagement.note}
+## Team
+
+${team.title} ${team.leadRole.title}: ${team.leadRole.text}
+
+## Pricing
+
+${pricing.call.title}. ${pricing.call.text}
+
+${pricing.steps.map((step, index) => `${index + 1}. ${step.title}: ${step.text} ${step.payment}.`).join("\n")}
+
+${pricing.promise}
 
 ## Contact
 

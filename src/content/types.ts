@@ -1,17 +1,36 @@
+import type { AssistantErrorCode } from "@/lib/assistant-protocol";
+
 export type SectionId =
   | "studio"
+  | "agent"
   | "services"
-  | "audit"
+  | "integrations"
   | "process"
   | "stages"
+  | "team"
+  | "security"
   | "cases"
-  | "engagement"
-  | "contact";
+  | "beforeafter"
+  | "pricing"
+  | "contact"
+  | "faq";
 
 export type NavItem = {
   id: SectionId;
   label: string;
-  hint: string;
+};
+
+export type NavGroupId = "studio" | "services" | "process" | "solutions" | "cooperation";
+
+export type NavGroup = {
+  id: NavGroupId;
+  label: string;
+  links: NavItem[];
+};
+
+export type FaqEntry = {
+  question: string;
+  answer: string;
 };
 
 export type TitledText = {
@@ -25,58 +44,7 @@ export type Service = TitledText & {
 
 export type StatusTone = "ok" | "warn" | "info" | "muted";
 
-export type AccentToken = "primary" | "violet" | "mint" | "amber" | "sky" | "rose";
-
-export type MindmapVariant = "root" | "pillar" | "leaf";
-
-export type MindmapSide = "top" | "right" | "bottom" | "left";
-
-export type MindmapNodeCopy = {
-  title: string;
-  subtitle?: string;
-  description: string;
-  bullets: string[];
-  metric?: string;
-};
-
-export type MindmapNodeBase = {
-  id: string;
-  position: { x: number; y: number };
-  variant: MindmapVariant;
-  accent: AccentToken;
-  icon: string;
-};
-
-export type MindmapNode = MindmapNodeBase & {
-  content: MindmapNodeCopy;
-};
-
-export type MindmapEdge = {
-  id: string;
-  source: string;
-  target: string;
-  sourceHandle: MindmapSide;
-  targetHandle: MindmapSide;
-};
-
-export type MindmapCopy = {
-  label: string;
-  eyebrow: string;
-  hint: string;
-  panel: {
-    hub: string;
-    pillar: string;
-    leaf: string;
-    metric: string;
-    cta: string;
-    close: string;
-  };
-  empty: {
-    title: string;
-    description: string;
-  };
-  nodes: Record<string, MindmapNodeCopy>;
-};
+export type AgentLogTag = "prompt" | "read" | "decide" | "check" | "write" | "gate";
 
 export type ScenarioRow = {
   time: string;
@@ -107,30 +75,29 @@ export type CaseConcept = {
   };
 };
 
-export type EngagementModel = {
-  kicker: string;
+export type PricingStep = TitledText & {
+  items: string[];
+  payment: string;
+  optional?: string;
+};
+
+export type TeamRoleId = "analyst" | "designer" | "developer";
+
+export type ReaderBookItem = {
+  text: string;
+  tone: "minus" | "plus" | "dot";
+};
+
+export type ReaderBookPage = {
+  tag: string;
   title: string;
   text: string;
-  items: string[];
-  fit: string;
+  items: ReaderBookItem[];
+  footnote?: string;
 };
 
 export type ProcessStep = TitledText & {
   output: string;
-};
-
-export type StageMedia = {
-  url?: string;
-  gradientFrom: string;
-  gradientTo: string;
-};
-
-export type StageStructure = {
-  id: string;
-  index: number;
-  accent: AccentToken;
-  icon: string;
-  media: StageMedia | null;
 };
 
 export type StageCopy = {
@@ -140,10 +107,7 @@ export type StageCopy = {
   duration: string;
   bullets: string[];
   deliverables: string[];
-  mediaAlt: string;
 };
-
-export type Stage = StageStructure & Omit<StageCopy, "mediaAlt"> & { media: (StageMedia & { alt: string }) | null };
 
 export type CaseStudyCopy = {
   back: string;
@@ -190,20 +154,20 @@ export type Dictionary = {
     hideDetails: string;
   };
   nav: {
-    descriptor: string;
     items: NavItem[];
+    groups: NavGroup[];
     cta: string;
   };
   caseStudy: CaseStudyCopy;
   hero: {
-    eyebrow: string;
     title: string[];
     lead: string;
     primaryCta: string;
     secondaryCta: string;
     systemsLabel: string;
     systems: string[];
-    map: MindmapCopy;
+    directionsLabel: string;
+    directions: (TitledText & { note: string; section: SectionId })[];
   };
   studio: {
     eyebrow: string;
@@ -222,6 +186,26 @@ export type Dictionary = {
     };
     principles: TitledText[];
   };
+  agentAtWork: {
+    eyebrow: string;
+    title: string;
+    lead: string;
+    promptText: string;
+    governedLabel: string;
+    rows: { kind: string; name: string; status: string }[];
+    streamTitle: string;
+    pauseLabel: string;
+    playLabel: string;
+    stats: { value: string; label: string }[];
+    log: {
+      tags: Record<AgentLogTag, string>;
+      decide: string;
+      check: string;
+      gate: string;
+      totals: Record<"read" | "write" | "check", string>;
+    };
+    disclaimer: string;
+  };
   services: {
     eyebrow: string;
     title: string;
@@ -236,32 +220,12 @@ export type Dictionary = {
     };
     items: Service[];
   };
-  audit: {
+  integrations: {
     eyebrow: string;
     title: string;
     lead: string;
-    examineTitle: string;
-    examine: string[];
-    deliverablesTitle: string;
-    deliverables: TitledText[];
-    sheets: {
-      map: string;
-      mapNodes: string[];
-      priorities: string;
-      impact: string;
-      effort: string;
-      startHere: string;
-      roadmap: string;
-      roadmapRows: string[];
-    };
-    example: {
-      label: string;
-      factors: string[];
-      result: string;
-      note: string;
-    };
-    disclaimer: string;
-    cta: string;
+    stacks: string[];
+    brands: string[];
   };
   process: {
     eyebrow: string;
@@ -274,16 +238,40 @@ export type Dictionary = {
     eyebrow: string;
     title: string;
     lead: string;
-    stageLabel: string;
-    statusOverview: string;
-    hint: string;
+    workLabel: string;
+    outputLabel: string;
     items: StageCopy[];
+  };
+  security: {
+    eyebrow: string;
+    title: string;
+    lead: string;
+    trustLink: string;
+    items: { title: string; note: string }[];
+    diagram: {
+      label: string;
+      meta: string;
+      contour: string;
+      contourCaption: string;
+      systems: string[];
+      systemsLabel: string;
+      agent: string;
+      agentNote: string;
+      llm: string;
+      llmNote: string;
+      journal: string;
+      journalNote: string;
+      outside: string;
+      outsideNote: string;
+      modes: { api: string; local: string };
+      zeroCalls: string;
+    };
+    cases: { slug: "ai-knowledge-assistant" | "cost-forge"; title: string }[];
   };
   cases: {
     eyebrow: string;
     title: string;
     lead: string;
-    integrityNote: string;
     badge: string;
     labels: {
       problem: string;
@@ -299,14 +287,44 @@ export type Dictionary = {
     };
     items: CaseConcept[];
   };
-  engagement: {
+  pricing: {
     eyebrow: string;
     title: string;
     lead: string;
-    pilot: string;
-    models: EngagementModel[];
-    note: string;
+    call: TitledText;
+    steps: PricingStep[];
+    excluded: { title: string; items: string[] };
+    promise: string;
     cta: string;
+  };
+  team: {
+    eyebrow: string;
+    title: string;
+    lead: string;
+    pickLabel: string;
+    stages: string[];
+    leadRole: TitledText;
+    roles: Record<TeamRoleId, TitledText>;
+    notNeeded: string;
+    tasks: { label: string; roles: TeamRoleId[] }[];
+    example: string;
+    constants: { title: string; items: string[] };
+    cta: string;
+  };
+  beforeAfter: {
+    eyebrow: string;
+    title: string;
+    titleHighlight: string;
+    paragraphs: string[];
+    resolve: string;
+    resolveText: string;
+    reader: {
+      prev: string;
+      next: string;
+      page: string;
+      of: string;
+    };
+    pages: ReaderBookPage[];
   };
   contact: {
     eyebrow: string;
@@ -318,11 +336,56 @@ export type Dictionary = {
     prepareTitle: string;
     prepare: string[];
   };
+  faq: {
+    eyebrow: string;
+    title: string;
+    items: FaqEntry[];
+  };
+  brandTouch: {
+    eyebrow: string;
+    lines: { accent: string; text: string; answer: string }[];
+    finale: string;
+    stickersTitle: string;
+    stickers: { label: string; href: string; external: boolean }[];
+  };
   footer: {
     tagline: string;
     sections: string;
     contact: string;
+    social: string;
     language: string;
     rights: string;
+    privacy: string;
+  };
+  assistant: {
+    open: string;
+    title: string;
+    subtitle: string;
+    greeting: string;
+    suggestions: string[];
+    placeholder: string;
+    inputLabel: string;
+    send: string;
+    stop: string;
+    restart: string;
+    close: string;
+    you: string;
+    thinking: string;
+    answerReady: string;
+    retry: string;
+    notice: string;
+    noticeLink: string;
+    human: string;
+    errors: Record<AssistantErrorCode, string>;
+  };
+  privacy: {
+    metaTitle: string;
+    metaDescription: string;
+    eyebrow: string;
+    title: string;
+    lead: string;
+    updated: string;
+    sections: { title: string; paragraphs: string[]; link?: { label: string; href: string } }[];
+    contactCta: string;
   };
 };

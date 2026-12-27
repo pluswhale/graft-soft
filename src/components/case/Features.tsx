@@ -15,7 +15,7 @@ export function Feature({ title, children }: FeatureProps) {
 
 export function Features({ children }: { children: ReactNode }) {
   const items = Children.toArray(children).filter(
-    (child): child is ReactElement<FeatureProps> => isValidElement(child) && child.type === Feature,
+    (child): child is ReactElement<FeatureProps> => isValidElement<Partial<FeatureProps>>(child) && Boolean(child.props.image),
   );
 
   return (
@@ -24,7 +24,7 @@ export function Features({ children }: { children: ReactNode }) {
         {items.map((item, i) => (
           <div key={item.props.title}>
             <div className="mb-6 overflow-hidden rounded-2xl border border-border shadow-soft lg:hidden">
-              <Image src={item.props.image} alt={item.props.alt} width={2400} height={1500} sizes="100vw" className="h-auto w-full" />
+              <Image src={item.props.image} alt={item.props.alt} width={2400} height={1500} quality={90} sizes="100vw" className="h-auto w-full" />
             </div>
             <div data-feature-index={i}>{item}</div>
           </div>
@@ -39,6 +39,7 @@ export function Features({ children }: { children: ReactNode }) {
                 src={item.props.image}
                 alt={item.props.alt}
                 fill
+                quality={90}
                 sizes="(min-width: 1024px) 55vw, 100vw"
                 data-active={i === 0 ? "true" : undefined}
                 className="object-cover object-left-top"

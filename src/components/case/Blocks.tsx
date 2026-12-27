@@ -5,9 +5,8 @@ import { reveal } from "@/lib/motion";
 
 export function Callout({ children }: { tone?: string; children: ReactNode }) {
   return (
-    <aside className="flex gap-3 rounded-2xl border border-violet/25 bg-violet/[0.05] px-5 py-4 text-[0.9375rem] leading-relaxed text-ink [&_p]:text-[0.9375rem] [&_p]:text-ink">
-      <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-violet" />
-      <div>{children}</div>
+    <aside className="rounded-2xl border border-violet/25 bg-violet/[0.05] px-5 py-4 text-[0.9375rem] leading-relaxed text-ink [&_p]:text-[0.9375rem] [&_p]:text-ink">
+      {children}
     </aside>
   );
 }
@@ -29,7 +28,7 @@ export function Diagram({ src, alt }: { src: string; alt: string }) {
     <figure data-scene="pass" className="!mt-2 mb-6">
       <a href={src} target="_blank" rel="noopener noreferrer" className="block" data-cursor="button">
         <div className="scene-zoom relative aspect-[20/11] overflow-hidden rounded-2xl border border-border bg-surface shadow-float">
-          <Image src={src} alt={alt} fill sizes="(min-width: 1024px) 60vw, 100vw" className="object-contain" />
+          <Image src={src} alt={alt} fill quality={90} sizes="(min-width: 1024px) 68vw, 100vw" className="object-contain" />
         </div>
       </a>
     </figure>

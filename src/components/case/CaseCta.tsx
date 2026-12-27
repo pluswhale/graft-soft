@@ -14,8 +14,7 @@ type CaseCtaProps = {
 
 export function CaseCta({ title, text, primary, secondary, demoUrl, newTabLabel }: CaseCtaProps) {
   return (
-    <section aria-labelledby="case-cta-title" className="relative overflow-hidden bg-night text-white">
-      <div aria-hidden className="pointer-events-none absolute -top-1/2 left-1/2 h-[60rem] w-[60rem] -translate-x-1/2 rounded-full bg-primary/25 blur-[140px]" />
+    <section aria-labelledby="case-cta-title" className="relative overflow-hidden surface-dusk">
       <div data-scene="pass" className="relative">
         <Container className="section-space">
           <h2
@@ -24,15 +23,15 @@ export function CaseCta({ title, text, primary, secondary, demoUrl, newTabLabel 
           >
             {title}
           </h2>
-          <p className="mt-8 max-w-[40rem] text-statement text-white/70" {...reveal(100)}>
+          <p className="mt-8 max-w-[40rem] text-statement text-ink-secondary" {...reveal(100)}>
             {text}
           </p>
           <div className="mt-10 flex flex-wrap gap-3" {...reveal(160)}>
-            <Button href={site.telegram} external newTabLabel={newTabLabel} variant="inverse" icon="telegram">
+            <Button href={site.telegram} external newTabLabel={newTabLabel} icon="telegram">
               {primary}
             </Button>
             {demoUrl ? (
-              <Button href={demoUrl} external newTabLabel={newTabLabel} variant="outline-dark">
+              <Button href={demoUrl} external newTabLabel={newTabLabel} variant="secondary">
                 {secondary}
               </Button>
             ) : null}

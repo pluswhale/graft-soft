@@ -5,11 +5,13 @@ import { getDictionary } from "@/content";
 import { isLocale, locales } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
+import { AssistantWidget } from "@/components/assistant/AssistantWidget";
 import { MobileNavigation } from "@/components/layout/MobileNavigation";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { VerticalNavigation } from "@/components/layout/VerticalNavigation";
 import { CustomCursor } from "@/components/motion/CustomCursor";
 import { MotionRuntime } from "@/components/motion/MotionRuntime";
+import { assistantEnabled } from "@/server/assistant/config";
 import "../globals.css";
 
 const manrope = Manrope({
@@ -30,7 +32,7 @@ export function generateStaticParams() {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#f7f9fc",
+  themeColor: "#faf9fd",
   colorScheme: "light",
 };
 
@@ -67,12 +69,13 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
         </a>
         <VerticalNavigation locale={lang} nav={dict.nav} common={dict.common} />
         <MobileNavigation locale={lang} nav={dict.nav} common={dict.common} />
-        <div className="lg:pl-[var(--rail-w)]">
+        <div>
           <main id="main" tabIndex={-1} className="outline-none">
             {children}
           </main>
           <SiteFooter locale={lang} dict={dict} />
         </div>
+        {assistantEnabled ? <AssistantWidget locale={lang} copy={dict.assistant} newTabLabel={dict.common.newTab} /> : null}
         <MotionRuntime />
         <CustomCursor />
       </body>

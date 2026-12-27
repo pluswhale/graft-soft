@@ -1,7 +1,7 @@
 import { cn } from "@/lib/cn";
 
 type PointerGlowProps = {
-  variant?: "soft" | "strong" | "night";
+  variant?: "soft" | "strong";
   className?: string;
 };
 
@@ -12,7 +12,6 @@ export function PointerGlow({ variant = "soft", className }: PointerGlowProps) {
       className={cn(
         "pointer-glow",
         variant === "strong" && "pointer-glow--strong",
-        variant === "night" && "pointer-glow--night",
         className,
       )}
     />

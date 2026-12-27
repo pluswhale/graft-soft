@@ -8,6 +8,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const cases = await listCases(defaultLocale);
   const pages = [
     { path: "" },
+    { path: "/privacy" },
     ...cases.map(({ slug, cover }) => ({
       path: `/cases/${slug}`,
       images: [absoluteUrl(cover.src)],

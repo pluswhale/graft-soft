@@ -71,10 +71,13 @@ function setupScroll(reduceMotion: boolean) {
     for (const scene of scenes) {
       const rect = scene.getBoundingClientRect();
       if (rect.bottom < -viewport || rect.top > viewport * 2) continue;
-      const progress =
-        scene.dataset.scene === "pin"
-          ? -rect.top / Math.max(1, rect.height - viewport)
-          : (viewport - rect.top) / (viewport + rect.height);
+      /* Пин имеет смысл только когда блок выше вьюпорта (штатные пины: 130vh+).
+         Сцена «pin» ниже вьюпорта (например, statement-глава без пина на мобильных)
+         делила бы на ~ноль и раскрывалась бы рывком у верхнего края — считаем её «pass». */
+      const pinned = scene.dataset.scene === "pin" && rect.height > viewport;
+      const progress = pinned
+        ? -rect.top / Math.max(1, rect.height - viewport)
+        : (viewport - rect.top) / (viewport + rect.height);
       scene.style.setProperty("--p", Math.min(1, Math.max(0, progress)).toFixed(4));
     }
 
