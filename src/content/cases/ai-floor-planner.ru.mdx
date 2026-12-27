@@ -16,7 +16,7 @@ hero:
   src: "/images/cases/ai-floor-planner/furnished.webp"
   alt: "План квартиры с обставленной кухней-гостиной и чат с шестью выполненными шагами расстановки"
 
-demoUrl: "https://planner.graftsoft.com"
+demoUrl: "https://graftsoft-floor-planner.vercel.app"
 video:
   src: "/videos/cases/ai-floor-planner/demo.mp4"
   poster: "/images/cases/ai-floor-planner/video-poster.webp"
@@ -49,7 +49,7 @@ gallery:
     caption: "Качество измеряется на эталонном наборе команд"
 
 architecture:
-  src: "/images/cases/ai-floor-planner/architecture.webp"
+  src: "/images/cases/ai-floor-planner/architecture-ru.webp"
   alt: "Архитектура: типизированная модель плана, цикл агента с операциями, геометрией и валидатором, конвейер оценки качества"
 
 metrics:
@@ -68,7 +68,7 @@ technologies: [TypeScript, Next.js, React Three Fiber, SVG, Tailwind CSS, shadcn
 tags: [AI, Tool Calling, Validation, 3D, Evals]
 
 featured: true
-order: 2
+order: 3
 
 seo:
   title: "AI-планировщик квартир: копилот с валидацией | Graftsoft"
@@ -118,7 +118,7 @@ seo:
 
 <Chapter id="how-it-works" index="C" label="Как это работает" title="Четыре решения, которые делают копилот безопасным">
 
-<Diagram src="/images/cases/ai-floor-planner/architecture.webp" alt="Архитектура: типизированная модель плана, цикл агента с операциями, геометрией и валидатором, конвейер оценки качества" />
+<Diagram src="/images/cases/ai-floor-planner/architecture-ru.webp" alt="Архитектура: типизированная модель плана, цикл агента с операциями, геометрией и валидатором, конвейер оценки качества" />
 
 <Decision n="0.1" title="Типизированная модель, а не пиксели">
 План — это данные: комнаты как многоугольники на сетке 10 см, стены как общие рёбра соседних комнат, несущие линии, двери и окна на стенах, мебель из каталога. Модель видит только короткое текстовое описание с идентификаторами. Она может сказать «сдвинь w-bedroom-hallway на 100 см в коридор», но никогда не пишет координаты.
@@ -140,7 +140,7 @@ seo:
 
 </Chapter>
 
-<Chapter id="demo" index="D" layout="wide" tone="dark" label="Демо" title="Посмотрите за 90 секунд или попробуйте сами">
+<Chapter id="demo" index="D" layout="wide" tone="accent" label="Демо" title="Посмотрите за 90 секунд или попробуйте сами">
 
 <Video />
 
