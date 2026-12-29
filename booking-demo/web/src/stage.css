@@ -1,0 +1,33 @@
+body { width: 1920px; height: 1200px; overflow: hidden; background: #dfe7df; }
+.stage { width: 1920px; height: 1200px; position: relative; background: radial-gradient(1100px 800px at 12% 10%, #f6efe0, transparent), radial-gradient(900px 700px at 95% 90%, #bfd6cb, transparent), #dfe7df; }
+.phone { position: absolute; left: 96px; top: 60px; width: 470px; height: 960px; border-radius: 62px; background: #14211d; padding: 13px; box-shadow: 0 50px 90px -30px #18332c80; }
+.screen { position: relative; width: 100%; height: 100%; border-radius: 50px; overflow: hidden; background: #cfdccf; display: flex; flex-direction: column; }
+.bar { flex: none; padding: 34px 20px 14px; background: #fff; display: flex; align-items: center; gap: 13px; z-index: 1; }
+.bar i { width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font-style: normal; font-weight: 800; }
+.bar b { display: block; }
+.bar small { color: var(--soft); }
+.feed { flex: 1; overflow-y: auto; padding: 16px 13px; display: flex; flex-direction: column; gap: 9px; scrollbar-width: none; scroll-behavior: smooth; }
+.feed::before { content: ""; margin-top: auto; }
+.msg { max-width: 88%; animation: up 0.3s ease-out; }
+.msg.user { align-self: flex-end; }
+@keyframes up { from { opacity: 0; transform: translateY(14px); } }
+.bubble { background: #fff; border-radius: 19px 19px 19px 6px; padding: 12px 15px; white-space: pre-line; line-height: 1.42; font-size: 16px; }
+.user .bubble { background: #d8f1c9; border-radius: 19px 19px 6px 19px; }
+.bubble small { display: block; text-align: right; font-size: 11.5px; color: #7d8a84; margin-top: 2px; }
+.keys { display: grid; gap: 5px; margin-top: 5px; }
+.keys div { display: flex; gap: 5px; }
+.keys button { flex: 1; text-align: center; background: #18332cb8; color: #fff; border-radius: 13px; padding: 13px 8px; font-weight: 700; font-size: 15px; }
+.input { flex: none; margin: 0 13px 18px; background: #fff; border-radius: 26px; padding: 15px 20px; color: #97a19c; }
+.sheet { position: absolute; inset: 30px 0 0; background: var(--paper); border-radius: 28px 28px 0 0; overflow: hidden; z-index: 2; transform: translateY(105%); transition: transform 0.5s cubic-bezier(0.2, 0.85, 0.2, 1); box-shadow: 0 -20px 50px #0003; }
+.sheet.open { transform: none; }
+.sheet iframe, .browser iframe { width: 100%; height: 100%; border: 0; display: block; }
+.browser { position: absolute; left: 640px; top: 100px; width: 1184px; height: 880px; border-radius: 26px; background: #fff; overflow: hidden; box-shadow: 0 50px 90px -35px #18332c70; display: flex; flex-direction: column; }
+.browser header { flex: none; height: 48px; display: flex; gap: 8px; align-items: center; padding: 0 20px; background: #eceae1; color: var(--soft); font-size: 14px; font-weight: 600; }
+.browser header i { width: 12px; height: 12px; border-radius: 50%; background: #cdc9bb; }
+.browser header span { margin-left: 12px; }
+.caption { position: absolute; left: 0; right: 0; bottom: 56px; text-align: center; font-size: 40px; font-weight: 800; letter-spacing: -0.035em; transition: opacity 0.3s; }
+.caption.hidden { opacity: 0; }
+.badge { position: absolute; right: 96px; top: 40px; font-size: 16px; font-weight: 700; color: #48645a; }
+.tap { position: absolute; width: 54px; height: 54px; margin: -27px 0 0 -27px; border-radius: 50%; background: #18332c40; border: 2px solid #fff; pointer-events: none; z-index: 9; animation: tap 0.6s ease-out forwards; }
+@keyframes tap { from { transform: scale(0.3); opacity: 1; } to { transform: scale(1.3); opacity: 0; } }
+.phone-only .browser { opacity: 0; }
